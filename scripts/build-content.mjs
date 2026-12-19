@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { loadBook, buildIndex, segment, pinyinTokens, PUNCT } from './lib/content.mjs';
+import { mark } from './lib/pinyin.mjs';
 
 const require = createRequire(import.meta.url);
 const OpenCC = require('opencc-js');
@@ -218,7 +219,7 @@ for (const bookId of books) {
   // ---------- lexicon output ----------
   const lexOut = entries.map(e => ({
     id: e.id, lesson: e.lesson, f: e.forms, fs: e.forms.map(f => toSimp(f)), py: e.pinyin,
-    tones: e.syl.map(s => s.map(x => x.tone)), arti: e.arti, cls: e.cls, src: e.src.join(''),
+    tones: e.syl.map(s => s.map(x => x.tone)), ps: e.syl.map(s => s.map(x => mark(x.base, x.tone, x.er, x.cap))), arti: e.arti, cls: e.cls, src: e.src.join(''),
     m: e.measure.length ? e.measure : undefined, ol: e.officialLesson || undefined, note: e.note,
     uses: wordUse.get(e.id) || 0,
   }));
@@ -242,6 +243,16 @@ for (const bookId of books) {
     w('names.json', names.map(n => ({ zh: n.zh, zhs: toSimp(n.zh), py: n.py, arti: n.arti, lesson: n.lesson })));
     w('grammar.json', grammarOut);
     w('chars.json', chars);
+    // sentence pool for exercises: grammar examples + text lines, each with tokens and translation
+    const sentences = [];
+    for (const g of grammarOut) (g.contoh || []).forEach((c, i) => {
+      for (const part of splitDialogue(c.zh, c.id)) sentences.push({ id: `${g.id}.${i}${part.k}`, lesson: g.lesson, zh: part.zh, zhs: toSimp(part.zh), tr: part.id, tokens: tokenize(part.zh, g.lesson).map(compactTok), src: `g:${g.id}` });
+    });
+    for (const t of textsOut) t.lines.forEach((l, i) => {
+      if ([...l.zh].length < 4) return;
+      sentences.push({ id: `${t.id}.${i}`, lesson: t.lesson, zh: l.zh, zhs: l.zhs, tr: l.id, tokens: l.tokens, src: `t:${t.id}`, mode: t.mode });
+    });
+    w('sentences.json', sentences);
     w('texts/index.json', textsOut.map(({ lines, questions, ...meta }) => ({ ...meta, lines: lines.length })));
     for (const t of textsOut) w(`texts/${t.id}.json`, t);
     for (const c of allChars) for (const x of [c, toSimp(c)]) {
@@ -260,6 +271,14 @@ for (const bookId of books) {
   }
 }
 if (!CHECK_ONLY) fs.writeFileSync(path.join(ROOT, 'public/content/manifest.json'), JSON.stringify(manifest));
+
+// "你喜歡喝什麼？——我喜歡喝茶。" → two sentences (dash-separated Q/A in grammar examples)
+function splitDialogue(zh, id) {
+  const zs = zh.split('——');
+  const is = String(id).split(' — ');
+  if (zs.length === 2 && is.length === 2) return [{ zh: zs[0], id: is[0], k: 'a' }, { zh: zs[1], id: is[1], k: 'b' }];
+  return [{ zh, id, k: '' }];
+}
 
 function readTsvLocal(f) {
   if (!fs.existsSync(f)) return [];

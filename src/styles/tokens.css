@@ -1,0 +1,132 @@
+/* 字路 Zìlù design tokens. Structure follows the Knowledge Navigator design language;
+   identity colour is palette A 青花 (porcelain blue) with a persimmon accent. */
+:root {
+  /* 青花 indigo */
+  --indigo-50: #eef3f9;
+  --indigo-100: #e1eaf4;
+  --indigo-200: #c3d4e8;
+  --indigo-300: #97b4d4;
+  --indigo-400: #6a92be;
+  --indigo-500: #44709f;
+  --indigo-600: #2e5b8c;
+  --indigo-700: #244b76;
+  --indigo-800: #1c3c60;
+  --indigo-900: #142c47;
+  /* persimmon accent */
+  --persimmon-50: #fbf1ea;
+  --persimmon-100: #f6dfcf;
+  --persimmon-300: #e4a57d;
+  --persimmon-500: #c8642d; /* marks only (3.7:1) */
+  --persimmon-700: #a8501f; /* text (5.1:1) */
+  /* neutrals (unchanged from KN) */
+  --ink-0: #ffffff;
+  --ink-25: #fbfcfb;
+  --ink-50: #f7f9f8;
+  --ink-100: #eef2f0;
+  --ink-150: #e3e8e6;
+  --ink-200: #d4dbd8;
+  --ink-300: #b8c0bc;
+  --ink-400: #828c88;
+  --ink-500: #626d69;
+  --ink-600: #505d58;
+  --ink-700: #394742;
+  --ink-800: #253630;
+  --ink-900: #182b25;
+  --ivory-25: #fdfbf6;
+  --ivory-50: #f8f7f2;
+  --ivory-100: #f1ede5;
+  --umber-700: #685945;
+  --pencil-50: #f4f7fc;
+  --pencil-100: #e2e8f3;
+  --pencil-300: #a9b5ca;
+  --pencil-500: #7687a5;
+  --pencil-700: #506386;
+  --highlight-100: #fff2ab;
+  --highlight-300: #ffda5a;
+  --ok-50: #ebf4ec;
+  --ok-300: #9cc8a3;
+  --ok-700: #2e6b3a;
+  --bad-50: #fbefec;
+  --bad-300: #e6a497;
+  --bad-700: #a33a2a;
+  --amber-50: #fff5e1;
+  --amber-700: #8a5a00;
+  /* tones */
+  --tone-1: #b3261e;
+  --tone-2: #2e7d32;
+  --tone-3: #1565c0;
+  --tone-4: #7b1fa2;
+  --tone-5: #6b6b6b;
+
+  /* semantic */
+  --bg-page: var(--ivory-50);
+  --bg-paper: var(--ivory-25);
+  --bg-surface: var(--ink-0);
+  --bg-subtle: var(--ink-100);
+  --bg-selected: var(--indigo-50);
+  --border-hairline: var(--ink-150);
+  --border-strong: var(--ink-200);
+  --border-control: var(--ink-400);
+  --text-primary: var(--ink-900);
+  --text-secondary: var(--ink-600);
+  --text-tertiary: var(--ink-500);
+  --text-link: var(--indigo-700);
+  --text-on-action: #ffffff;
+  --text-accent: var(--persimmon-700);
+  --brand: var(--indigo-600);
+  --action: var(--indigo-700);
+  --action-hover: var(--indigo-800);
+  --action-pressed: var(--indigo-900);
+  --focus-ring: var(--indigo-600);
+  --shadow-1: 0 1px 2px rgba(20, 44, 71, 0.06);
+  --shadow-2: 0 1px 2px rgba(20, 44, 71, 0.06), 0 6px 20px rgba(20, 44, 71, 0.08);
+  --shadow-3: 0 2px 6px rgba(20, 44, 71, 0.08), 0 20px 48px rgba(20, 44, 71, 0.16);
+  --shadow-search: 0 1px 2px rgba(20, 44, 71, 0.06), 0 8px 28px rgba(36, 75, 118, 0.10);
+
+  /* spacing & sizes */
+  --space-0-5: 2px; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  --space-16: 64px; --space-20: 80px;
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-pill: 999px;
+  --topbar-height: 56px;
+  --tabbar-height: 60px;
+  --control-sm: 28px; --control-md: 36px; --control-lg: 44px;
+  --content-max: 1200px;
+  --reading-max: 680px;
+  --side-panel: 340px;
+  --viewer-rail: 200px;
+  --viewer-info: 320px;
+  --z-topbar: 30; --z-drawer: 40; --z-palette: 50; --z-toast: 60;
+
+  /* type */
+  --font-display: "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  --font-pinyin: "IBM Plex Sans", "Noto Sans", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-kai: "LXGW WenKai TC", "TW-Kai", "BiauKai", "Kaiti TC", "STKaiti", var(--font-display);
+  --font-hanzi: var(--font-display);
+  --reader-size: 26px;
+
+  /* motion */
+  --zl-ease: cubic-bezier(.2, .75, .25, 1);
+  --zl-quick: 160ms;
+}
+:root[data-hanzi-font="sans"] { --font-hanzi: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", sans-serif; }
+:root[data-hanzi-font="kai"] { --font-hanzi: var(--font-kai); }
+:root[data-tones="off"] { --tone-1: inherit; --tone-2: inherit; --tone-3: inherit; --tone-4: inherit; --tone-5: inherit; }
+
+/* type scale */
+.display-xl { font: 700 44px/56px var(--font-display); }
+.display-l { font: 700 32px/42px var(--font-display); }
+.display-m { font: 700 24px/32px var(--font-display); }
+.title-l { font: 600 20px/28px var(--font-sans); }
+.title-m { font: 600 16px/24px var(--font-sans); }
+.title-s { font: 600 14px/20px var(--font-sans); }
+.body-l { font: 400 16px/28px var(--font-sans); }
+.body { font: 400 14px/22px var(--font-sans); }
+.body-s { font: 400 13px/20px var(--font-sans); }
+.caption { font: 500 12px/16px var(--font-sans); }
+@media (max-width: 767px) {
+  .display-xl { font-size: 32px; line-height: 42px; }
+  .display-l { font-size: 26px; line-height: 34px; }
+}
