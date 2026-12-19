@@ -1,0 +1,502 @@
+id: L08-01
+lesson: 8
+title: 這條裙子真好看
+titleId: Rok ini cantik sekali
+genre: dialog
+level: 2
+grammar: [g8-4, g5-3]
+lines:
+  - speaker: 宜文
+    zh: 友美，妳看，這條裙子真好看！
+    id: Tomomi, lihat, rok ini cantik sekali!
+  - speaker: 友美
+    zh: 很好看！什麼牌子？
+    id: Cantik! Mereknya apa?
+  - speaker: 宜文
+    zh: 這個牌子很有名，最近很流行。
+    id: Merek ini terkenal, akhir-akhir ini sedang tren.
+  - speaker: 友美
+    zh: 妳穿穿看吧！
+    id: Coba kamu pakai!
+  - speaker: 宜文
+    zh: 好。……怎麼樣？
+    id: Oke. …Bagaimana?
+  - speaker: 友美
+    zh: 很漂亮！可是有一點兒短。
+    id: Cantik! Tapi agak pendek.
+  - speaker: 宜文
+    zh: 這條長的呢？
+    id: Kalau yang panjang ini?
+  - speaker: 友美
+    zh: 長的也很好看。黃色的跟黑色的，妳喜歡哪條？
+    id: Yang panjang juga cantik. Yang kuning dan yang hitam, kamu suka yang mana?
+  - speaker: 宜文
+    zh: 我喜歡黃色的。黑色的有一點兒難看。
+    id: Aku suka yang kuning. Yang hitam agak jelek.
+questions:
+  - type: mc
+    q: Menurut Tomomi, rok pertama…
+    options: [有一點兒短, 有一點兒長, 太貴了]
+    a: 有一點兒短
+  - type: short
+    zh: true
+    q: 宜文喜歡什麼顏色的裙子？
+    a: [黃色, 黃色的]
+  - type: tf
+    q: Merek rok itu sedang tren.
+    a: true
+---
+id: L08-02
+lesson: 8
+title: 你為什麼不買？
+titleId: Kenapa kamu tidak beli?
+genre: dialog
+level: 2
+grammar: [g8-2, g8-1]
+lines:
+  - speaker: 家樂
+    zh: 中明，那件外套很帥，你為什麼不買？
+    id: Zhongming, jaket itu keren, kenapa kamu tidak beli?
+  - speaker: 中明
+    zh: 因為太貴了，所以我不買。
+    id: Karena terlalu mahal, jadi aku tidak beli.
+  - speaker: 家樂
+    zh: 多少錢？
+    id: Berapa harganya?
+  - speaker: 中明
+    zh: 三千八百塊！
+    id: Tiga ribu delapan ratus dolar!
+  - speaker: 家樂
+    zh: 真的很貴。那雙皮鞋呢？
+    id: Memang mahal. Kalau sepatu kulit itu?
+  - speaker: 中明
+    zh: 那雙皮鞋很醜，也很難穿。
+    id: Sepatu kulit itu jelek, juga susah dipakai.
+  - speaker: 家樂
+    zh: 那你買這雙拖鞋吧，又便宜又舒服！
+    id: Kalau begitu beli sandal ini saja, murah dan nyaman!
+  - speaker: 中明
+    zh: 拖鞋？我要去上課，不是去海邊！
+    id: Sandal? Aku mau ke kelas, bukan ke pantai!
+questions:
+  - type: short
+    zh: true
+    q: 中明為什麼不買外套？
+    a: [因為太貴了, 太貴了, 因為很貴]
+  - type: mc
+    q: Berapa harga jaketnya?
+    options: [三千八百塊, 三百八十塊, 八千三百塊]
+    a: 三千八百塊
+  - type: tf
+    zh: true
+    q: 中明覺得拖鞋很好。
+    a: false
+---
+id: L08-03
+lesson: 8
+title: 電梯在哪裡？
+titleId: Lift di mana?
+genre: dialog
+level: 2
+grammar: [g8-5]
+lines:
+  - speaker: 元真
+    zh: 對不起，請問電梯在哪裡？
+    id: Maaf, boleh tanya lift di mana?
+  - speaker: 店員
+    zh: 電梯在那裡，在樓梯旁邊。
+    id: Liftnya di sana, di samping tangga.
+  - speaker: 元真
+    zh: 謝謝。賣帽子的地方在幾樓？
+    id: Terima kasih. Tempat jual topi di lantai berapa?
+  - speaker: 店員
+    zh: 在五樓。可是百貨公司快要關門了。
+    id: Di lantai lima. Tapi mal ini sebentar lagi tutup.
+  - speaker: 元真
+    zh: 快要關門了？現在幾點？
+    id: Sebentar lagi tutup? Sekarang jam berapa?
+  - speaker: 店員
+    zh: 九點五十分，我們十點關門。
+    id: Jam sembilan lima puluh, kami tutup jam sepuluh.
+  - speaker: 元真
+    zh: 沒關係，我明天再來。
+    id: Tidak apa-apa, saya datang lagi besok.
+  - speaker: 店員
+    zh: 好，我們早上十一點開門。
+    id: Baik, kami buka jam sebelas pagi.
+questions:
+  - type: short
+    zh: true
+    q: 賣帽子的地方在幾樓？
+    a: [五樓, 在五樓]
+  - type: short
+    zh: true
+    q: 百貨公司幾點關門？
+    a: [十點]
+  - type: mc
+    q: Di mana liftnya?
+    options: [樓梯旁邊, 五樓, 門外面]
+    a: 樓梯旁邊
+---
+id: L08-04
+lesson: 8
+title: 宜文怕胖
+titleId: Yiwen takut gemuk
+genre: narasi
+level: 3
+grammar: [g8-2, g7-3]
+lines:
+  - zh: 最近宜文很不開心，因為她覺得她胖了。
+    id: Akhir-akhir ini Yiwen tidak senang, karena dia merasa jadi gemuk.
+  - zh: 去年她五十公斤，今年五十五公斤，是一百多斤！
+    id: Tahun lalu dia lima puluh kilo, tahun ini lima puluh lima kilo — lebih dari seratus kati!
+  - zh: 宜文很怕胖。她說：「我應該少吃一點，多運動。」
+    id: 'Yiwen takut gemuk. Dia berkata: "Aku harus makan lebih sedikit dan lebih banyak berolahraga."'
+  - zh: 可是台灣的東西太好吃了：牛肉麵、小籠包、珍珠奶茶……
+    id: "Tapi makanan Taiwan terlalu enak: mi daging sapi, xiaolongbao, bubble tea…"
+  - zh: 朋友都說宜文不胖，她很好看。
+    id: Teman-temannya semua bilang Yiwen tidak gemuk, dia cantik.
+  - zh: 友美說：「妳不胖，妳只是最近運動得很少。」
+    id: 'Tomomi berkata: "Kamu tidak gemuk, hanya saja akhir-akhir ini kamu jarang berolahraga."'
+  - zh: 所以宜文每天早上去跑步。
+    id: Jadi setiap pagi Yiwen pergi berlari.
+  - zh: 現在她很高興。
+    id: Sekarang dia senang.
+questions:
+  - type: short
+    zh: true
+    q: 宜文今年幾公斤？
+    a: [五十五公斤]
+  - type: tf
+    zh: true
+    q: 朋友都說宜文很胖。
+    a: false
+  - type: mc
+    q: Apa yang dilakukan Yiwen setiap pagi sekarang?
+    options: [跑步, 游泳, 爬山]
+    a: 跑步
+note: 斤 (kati, ±600 gram) masih sering dipakai orang Taiwan untuk berat badan dan belanja di pasar.
+---
+id: L08-05
+lesson: 8
+title: 去年、今年、明年
+titleId: Tahun lalu, tahun ini, tahun depan
+genre: narasi
+level: 3
+grammar: [g8-1, g7-3]
+lines:
+  - zh: 去年九月，我從印尼到台灣來。
+    id: September tahun lalu, aku datang dari Indonesia ke Taiwan.
+  - zh: 那個時候，我只會說「你好」跟「謝謝」。
+    id: Waktu itu, aku hanya bisa bilang "nǐ hǎo" dan "xièxie".
+  - zh: 去年我覺得中文很難學。
+    id: Tahun lalu aku merasa bahasa Mandarin sulit dipelajari.
+  - zh: 今年我的中文說得不錯了，我也有很多朋友。
+    id: Tahun ini bahasa Mandarinku sudah lumayan, aku juga punya banyak teman.
+  - zh: 我常常跟朋友去吃東西、看電影、打網球。
+    id: Aku sering pergi makan, menonton film, dan main tenis bersama teman-teman.
+  - zh: 明年我還要在台灣學中文。
+    id: Tahun depan aku masih mau belajar bahasa Mandarin di Taiwan.
+  - zh: 我很喜歡台灣，台灣的人都很好。
+    id: Aku sangat suka Taiwan, orang-orang Taiwan baik semua.
+note: 'Kata "我" di teks ini adalah 中明.'
+questions:
+  - type: short
+    zh: true
+    q: 中明什麼時候到台灣來？
+    a: [去年九月, 去年]
+  - type: tf
+    q: Tahun depan Zhongming akan kembali ke Indonesia.
+    a: false
+---
+id: L08-06
+lesson: 8
+title: 家樂的家人
+titleId: Keluarga Jiale
+genre: deskripsi
+level: 3
+grammar: [g6-3]
+lines:
+  - zh: 這是我的家人。
+    id: Ini keluargaku.
+  - zh: 我爸爸很高，很瘦，常常穿黑色的衣服。
+    id: Ayahku tinggi dan kurus, sering memakai baju hitam.
+  - zh: 我媽媽不高，她很年輕，也很美。
+    id: Ibuku tidak tinggi, dia awet muda dan cantik.
+  - zh: 我哥哥很帥，他喜歡運動，跑得很快。
+    id: Kakakku tampan, dia suka olahraga dan larinya cepat.
+  - zh: 我妹妹很矮，有一點兒胖，很可愛。她有很多帽子。
+    id: Adik perempuanku pendek, agak gemuk, lucu sekali. Dia punya banyak topi.
+  - zh: 我們家的狗很老，可是很可愛。
+    id: Anjing keluarga kami sudah tua, tapi lucu.
+  - zh: 你們家呢？
+    id: Bagaimana dengan keluargamu?
+note: 'Kata "我" di teks ini adalah 家樂.'
+questions:
+  - type: mc
+    q: Siapa yang pendek?
+    options: [妹妹, 媽媽, 爸爸]
+    a: 妹妹
+  - type: tf
+    zh: true
+    q: 家樂的爸爸很胖。
+    a: false
+  - type: short
+    zh: true
+    q: 家樂的妹妹有很多什麼？
+    a: [帽子]
+---
+id: L08-07
+lesson: 8
+title: 週年慶
+titleId: Obral ulang tahun mal
+genre: deskripsi
+level: 3
+mode: expanded
+baru:
+  週年慶: "zhōuniánqìng | obral besar ulang tahun mal"
+  打折: "dǎzhé | diskon, potongan harga"
+grammar: [g8-2, g8-5]
+lines:
+  - zh: 十一月，台北的百貨公司都有週年慶。
+    id: Bulan November, mal-mal di Taipei mengadakan obral ulang tahun.
+  - zh: 週年慶的時候，很多東西都打折。
+    id: Saat obral itu, banyak barang didiskon.
+  - zh: 衣服、皮包、鞋子都很便宜。
+    id: Pakaian, tas, dan sepatu murah sekali.
+  - zh: 宜文跟友美很喜歡週年慶。
+    id: Yiwen dan Tomomi sangat suka obral ulang tahun mal.
+  - zh: 她們早上十一點去百貨公司，晚上九點回家。
+    id: Mereka ke mal jam sebelas pagi, pulang jam sembilan malam.
+  - zh: 宜文買兩雙鞋子，友美買一件大衣。
+    id: Yiwen membeli dua pasang sepatu, Tomomi membeli sebuah mantel.
+  - zh: 宜文說：「東西都打折，所以我們應該多買一點！」
+    id: 'Yiwen berkata: "Semua barang didiskon, jadi kita harus beli lebih banyak!"'
+  - zh: 友美說：「打折很好，可是我們的錢包快要沒有錢了！」
+    id: 'Tomomi berkata: "Diskon memang bagus, tapi dompet kita hampir kosong!"'
+questions:
+  - type: mc
+    q: Apa yang dibeli Tomomi?
+    options: [一件大衣, 兩雙鞋子, 一個皮包]
+    a: 一件大衣
+  - type: tf
+    q: Obral ulang tahun mal diadakan bulan Desember.
+    a: false
+---
+id: L08-08
+lesson: 8
+title: 你到了吧？
+titleId: Kamu sudah sampai, kan?
+genre: pesan
+level: 2
+grammar: [g8-3, g7-3]
+lines:
+  - speaker: 元真
+    zh: 家朋，你到桃園機場了吧？
+    id: Jiapeng, kamu sudah sampai di Bandara Taoyuan, kan?
+  - speaker: 家朋
+    zh: 到了！我在機場一樓。
+    id: Sudah! Aku di lantai satu bandara.
+  - speaker: 元真
+    zh: 太好了！你坐捷運來台北吧。
+    id: Bagus! Naik MRT saja ke Taipei.
+  - speaker: 家朋
+    zh: 好。對了，台北冷不冷？
+    id: Oke. Oh iya, Taipei dingin tidak?
+  - speaker: 元真
+    zh: 最近有一點兒冷，你應該穿外套。
+    id: Akhir-akhir ini agak dingin, kamu sebaiknya pakai jaket.
+  - speaker: 家朋
+    zh: 我只有一件毛衣。沒關係吧？
+    id: Aku cuma punya satu sweter. Tidak apa-apa, kan?
+  - speaker: 元真
+    zh: 沒關係，明天我們一起去百貨公司買大衣。
+    id: Tidak apa-apa, besok kita sama-sama ke mal beli mantel.
+  - speaker: 家朋
+    zh: 好！晚上見！
+    id: Oke! Sampai jumpa nanti malam!
+questions:
+  - type: short
+    zh: true
+    q: 家朋在哪裡？
+    a: [桃園機場, 機場一樓, 在機場一樓]
+  - type: mc
+    q: Apa yang akan mereka beli besok?
+    options: [大衣, 毛衣, 帽子]
+    a: 大衣
+---
+id: L08-09
+lesson: 8
+title: 買鞋子
+titleId: Membeli sepatu
+genre: catatan
+level: 3
+grammar: [g8-2, g8-4]
+lines:
+  - zh: 十二月五號，星期六。
+    id: Lima Desember, hari Sabtu.
+  - zh: 今天我跟媽媽去百貨公司買鞋子。
+    id: Hari ini aku dan ibu ke mal membeli sepatu.
+  - zh: 因為我的鞋子太舊了，所以我想買新的。
+    id: Karena sepatuku sudah terlalu tua, aku ingin membeli yang baru.
+  - zh: 鞋子在三樓，我們坐電梯上樓。
+    id: Sepatu ada di lantai tiga, kami naik lift ke atas.
+  - zh: 我穿穿看三雙鞋子：黑色的、白色的、黃色的。
+    id: "Aku mencoba tiga pasang sepatu: hitam, putih, dan kuning."
+  - zh: 黑色的太大，白色的太小，黃色的最好看。
+    id: Yang hitam terlalu besar, yang putih terlalu kecil, yang kuning paling bagus.
+  - zh: 一雙一千兩百塊，有一點兒貴，可是媽媽說沒關係。
+    id: Sepasang seribu dua ratus dolar, agak mahal, tapi ibu bilang tidak apa-apa.
+  - zh: 我很高興！我也買兩雙襪子。
+    id: Aku senang sekali! Aku juga membeli dua pasang kaus kaki.
+note: 'Kata "我" di catatan ini adalah 友美.'
+questions:
+  - type: short
+    zh: true
+    q: 她為什麼想買新鞋子？
+    a: [因為她的鞋子太舊了, 鞋子太舊了, 太舊了]
+  - type: mc
+    q: Sepatu warna apa yang dibeli?
+    options: [黃色的, 黑色的, 白色的]
+    a: 黃色的
+  - type: tf
+    zh: true
+    q: 鞋子在五樓。
+    a: false
+---
+id: L08-10
+lesson: 8
+title: 百貨公司
+titleId: Petunjuk lantai mal
+genre: realia
+level: 2
+grammar: []
+note: Papan petunjuk lantai di dekat lift.
+lines:
+  - zh: 百貨公司
+    id: Mal
+  - zh: 一樓：皮包、皮鞋、眼鏡
+    id: "Lantai 1: tas, sepatu kulit, kacamata"
+  - zh: 二樓：女生的衣服、裙子
+    id: "Lantai 2: pakaian perempuan, rok"
+  - zh: 三樓：男生的衣服、褲子、外套
+    id: "Lantai 3: pakaian laki-laki, celana, jaket"
+  - zh: 四樓：鞋子、襪子、拖鞋
+    id: "Lantai 4: sepatu, kaus kaki, sandal"
+  - zh: 五樓：帽子、雜誌、咖啡廳
+    id: "Lantai 5: topi, majalah, kafe"
+  - zh: 電梯：樓梯旁邊
+    id: "Lift: di samping tangga"
+  - zh: 早上十一點開門，晚上十點關門。
+    id: Buka jam sebelas pagi, tutup jam sepuluh malam.
+questions:
+  - type: short
+    zh: true
+    q: 褲子在幾樓？
+    a: [三樓]
+  - type: mc
+    q: Di lantai berapa ada majalah?
+    options: [五樓, 一樓, 四樓]
+    a: 五樓
+---
+id: L08-11
+lesson: 8
+title: 錢包在外套裡！
+titleId: Dompetnya di dalam jaket!
+genre: cerita
+level: 3
+series: zhongming
+grammar: [g8-2, g8-1, g8-3]
+note: Cerita bersambung, episode 8 (terakhir). Lanjutan dari episode 7 di dalam taksi.
+lines:
+  - speaker: 中明
+    zh: 對不起，司機先生，我的錢包……
+    id: Maaf, Pak, dompet saya…
+  - speaker: 司機
+    zh: 沒關係，你慢慢找。
+    id: Tidak apa-apa, cari pelan-pelan saja.
+  - speaker: 中明
+    zh: 不在這裡，也不在那裡……
+    id: Tidak di sini, juga tidak di sana…
+  - speaker: 司機
+    zh: 你的外套裡呢？
+    id: Di dalam jaketmu?
+  - speaker: 中明
+    zh: 啊！在外套裡！太好了！
+    id: Ah! Di dalam jaket! Syukurlah!
+  - speaker: 司機
+    zh: 你的錢包很難找吧？
+    id: Dompetmu susah dicari, ya?
+  - speaker: 中明
+    zh: 是啊！因為我的外套很大，所以錢包很難找。
+    id: Iya! Karena jaketku besar, jadi dompetnya susah dicari.
+  - speaker: 宜文
+    zh: 中明，明年你還在台灣嗎？
+    id: Zhongming, tahun depan kamu masih di Taiwan?
+  - speaker: 中明
+    zh: 在！明年我還要學中文。
+    id: Masih! Tahun depan aku masih mau belajar bahasa Mandarin.
+  - speaker: 宜文
+    zh: 太好了！明年我們也是同學！
+    id: Bagus! Tahun depan kita tetap teman sekelas!
+  - speaker: 中明
+    zh: 對了，我想買一個新的錢包。我的錢包太難找了！
+    id: Oh iya, aku mau beli dompet baru. Dompetku terlalu susah dicari!
+questions:
+  - type: short
+    zh: true
+    q: 中明的錢包在哪裡？
+    a: [外套裡, 在外套裡]
+  - type: tf
+    q: Tahun depan Zhongming tidak di Taiwan.
+    a: false
+  - type: mc
+    q: Apa yang ingin dibeli Zhongming?
+    options: [新的錢包, 新的外套, 新的手機]
+    a: 新的錢包
+---
+id: L08-12
+lesson: 8
+title: 我在台灣的一年
+titleId: Setahunku di Taiwan
+genre: ulangan
+level: 3
+grammar: [g8-1, g8-2, g7-1, g6-2]
+note: Teks ulangan panjang Bab 1–8.
+lines:
+  - zh: 我叫李中明，我是印尼人。去年九月，我從印尼到台灣來學中文。
+    id: Namaku Li Zhongming, aku orang Indonesia. September tahun lalu, aku datang dari Indonesia ke Taiwan untuk belajar bahasa Mandarin.
+  - zh: 我住在學校附近的宿舍。房間不大，可是很舒服。
+    id: Aku tinggal di asrama dekat sekolah. Kamarnya tidak besar, tapi nyaman.
+  - zh: 每天早上我七點起床，走路去學校。我們的中文課八點上課，十二點下課。
+    id: Setiap pagi aku bangun jam tujuh dan jalan kaki ke sekolah. Kelas bahasa Mandarin kami mulai jam delapan dan selesai jam dua belas.
+  - zh: 我的同學都很好：宜文是美國人，她很高，很漂亮；友美是日本人，她唱歌唱得真好聽。
+    id: "Teman-teman sekelasku baik semua: Yiwen orang Amerika, tinggi dan cantik; Tomomi orang Jepang, nyanyiannya merdu sekali."
+  - zh: 家樂是英國人，他很會運動；元真是韓國人，她是我們的新同學。
+    id: Jiale orang Inggris, dia pandai berolahraga; Yuanzhen orang Korea, dia teman sekelas baru kami.
+  - zh: 週末我們常常一起玩。我們去海邊游泳、去山上爬山、去電影院看電影，也去百貨公司買東西。
+    id: Akhir pekan kami sering bermain bersama. Kami berenang di pantai, mendaki gunung, menonton film di bioskop, dan juga berbelanja di mal.
+  - zh: 台灣的東西很好吃。我最喜歡牛肉麵跟小籠包，可是我不喜歡喝太甜的飲料。
+    id: Makanan Taiwan enak. Aku paling suka mi daging sapi dan xiaolongbao, tapi aku tidak suka minuman yang terlalu manis.
+  - zh: 我覺得中文很難學，可是很有趣。
+    id: Menurutku bahasa Mandarin sulit dipelajari, tapi menarik.
+  - zh: 因為老師很好，同學也很好，所以我每天都很開心。
+    id: Karena gurunya baik dan teman-temannya juga baik, aku senang setiap hari.
+  - zh: 明年我還要在台灣學中文。我想坐火車去很多地方看看。
+    id: Tahun depan aku masih mau belajar bahasa Mandarin di Taiwan. Aku ingin naik kereta untuk melihat-lihat banyak tempat.
+questions:
+  - type: short
+    zh: true
+    q: 中明住在哪裡？
+    a: [學校附近的宿舍, 宿舍]
+  - type: mc
+    q: Siapa yang pandai berolahraga?
+    options: [家樂, 友美, 元真]
+    a: 家樂
+  - type: tf
+    zh: true
+    q: 中明喜歡喝很甜的飲料。
+    a: false
+  - type: short
+    q: Apa rencana Zhongming tahun depan? (hanzi)
+    a: [在台灣學中文, 學中文, 坐火車去很多地方看看]

@@ -1,0 +1,356 @@
+id: R-01
+lesson: 4
+title: 這家餐廳的果汁很好喝
+titleId: Jus di restoran ini enak
+genre: dialog
+level: 3
+grammar: [g4-2, g4-4]
+note: Bacaan ulangan tambahan (Bab 1–4).
+lines:
+  - speaker: 宜文
+    zh: 國安，這家餐廳的果汁很好喝！
+    id: Guo'an, jus di restoran ini enak!
+  - speaker: 國安
+    zh: 是啊，這家的綠茶也很好喝。
+    id: Iya, teh hijaunya juga enak.
+  - speaker: 宜文
+    zh: 這個杯子很漂亮，是綠色的。
+    id: Gelas ini cantik, warnanya hijau.
+  - speaker: 國安
+    zh: 瓶子也是綠色的。這家店最喜歡綠色！
+    id: Botolnya juga hijau. Toko ini paling suka warna hijau!
+  - speaker: 宜文
+    zh: 我要兩杯果汁、一瓶綠茶，一共多少錢？
+    id: Aku mau dua gelas jus dan sebotol teh hijau, totalnya berapa?
+  - speaker: 店員
+    zh: 一杯果汁四十塊，一瓶綠茶二十五塊，一共一百零五塊。
+    id: Segelas jus empat puluh dolar, sebotol teh hijau dua puluh lima dolar, totalnya seratus lima dolar.
+  - speaker: 宜文
+    zh: 給您一百二十塊。
+    id: Ini seratus dua puluh dolar.
+  - speaker: 店員
+    zh: 好，找您十五塊。
+    id: Baik, kembaliannya lima belas dolar.
+  - speaker: 宜文
+    zh: 學校的商店也賣果汁嗎？
+    id: Toko di sekolah juga menjual jus?
+  - speaker: 國安
+    zh: 賣，那家商店的果汁不太好喝。
+    id: Jual, tapi jus di toko itu tidak terlalu enak.
+questions:
+  - type: short
+    zh: true
+    q: 一共多少錢？
+    a: [一百零五塊, 105]
+  - type: mc
+    q: Warna apa gelas dan botolnya?
+    options: [綠色, 紅色, 白色]
+    a: 綠色
+  - type: tf
+    q: Jus di toko sekolah enak sekali.
+    a: false
+---
+id: R-02
+lesson: 4
+title: 媽媽，我有一個問題
+titleId: Ma, aku punya pertanyaan
+genre: dialog
+level: 2
+grammar: [g4-3, g2-1]
+note: Bacaan ulangan tambahan (Bab 1–4). Keluarga Guru Wang di hari libur.
+lines:
+  - speaker: 女孩子
+    zh: 媽媽，今天是十月十日，我們不去學校嗎？
+    id: Ma, hari ini tanggal sepuluh Oktober, kita tidak ke sekolah?
+  - speaker: 王老師
+    zh: 今天是星期天，孩子們沒有課。
+    id: Hari ini Minggu, anak-anak tidak ada kelas.
+  - speaker: 女孩子
+    zh: 那我們去書店還是去吃牛肉麵？
+    id: Kalau begitu kita ke toko buku atau makan mi daging sapi?
+  - speaker: 男孩子
+    zh: 我很餓，我要吃牛肉麵！
+    id: Aku lapar, aku mau makan mi daging sapi!
+  - speaker: 王老師
+    zh: 我們都去！上午去書店，中午吃牛肉麵。
+    id: Kita lakukan dua-duanya! Pagi ke toko buku, siang makan mi daging sapi.
+  - speaker: 女孩子
+    zh: 媽媽，我有一個問題。
+    id: Ma, aku punya satu pertanyaan.
+  - speaker: 王老師
+    zh: 什麼問題？
+    id: Pertanyaan apa?
+  - speaker: 女孩子
+    zh: 牛肉麵很貴嗎？
+    id: Mi daging sapi mahal?
+  - speaker: 王老師
+    zh: 不貴，一碗一百塊。
+    id: Tidak mahal, seratus dolar semangkuk.
+  - speaker: 男孩子
+    zh: 太好了！我要兩碗！
+    id: Asyik! Aku mau dua mangkuk!
+questions:
+  - type: mc
+    q: Hari apa ini?
+    options: [星期天, 星期六, 星期一]
+    a: 星期天
+  - type: short
+    zh: true
+    q: 男孩子要幾碗牛肉麵？
+    a: [兩碗]
+---
+id: R-03
+lesson: 5
+title: 哥哥的大房子
+titleId: Rumah besar sang kakak
+genre: narasi
+level: 3
+grammar: [g5-1, g5-4, g5-5]
+note: Bacaan ulangan tambahan (Bab 1–5).
+lines:
+  - zh: 宜文的哥哥在美國有一棟大房子。
+    id: Kakak laki-laki Yiwen punya sebuah rumah besar di Amerika.
+  - zh: 房子裡有三間臥室、一個客廳跟一個大廚房。
+    id: Di dalam rumah ada tiga kamar tidur, satu ruang keluarga, dan satu dapur besar.
+  - zh: 客廳裡的家具都很新。
+    id: Perabot di ruang keluarga semuanya baru.
+  - zh: 房子外面有一匹馬、兩頭豬、三隻雞。
+    id: Di luar rumah ada seekor kuda, dua ekor babi, dan tiga ekor ayam.
+  - zh: 早上太陽很好，馬常常在外面曬太陽。
+    id: Pagi hari mataharinya cerah, kudanya sering berjemur di luar.
+  - zh: 廚房裡有一隻老鼠，哥哥的貓每天都找老鼠。
+    id: Di dapur ada seekor tikus, kucing kakaknya setiap hari mencari tikus itu.
+  - zh: 宜文很想去哥哥家玩。
+    id: Yiwen ingin sekali bermain ke rumah kakaknya.
+questions:
+  - type: short
+    zh: true
+    q: 房子裡有幾間臥室？
+    a: [三間, 三間臥室]
+  - type: mc
+    q: Hewan apa yang sering berjemur?
+    options: [馬, 豬, 雞]
+    a: 馬
+  - type: tf
+    q: Kucingnya mencari tikus setiap hari.
+    a: true
+---
+id: R-04
+lesson: 6
+title: 我們都喜歡運動
+titleId: Kami semua suka olahraga
+genre: deskripsi
+level: 3
+grammar: [g6-1, g6-2]
+note: Bacaan ulangan tambahan (Bab 1–6).
+lines:
+  - zh: 我們學校的學生都喜歡運動。
+    id: Murid-murid di sekolah kami semua suka olahraga.
+  - zh: 男同學喜歡打籃球、踢足球，女同學喜歡打網球、游泳。
+    id: Murid laki-laki suka main basket dan sepak bola, murid perempuan suka main tenis dan berenang.
+  - zh: 家樂會打棒球，他打棒球打得很好。
+    id: Jiale bisa main bisbol, dia main bisbol dengan bagus.
+  - zh: 中明不會打棒球，他覺得足球最有趣。
+    id: Zhongming tidak bisa main bisbol, menurutnya sepak bola paling seru.
+  - zh: 星期五有籃球比賽，大家都去看。
+    id: Hari Jumat ada pertandingan basket, semua orang pergi menonton.
+  - zh: 家樂有一支新手機，他常常在手機上看比賽。
+    id: Jiale punya ponsel baru, dia sering menonton pertandingan di ponselnya.
+  - zh: 週末我們也去海邊，在海裡游泳。
+    id: Akhir pekan kami juga ke pantai, berenang di laut.
+  - zh: 老師說：「運動很好，可是不要太累！下課以後運動，晚上應該學習。」
+    id: 'Guru berkata: "Olahraga itu bagus, tapi jangan terlalu lelah! Berolahragalah setelah kelas, malamnya sebaiknya belajar."'
+questions:
+  - type: mc
+    q: Siapa yang bisa main bisbol?
+    options: [家樂, 中明, 老師]
+    a: 家樂
+  - type: tf
+    zh: true
+    q: 中明打棒球打得很好。
+    a: false
+  - type: short
+    zh: true
+    q: 星期五有什麼比賽？
+    a: [籃球比賽, 籃球]
+---
+id: R-05
+lesson: 7
+title: 爸爸媽媽到台灣來
+titleId: Ayah dan ibu datang ke Taiwan
+genre: narasi
+level: 3
+grammar: [g7-1, g7-2, g6-2]
+note: Bacaan ulangan tambahan (Bab 1–7).
+lines:
+  - zh: 元真的爸爸媽媽從韓國到台灣來找她。
+    id: Ayah dan ibu Yuanzhen datang dari Korea ke Taiwan untuk mengunjunginya.
+    gloss: { 找: mengunjungi }
+  - zh: 他們坐飛機來。那架飛機很大，飛得很快。
+    id: Mereka datang naik pesawat. Pesawat itu besar dan terbang dengan cepat.
+  - zh: 他們住在學校附近的旅館。旅館不大，可是很舒服。
+    id: Mereka menginap di penginapan dekat sekolah. Penginapannya tidak besar, tapi nyaman.
+  - zh: 元真送爸爸一支手錶。爸爸說：「這支手錶很好看！」
+    id: 'Yuanzhen memberi ayahnya sebuah jam tangan. Ayahnya berkata: "Jam tangan ini bagus!"'
+  - zh: 他們一起坐捷運去很多地方。
+    id: Mereka naik MRT bersama ke banyak tempat.
+  - zh: 媽媽覺得台北很方便，可是夏天太熱了。
+    id: Menurut ibunya Taipei praktis, tapi musim panasnya terlalu panas.
+  - zh: 星期天，爸爸媽媽坐飛機回韓國。元真很想他們。
+    id: Hari Minggu, ayah dan ibunya pulang ke Korea naik pesawat. Yuanzhen sangat merindukan mereka.
+questions:
+  - type: short
+    zh: true
+    q: 元真送爸爸什麼？
+    a: [手錶, 一支手錶]
+  - type: mc
+    q: Di mana orang tua Yuanzhen menginap?
+    options: [旅館, 宿舍, 飯店]
+    a: 旅館
+  - type: tf
+    q: Ibu Yuanzhen merasa Taipei tidak praktis.
+    a: false
+---
+id: R-06
+lesson: 8
+title: 好學還是難學？
+titleId: Mudah atau sulit dipelajari?
+genre: dialog
+level: 3
+grammar: [g8-1, g5-3]
+note: Bacaan ulangan tambahan (Bab 1–8). 家朋 baru tiba di Taiwan.
+lines:
+  - speaker: 家朋
+    zh: 宜文，中文好學嗎？
+    id: Yiwen, bahasa Mandarin mudah dipelajari?
+  - speaker: 宜文
+    zh: 有的時候好學，有的時候難學。
+    id: Kadang mudah, kadang sulit.
+  - speaker: 家朋
+    zh: 台北的路好找嗎？
+    id: Jalan-jalan di Taipei mudah dicari?
+  - speaker: 宜文
+    zh: 很好找。有捷運，也有地圖，很容易。
+    id: Mudah. Ada MRT, ada peta juga, gampang.
+  - speaker: 家朋
+    zh: 台灣的腳踏車好騎嗎？
+    id: Sepeda di Taiwan enak dikendarai?
+  - speaker: 宜文
+    zh: 好騎！可是山上的路很難騎。
+    id: Enak! Tapi jalan di gunung sulit dilalui sepeda.
+  - speaker: 家朋
+    zh: 妳喜歡唱中文歌嗎？
+    id: Kamu suka menyanyi lagu Mandarin?
+  - speaker: 宜文
+    zh: 喜歡。這首歌很好唱，那首歌很難唱。可是我唱得很難聽！
+    id: Suka. Lagu ini mudah dinyanyikan, lagu itu sulit. Tapi suaraku jelek!
+  - speaker: 家朋
+    zh: 台灣有難吃的東西嗎？
+    id: Ada makanan yang tidak enak di Taiwan?
+  - speaker: 宜文
+    zh: 有！那家飯館的麵很難吃，飲料也很難喝。
+    id: Ada! Mi di rumah makan itu tidak enak, minumannya juga tidak enak.
+  - speaker: 家朋
+    zh: 妳明天有時間嗎？我們一起去吃東西吧！
+    id: Besok kamu ada waktu? Kita makan bersama, yuk!
+  - speaker: 宜文
+    zh: 好啊！我在樓下等你。
+    id: Boleh! Aku tunggu kamu di lantai bawah.
+  - speaker: 家朋
+    zh: 好，我在樓上。
+    id: Oke, aku di lantai atas.
+questions:
+  - type: mc
+    q: Menurut Yiwen, jalan di gunung…
+    options: [很難騎, 很好騎, 很好找]
+    a: 很難騎
+  - type: tf
+    zh: true
+    q: 宜文唱歌唱得很好聽。
+    a: false
+  - type: short
+    zh: true
+    q: 宜文在哪裡等家朋？
+    a: [樓下, 在樓下]
+---
+id: R-07
+lesson: 8
+title: 新的一年快要來了
+titleId: Tahun baru sebentar lagi tiba
+genre: narasi
+level: 3
+grammar: [g8-5, g8-2]
+note: Bacaan ulangan tambahan (Bab 1–8).
+lines:
+  - zh: 十二月三十一號晚上，快十二點了。
+    id: Malam tanggal tiga puluh satu Desember, hampir jam dua belas.
+    gloss: { 快: hampir }
+  - zh: 新的一年快要來了。
+    id: Tahun baru sebentar lagi tiba.
+  - zh: 友美在家看電視，她想：「明年我要做什麼？」
+    id: 'Tomomi menonton televisi di rumah, dia berpikir: "Tahun depan aku mau melakukan apa?"'
+  - zh: 她想跟宜文一起去日本玩。
+    id: Dia ingin pergi berlibur ke Jepang bersama Yiwen.
+    gloss: { 跟: dengan }
+  - zh: 她也想學打網球，因為網球很有趣。
+    id: Dia juga ingin belajar tenis, karena tenis seru.
+  - zh: 她要買一件新的大衣。黃的、黑的，她都喜歡。
+    id: Dia mau membeli mantel baru. Yang kuning maupun yang hitam, dia suka keduanya.
+  - zh: 友美覺得時間太快了！
+    id: Tomomi merasa waktu berlalu terlalu cepat!
+  - zh: 十二點了！大家都說：「新年快樂！」
+    id: 'Jam dua belas! Semua orang berkata: "Selamat tahun baru!"'
+questions:
+  - type: short
+    zh: true
+    q: 友美想跟誰去日本？
+    a: [宜文, 跟宜文]
+  - type: tf
+    q: Tomomi ingin belajar tenis tahun depan.
+    a: true
+  - type: mc
+    q: Kenapa Tomomi ingin belajar tenis?
+    options: [因為網球很有趣, 因為網球很容易, 因為宜文會打網球]
+    a: 因為網球很有趣
+---
+id: R-08
+lesson: 8
+title: 給爸爸媽媽的信
+titleId: Surat untuk ayah dan ibu
+genre: surat
+level: 3
+grammar: [g4-1, g8-2, g6-3]
+note: Bacaan ulangan tambahan (Bab 1–8). Surat Zhongming untuk orang tuanya di Indonesia.
+lines:
+  - zh: 爸爸、媽媽：
+    id: Ayah, Ibu,
+  - zh: 你們好嗎？我在台灣很好，請不要想我。
+    id: Apa kabar? Aku baik-baik saja di Taiwan, jangan terlalu memikirkanku.
+  - zh: 我住在學校附近的宿舍，房間很舒服。宿舍樓下有一家超市，很方便。
+    id: Aku tinggal di asrama dekat sekolah, kamarnya nyaman. Di lantai bawah asrama ada supermarket, sangat praktis.
+  - zh: 每天我跟同學一起上課。我們的老師姓王，她很年輕，也很好。
+    id: Setiap hari aku masuk kelas bersama teman-teman. Guru kami bermarga Wang, dia muda dan baik.
+  - zh: 我的中文說得不錯了，我也有很多好朋友。
+    id: Bahasa Mandarinku sudah lumayan, aku juga punya banyak sahabat.
+  - zh: 星期六我們坐火車去海邊，海邊的風景真漂亮！
+    id: Hari Sabtu kami naik kereta ke pantai, pemandangannya indah sekali!
+  - zh: 台灣的東西很好吃，可是我最想吃媽媽做的飯。
+    id: Makanan Taiwan enak, tapi yang paling aku rindukan masakan Ibu.
+  - zh: 最近天氣有一點兒冷。媽媽送我的毛衣，我每天都穿。
+    id: Akhir-akhir ini cuaca agak dingin. Sweter pemberian Ibu, aku pakai setiap hari.
+  - zh: 因為明年一月有時間，所以我想回印尼。你們到機場來吧！
+    id: Karena Januari tahun depan ada waktu, aku ingin pulang ke Indonesia. Jemput aku di bandara, ya!
+  - zh: 中明　十二月二十號
+    id: Zhongming, 20 Desember
+questions:
+  - type: short
+    zh: true
+    q: 宿舍樓下有什麼？
+    a: [超市, 一家超市]
+  - type: mc
+    q: Apa yang dipakai Zhongming setiap hari?
+    options: [毛衣, 大衣, 外套]
+    a: 毛衣
+  - type: tf
+    q: Zhongming ingin pulang ke Indonesia pada bulan Januari.
+    a: true
