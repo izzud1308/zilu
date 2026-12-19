@@ -1,0 +1,490 @@
+id: L06-01
+lesson: 6
+title: 週末去打網球吧！
+titleId: Akhir pekan main tenis yuk!
+genre: dialog
+level: 2
+grammar: [g6-1, g6-2, g5-3]
+lines:
+  - speaker: 家樂
+    zh: 中明，你平常週末做什麼？
+    id: Zhongming, biasanya akhir pekan kamu ngapain?
+  - speaker: 中明
+    zh: 我常常在家上網、看電影。你呢？
+    id: Aku sering di rumah main internet dan nonton film. Kamu?
+  - speaker: 家樂
+    zh: 我喜歡運動，我常常打網球。
+    id: Aku suka olahraga, aku sering main tenis.
+  - speaker: 中明
+    zh: 你網球打得怎麼樣？
+    id: Permainan tenismu bagaimana?
+  - speaker: 家樂
+    zh: 打得不錯。你會打網球嗎？
+    id: Lumayan. Kamu bisa main tenis?
+  - speaker: 中明
+    zh: 不會，可是我很想學。
+    id: Tidak bisa, tapi aku ingin sekali belajar.
+  - speaker: 家樂
+    zh: 好！星期六上午我們去打網球吧！
+    id: Oke! Sabtu pagi kita main tenis, yuk!
+  - speaker: 中明
+    zh: 好啊！可是我只會跑步。
+    id: Boleh! Tapi aku cuma bisa lari.
+  - speaker: 家樂
+    zh: 沒問題，你可以跟我學。
+    id: Tidak masalah, kamu bisa belajar dariku.
+questions:
+  - type: short
+    zh: true
+    q: 中明平常週末做什麼？
+    a: [上網、看電影, 上網, 看電影, 在家上網、看電影]
+  - type: tf
+    zh: true
+    q: 中明會打網球。
+    a: false
+  - type: mc
+    q: Kapan mereka bermain tenis?
+    options: [星期六上午, 星期天下午, 星期五晚上]
+    a: 星期六上午
+---
+id: L06-02
+lesson: 6
+title: 妳會不會游泳？
+titleId: Kamu bisa berenang?
+genre: dialog
+level: 2
+grammar: [g6-1, g6-2, g6-4]
+lines:
+  - speaker: 友美
+    zh: 宜文，後天我們去海邊，好不好？
+    id: Yiwen, lusa kita ke pantai, ya?
+  - speaker: 宜文
+    zh: 好啊！海邊的風景很漂亮。
+    id: Boleh! Pemandangan pantainya indah.
+  - speaker: 友美
+    zh: 妳會不會游泳？
+    id: Kamu bisa berenang tidak?
+  - speaker: 宜文
+    zh: 會，我游得很快。妳呢？
+    id: Bisa, aku berenang dengan cepat. Kamu?
+  - speaker: 友美
+    zh: 我不會游泳，我只喜歡在海邊曬太陽。
+    id: Aku tidak bisa berenang, aku cuma suka berjemur di pantai.
+  - speaker: 宜文
+    zh: 游泳很有趣，妳應該學。
+    id: Berenang itu seru, kamu sebaiknya belajar.
+  - speaker: 友美
+    zh: 那妳可以幫我嗎？
+    id: Kalau begitu, kamu bisa bantu aku?
+  - speaker: 宜文
+    zh: 可以！
+    id: Bisa!
+questions:
+  - type: tf
+    zh: true
+    q: 友美會游泳。
+    a: false
+  - type: short
+    zh: true
+    q: 她們什麼時候去海邊？
+    a: [後天]
+  - type: mc
+    q: Menurut Yiwen, berenang itu…
+    options: [很有趣, 很累, 很慢]
+    a: 很有趣
+---
+id: L06-03
+lesson: 6
+title: 這部電影很有趣
+titleId: Film ini seru
+genre: dialog
+level: 2
+grammar: [g6-3, g6-4]
+lines:
+  - speaker: 國安
+    zh: 前天我去電影院看電影。
+    id: Kemarin lusa aku ke bioskop menonton film.
+  - speaker: 宜文
+    zh: 什麼電影？好看嗎？
+    id: Film apa? Bagus?
+  - speaker: 國安
+    zh: 一部日本電影，我覺得很有趣。
+    id: Film Jepang, menurutku seru.
+  - speaker: 宜文
+    zh: 電影院人多不多？
+    id: Bioskopnya ramai tidak?
+  - speaker: 國安
+    zh: 很多！我覺得電影院有一點兒冷。
+    id: Ramai! Menurutku bioskopnya agak dingin.
+  - speaker: 宜文
+    zh: 我也想看那部電影。週末你可以跟我一起去嗎？
+    id: Aku juga ingin nonton film itu. Akhir pekan kamu bisa pergi bersamaku?
+  - speaker: 國安
+    zh: 可以啊！我想再看！
+    id: Bisa! Aku mau nonton lagi!
+questions:
+  - type: mc
+    q: Film apa yang ditonton Guo'an?
+    options: [日本電影, 美國電影, 臺灣電影]
+    a: 日本電影
+  - type: tf
+    q: Guo'an merasa bioskopnya agak panas.
+    a: false
+  - type: short
+    zh: true
+    q: 國安什麼時候去看電影？
+    a: [前天]
+---
+id: L06-04
+lesson: 6
+title: 家樂的興趣
+titleId: Hobi Jiale
+genre: narasi
+level: 3
+grammar: [g6-1, g6-2]
+lines:
+  - zh: 家樂的興趣很多。
+    id: Hobi Jiale banyak.
+  - zh: 他喜歡運動：打網球、打籃球、游泳，他都會。
+    id: "Dia suka olahraga: main tenis, main basket, berenang — semuanya dia bisa."
+  - zh: 他跑步跑得很快。
+    id: Dia berlari dengan cepat.
+  - zh: 家樂也喜歡唱歌。他唱歌唱得真好！
+    id: Jiale juga suka bernyanyi. Nyanyiannya bagus sekali!
+  - zh: 他會唱幾首中文歌。
+    id: Dia bisa menyanyikan beberapa lagu Mandarin.
+    gloss: { 幾: beberapa }
+  - zh: 畫畫，家樂畫得不好，他畫得很慢。
+    id: Menggambar, Jiale tidak pandai, dia menggambar dengan lambat.
+  - zh: 他家有一部電腦。平常他下課以後去打球，晚上在家上網、聽音樂。
+    id: Di rumahnya ada sebuah komputer. Biasanya setelah kelas dia main bola, malamnya berinternet dan mendengarkan musik di rumah.
+  - zh: 家樂說：「有興趣的東西，應該每天做！」
+    id: 'Jiale berkata: "Hal yang kita minati sebaiknya dilakukan setiap hari!"'
+questions:
+  - type: tf
+    zh: true
+    q: 家樂畫畫畫得很好。
+    a: false
+  - type: short
+    zh: true
+    q: 家樂會唱什麼歌？
+    a: [中文歌, 幾首中文歌]
+  - type: mc
+    q: Apa yang dilakukan Jiale setelah kelas?
+    options: [打球, 畫畫, 看電影]
+    a: 打球
+---
+id: L06-05
+lesson: 6
+title: 去爬山
+titleId: Mendaki gunung
+genre: narasi
+level: 3
+grammar: [g6-2, g6-3]
+lines:
+  - zh: 星期六，我們去爬山。
+    id: Hari Sabtu kami mendaki gunung.
+  - zh: 早上七點，我們在學校前面見。
+    id: Jam tujuh pagi kami bertemu di depan sekolah.
+  - zh: 中明、宜文、友美跟我，一共四個人，我們騎四輛腳踏車去。
+    id: Zhongming, Yiwen, Tomomi, dan aku — empat orang — kami pergi naik empat sepeda.
+  - zh: 山上的風景真漂亮！
+    id: Pemandangan di atas gunung indah sekali!
+  - zh: 我們爬得很慢，宜文爬得最快。
+    id: Kami mendaki dengan lambat, Yiwen yang paling cepat.
+  - zh: 中午我們在山上吃三明治、喝水。
+    id: Siang kami makan sandwich dan minum air di atas gunung.
+  - zh: 下午有一點兒熱，大家都想休息。
+    id: Sore agak panas, semua orang ingin istirahat.
+  - zh: 晚上回家，我覺得很累，可是很高興。
+    id: Malamnya pulang, aku merasa lelah tapi senang.
+  - zh: 我們應該常常爬山！
+    id: Kita seharusnya sering mendaki gunung!
+note: 'Kata "我" di teks ini adalah 國安.'
+questions:
+  - type: mc
+    q: Siapa yang mendaki paling cepat?
+    options: [宜文, 中明, 友美]
+    a: 宜文
+  - type: short
+    zh: true
+    q: 中午他們吃什麼？
+    a: [三明治, 吃三明治]
+  - type: short
+    q: Mereka pergi ke gunung naik apa? (hanzi)
+    a: [騎腳踏車, 腳踏車, 騎腳踏車去]
+---
+id: L06-06
+lesson: 6
+title: 運動比賽
+titleId: Lomba olahraga
+genre: deskripsi
+level: 3
+grammar: [g6-1, g6-2]
+lines:
+  - zh: 這個星期五，學校有運動比賽。
+    id: Jumat ini sekolah mengadakan lomba olahraga.
+  - zh: 比賽有跑步、游泳、打籃球、踢足球。
+    id: Lombanya ada lari, renang, basket, dan sepak bola.
+  - zh: 中明跑得很快，他要跑步。
+    id: Zhongming berlari dengan cepat, dia ikut lari.
+  - zh: 宜文游泳游得很好，她要游泳。
+    id: Yiwen pandai berenang, dia ikut renang.
+  - zh: 友美不會游泳，也不會打球。
+    id: Tomomi tidak bisa berenang, juga tidak bisa main bola.
+  - zh: 她只會唱歌，她可以在比賽的時候唱歌！
+    id: Dia hanya bisa menyanyi; dia bisa menyanyi saat lomba!
+  - zh: 家樂打籃球打得真好，他要打籃球。
+    id: Jiale main basket dengan sangat bagus, dia ikut basket.
+  - zh: 大家都覺得這個比賽很有趣。
+    id: Semua orang merasa lomba ini seru.
+questions:
+  - type: mc
+    q: Apa yang akan dilakukan Tomomi saat lomba?
+    options: [唱歌, 游泳, 跑步]
+    a: 唱歌
+  - type: tf
+    zh: true
+    q: 宜文要踢足球。
+    a: false
+---
+id: L06-07
+lesson: 6
+title: 在公園散步
+titleId: Jalan-jalan di taman
+genre: deskripsi
+level: 2
+mode: expanded
+baru:
+  公園: "gōngyuán | taman"
+  散步: "sànbù | berjalan santai"
+grammar: [g5-4, g5-5]
+lines:
+  - zh: 宜文家旁邊有一個公園。
+    id: Di samping rumah Yiwen ada sebuah taman.
+  - zh: 公園不大，可是風景很漂亮。
+    id: Tamannya tidak besar, tapi pemandangannya indah.
+  - zh: 宜文平常早上在公園散步。
+    id: Biasanya pagi hari Yiwen berjalan santai di taman.
+  - zh: 有的時候她跟狗一起散步。
+    id: Kadang-kadang dia berjalan bersama anjingnya.
+  - zh: 公園裡人很多：有的人跑步，有的人跳舞，有的人散步。
+    id: "Taman itu ramai: ada yang lari, ada yang menari, ada yang berjalan santai."
+  - zh: 宜文覺得散步很好，不太累。
+    id: Menurut Yiwen jalan santai itu bagus, tidak terlalu melelahkan.
+  - zh: 她很喜歡這個公園。
+    id: Dia sangat suka taman ini.
+questions:
+  - type: short
+    zh: true
+    q: 宜文平常什麼時候散步？
+    a: [早上]
+  - type: tf
+    q: Di taman itu ada orang yang menari.
+    a: true
+---
+id: L06-08
+lesson: 6
+title: 媽媽，我可以去嗎？
+titleId: Ma, boleh aku pergi?
+genre: pesan
+level: 2
+grammar: [g6-4, g6-2]
+lines:
+  - speaker: 友美
+    zh: 媽媽，週末我可以跟同學去看電影嗎？
+    id: Ma, akhir pekan aku boleh nonton film dengan teman sekelas?
+  - speaker: 媽媽
+    zh: 可以。幾點回家？
+    id: Boleh. Jam berapa pulang?
+  - speaker: 友美
+    zh: 晚上九點半。
+    id: Jam setengah sepuluh malam.
+  - speaker: 媽媽
+    zh: 好，可是你應該九點回家。
+    id: Oke, tapi sebaiknya jam sembilan sudah pulang.
+  - speaker: 友美
+    zh: 好！我九點回家。
+    id: Baik! Aku pulang jam sembilan.
+  - speaker: 媽媽
+    zh: 你們看什麼電影？
+    id: Kalian nonton film apa?
+  - speaker: 友美
+    zh: 一部美國電影，聽說很有趣。
+    id: Film Amerika, katanya seru.
+  - speaker: 媽媽
+    zh: 好，玩得開心！
+    id: Oke, selamat bersenang-senang!
+questions:
+  - type: short
+    zh: true
+    q: 媽媽說友美應該幾點回家？
+    a: [九點]
+  - type: mc
+    q: Film apa yang akan mereka tonton?
+    options: [美國電影, 日本電影, 中國電影]
+    a: 美國電影
+---
+id: L06-09
+lesson: 6
+title: 有一點兒累
+titleId: Agak lelah
+genre: catatan
+level: 2
+grammar: [g6-2, g6-3]
+lines:
+  - zh: 四月八號，星期三。
+    id: Delapan April, hari Rabu.
+  - zh: 今天上午有中文課，下午有運動課。
+    id: Hari ini pagi ada kelas bahasa Mandarin, sore ada kelas olahraga.
+  - zh: 運動課我們踢足球，我踢得不好。
+    id: Di kelas olahraga kami main sepak bola, mainku tidak bagus.
+  - zh: 下課以後，我在圖書館上網。
+    id: Setelah kelas, aku berinternet di perpustakaan.
+  - zh: 晚上我想看電影，可是我有一點兒累。
+    id: Malam aku ingin menonton film, tapi aku agak lelah.
+  - zh: 我應該休息。
+    id: Aku sebaiknya istirahat.
+  - zh: 明天我要早上六點起床去跑步！
+    id: Besok aku mau bangun jam enam pagi untuk lari!
+questions:
+  - type: tf
+    zh: true
+    q: 她今天晚上去看電影。
+    a: false
+  - type: short
+    zh: true
+    q: 運動課他們做什麼？
+    a: [踢足球]
+---
+id: L06-10
+lesson: 6
+title: 電影院
+titleId: Bioskop
+genre: realia
+level: 2
+grammar: [g6-4]
+note: Papan pengumuman di pintu bioskop.
+lines:
+  - zh: 電影院
+    id: Bioskop
+  - zh: 今天的電影：
+    id: "Film hari ini:"
+  - zh: 《海邊》：下午兩點、晚上七點
+    id: '"Pantai": jam dua siang, jam tujuh malam'
+  - zh: 《她的狗》：下午四點半
+    id: '"Anjingnya": jam setengah lima sore'
+  - zh: 電影院裡不可以吃東西，不可以說話。
+    id: Di dalam bioskop tidak boleh makan dan tidak boleh berbicara.
+  - zh: 你可以喝水，也可以在機器買飲料。
+    id: Kamu boleh minum air, juga boleh membeli minuman di mesin.
+  - zh: 停車：電影院後面
+    id: "Parkir: di belakang bioskop"
+questions:
+  - type: tf
+    zh: true
+    q: 電影院裡可以吃東西。
+    a: false
+  - type: short
+    zh: true
+    q: 《她的狗》幾點？
+    a: [下午四點半, 四點半]
+  - type: mc
+    q: Di mana tempat parkirnya?
+    options: [電影院後面, 電影院前面, 電影院旁邊]
+    a: 電影院後面
+---
+id: L06-11
+lesson: 6
+title: 中明學打網球
+titleId: Zhongming belajar tenis
+genre: cerita
+level: 2
+series: zhongming
+grammar: [g6-2, g6-4]
+note: Cerita bersambung, episode 6.
+lines:
+  - speaker: 家樂
+    zh: 中明，你應該跑得快一點！
+    id: Zhongming, larimu harus lebih cepat!
+  - speaker: 中明
+    zh: 我跑得很慢……
+    id: Aku larinya lambat…
+  - speaker: 家樂
+    zh: 沒問題，慢慢來。
+    id: Tidak masalah, pelan-pelan saja.
+  - speaker: 中明
+    zh: 家樂，你打得真好！
+    id: Jiale, permainanmu bagus sekali!
+  - speaker: 家樂
+    zh: 你也打得不錯！你學得真快。
+    id: Permainanmu juga lumayan! Kamu cepat belajar.
+  - speaker: 中明
+    zh: 我覺得網球很有趣！
+    id: Menurutku tenis seru!
+  - speaker: 中明
+    zh: 我們後天可以再來嗎？
+    id: Lusa kita boleh datang lagi?
+  - speaker: 家樂
+    zh: 可以啊！
+    id: Tentu boleh!
+questions:
+  - type: tf
+    q: Menurut Jiale, Zhongming belajar dengan cepat.
+    a: true
+  - type: short
+    zh: true
+    q: 他們什麼時候再來打網球？
+    a: [後天]
+---
+id: L06-12
+lesson: 6
+title: 友美的興趣
+titleId: Hobi Tomomi
+genre: ulangan
+level: 3
+grammar: [g6-1, g6-2]
+note: Teks ulangan panjang Bab 1–6.
+lines:
+  - zh: 我叫小林友美，我是日本人。
+    id: Namaku Kobayashi Tomomi, aku orang Jepang.
+  - zh: 我在台灣學中文，我覺得中文很有趣。
+    id: Aku belajar bahasa Mandarin di Taiwan, menurutku bahasa Mandarin menarik.
+  - zh: 我的興趣是唱歌跟畫畫。
+    id: Hobiku menyanyi dan menggambar.
+  - zh: 我會唱很多首中文歌，我唱得不錯。
+    id: Aku bisa menyanyikan banyak lagu Mandarin, nyanyianku lumayan.
+  - zh: 畫畫，我畫得不太好，可是我很喜歡。
+    id: Menggambar, aku tidak terlalu pandai, tapi aku sangat suka.
+  - zh: 我不太會運動。我不會游泳，也不會打網球。
+    id: Aku kurang bisa berolahraga. Aku tidak bisa berenang, juga tidak bisa main tenis.
+  - zh: 我只會跑步，可是我跑得很慢。
+    id: Aku cuma bisa lari, tapi lariku lambat.
+  - zh: 平常下課以後，我在宿舍上網、聽音樂。
+    id: Biasanya setelah kelas, aku berinternet dan mendengarkan musik di asrama.
+  - zh: 有的時候我跟宜文去電影院看電影。
+    id: Kadang-kadang aku dan Yiwen pergi ke bioskop menonton film.
+  - zh: 星期天我們去海邊。海邊的風景真漂亮！
+    id: Hari Minggu kami ke pantai. Pemandangan pantainya indah sekali!
+  - zh: 宜文游泳游得很快，我在海邊曬太陽、吃三明治。
+    id: Yiwen berenang dengan cepat, aku berjemur dan makan sandwich di pantai.
+  - zh: 宜文說我應該學游泳，我覺得她說得很好。
+    id: Yiwen bilang aku sebaiknya belajar berenang, menurutku dia benar.
+  - zh: 後天學校有運動比賽，我要跑步。我應該每天跑步！
+    id: Lusa sekolah ada lomba olahraga, aku ikut lari. Aku seharusnya lari setiap hari!
+questions:
+  - type: short
+    zh: true
+    q: 友美的興趣是什麼？
+    a: [唱歌跟畫畫, 唱歌, 畫畫]
+  - type: tf
+    zh: true
+    q: 友美跑得很快。
+    a: false
+  - type: mc
+    q: Apa yang dilakukan Tomomi di pantai?
+    options: [曬太陽、吃三明治, 游泳, 打網球]
+    a: 曬太陽、吃三明治
+  - type: order
+    q: "Urutkan kalimat dari teks: 去海邊 / 上網、聽音樂 / 運動比賽"
+    a: [上網、聽音樂, 去海邊, 運動比賽]
