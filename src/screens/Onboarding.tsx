@@ -47,7 +47,7 @@ export function Onboarding() {
       }
     }
     setSummary({ strong, weak });
-    setSettings({ currentLesson: upTo, onboarded: true });
+    setSettings({ currentLesson: upTo });
     setStage('done');
   };
 
@@ -87,11 +87,12 @@ export function Onboarding() {
 
   if (stage === 'test') {
     const q = questions[i];
-    if (!q) { finish(answers); return <div className="zl-page zl-page--narrow"><p className="zl-muted">Menghitung…</p></div>; }
+    if (!q) return <div className="zl-page zl-page--narrow"><p className="zl-muted">Menghitung…</p></div>;
     const pick = (o: string | null) => {
       const a = { ...answers, [q.w.id]: o === q.w.arti };
       setAnswers(a);
-      if (i + 1 >= questions.length) finish(a); else setI(i + 1);
+      setI(i + 1);
+      if (i + 1 >= questions.length) finish(a);
     };
     return (
       <div className="zl-page zl-page--narrow">
@@ -113,8 +114,8 @@ export function Onboarding() {
       <h1 className="display-l">Siap.</h1>
       <p className="body-l">{summary.strong.length ? <>Bab {summary.strong.join(', ')} ditandai sudah dikenal (pensil) — kata-katanya akan diulang sesuai jadwal sampai menjadi tinta.</> : 'Belum ada bab yang ditandai kuat.'} {summary.weak.length > 0 && <>Bab {summary.weak.join(', ')} akan dipelajari lewat Belajar per Bab.</>}</p>
       <div className="zl-row-flex zl-gap-2 zl-wrap">
-        <button className="zl-btn zl-btn--primary zl-btn--xl" onClick={() => go('/session?len=10')}>Sesi pertama (10 menit)<ArrowRight size={18} /></button>
-        <a className="zl-btn zl-btn--secondary zl-btn--xl" href="#/">Ke Hari ini</a>
+        <button className="zl-btn zl-btn--primary zl-btn--xl" onClick={() => { setSettings({ onboarded: true }); go('/session?len=10'); }}>Sesi pertama (10 menit)<ArrowRight size={18} /></button>
+        <button className="zl-btn zl-btn--secondary zl-btn--xl" onClick={() => { setSettings({ onboarded: true }); go('/'); }}>Ke Hari ini</button>
       </div>
     </div>
   );

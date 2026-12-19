@@ -31,6 +31,8 @@ type Feedback = {
 };
 
 const isHan = (s: string) => /[\u3400-\u9fff]/.test(s);
+/** Kinds with typed answers, where "Aku sebenarnya benar" (typo override) makes sense. */
+const TYPED = new Set(['meaning-type', 'hanzi-type', 'pinyin-type', 'classifier', 'dictation', 'fill', 'correct', 'transform', 'translate-zh', 'translate-id']);
 
 /** One exercise screen: prompt, answer area, then a feedback panel. Calls onNext with the final result. */
 export function ExerciseView({ item, onNext, overridesLeft }: { item: SessionItem; onNext: (r: ExResult | null) => void; overridesLeft: number }) {
@@ -50,7 +52,7 @@ export function ExerciseView({ item, onNext, overridesLeft }: { item: SessionIte
     <div className={`zl-ex ${fb ? (fb.result.correct ? 'is-ok' : 'is-bad') : ''}`}>
       <p className="zl-ex__kind zl-eyebrow">{EX_LABEL[ex.kind]}{ex.word && ex.word.lesson !== 'W' ? ` · Bab ${ex.word.lesson}` : ex.grammar ? ` · Bab ${ex.grammar.lesson}` : ''}</p>
       <Body ex={ex} done={!!fb} finish={finish} />
-      {fb && <FeedbackPanel fb={fb} overridesLeft={overridesLeft} onNext={(override) => onNext(override ? { ...fb.result, correct: true, rating: Rating.Good, overridden: true, errorKind: undefined } : fb.result)} />}
+      {fb && <FeedbackPanel fb={fb} overridesLeft={TYPED.has(ex.kind) ? overridesLeft : 0} onNext={(override) => onNext(override ? { ...fb.result, correct: true, rating: Rating.Good, overridden: true, errorKind: undefined } : fb.result)} />}
     </div>
   );
 }

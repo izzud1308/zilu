@@ -34,7 +34,7 @@ export function Today() {
   const now = new Date();
   // words close to being forgotten: introduced, meaning retrievability lowest
   const fading = [...prog.words.keys()].map(id => ({ id, r: prog.traces.get(traceKey(id, 'R')) })).filter(x => x.r && x.r.card.reps > 0)
-    .map(x => ({ id: x.id, p: retrievability(x.r!, now) })).sort((a, b) => a.p - b.p).slice(0, 6);
+    .map(x => ({ id: x.id, p: retrievability(x.r!, now) })).filter(x => x.p < 0.93).sort((a, b) => a.p - b.p).slice(0, 6);
   const studied = c.grammar.filter(g => prog.traces.has(traceKey(g.id, 'G')));
   const weekPattern = studied.length ? studied[studied.length - 1] : c.grammar.find(g => g.lesson === Math.max(1, set.currentLesson));
   const classActive = set.classLesson !== undefined && (set.classUntil ?? 0) > Date.now();
@@ -108,7 +108,7 @@ export function Today() {
                 <span className="zl-stack zl-grow"><Py {...wordPy(w)} className="body-s" /><span className="body-s zl-muted">{w.arti}</span></span>
                 <span className="body-s zl-faint zl-num" title="Peluang masih ingat">{pct(f.p)}</span>
               </a>
-            ); }) : <p className="zl-row body-s zl-faint">Muncul setelah kamu mulai berlatih.</p>}
+            ); }) : <p className="zl-row body-s zl-faint">{prog.words.size ? 'Belum ada kata yang mulai terlupa. Bagus!' : 'Muncul setelah kamu mulai berlatih.'}</p>}
           </div>
         </div>
         <div className="zl-panel">

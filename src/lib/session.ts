@@ -179,7 +179,11 @@ export async function composeSession(minutes: 5 | 10 | 15, mode: Mode = 'today',
   const dueBudget = budget * share.due;
   for (const r of due) { if (!within(dueBudget, start)) break; push(exerciseForRow(r.itemId, r.trace)); }
   // introduced-but-never-reviewed traces count as due (e.g. new words from a previous session)
-  for (const r of unseenRows()) { if (!within(dueBudget, start)) break; if (r.trace === 'R' || r.trace === 'P') push(exerciseForRow(r.itemId, r.trace)); }
+  for (const r of unseenRows()) {
+    if (!within(dueBudget, start)) break;
+    const step = progress().words.get(r.itemId)?.step ?? 0;
+    if (r.trace === 'R' || r.trace === 'P' || (step >= 1 && (r.trace === 'T' || r.trace === 'A'))) push(exerciseForRow(r.itemId, r.trace));
+  }
 
   start = used;
   for (const e of weakExercises(10)) { if (!within(budget * share.weak, start)) break; push(e); }
@@ -190,6 +194,8 @@ export async function composeSession(minutes: 5 | 10 | 15, mode: Mode = 'today',
   for (const w of fresh) {
     push({ key: `in:${w.id}`, kind: 'intro', itemId: w.id, word: w, trace: 'X', answer: '' });
     push(wordExercise(w, 'R', 0));
+    // second rung of the ladder later in the same session: produce the hanzi from tiles, or hear it
+    push(Math.random() < 0.6 ? wordExercise(w, 'P', 0) : wordExercise(w, 'A', 0));
   }
 
   let text: Text | null = null;

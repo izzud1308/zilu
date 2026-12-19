@@ -6,7 +6,7 @@ import { dueRows, review, Rating, useProgress, traceKey, logError, introduceWord
 import { speakQueue, stopSpeech, speak } from '../lib/speech';
 import { go } from '../lib/router';
 import { db } from '../lib/db';
-import { shuffle, wordExercise, strokeExercise, reorderEx, dialogEx, listeningEx, readingEx, type Exercise } from '../lib/exercises';
+import { shuffle, wordExercise, strokeExercise, reorderEx, dialogEx, listeningEx, readingEx, classifierEx, dictationEx, shadowEx, fillEx, grammarExercise, translateZhEx, translateIdEx, EX_LABEL, type Exercise, type ExKind } from '../lib/exercises';
 import { writingChars } from '../lib/session';
 import type { Sentence, Word } from '../lib/types';
 import { ExerciseView, type ExResult } from '../components/ExerciseView';
@@ -26,7 +26,8 @@ const MODES: { id: string; title: string; when: string; what: string; icon: Reac
   { id: 'exam', title: 'Persiapan Ujian', when: '1–2 minggu sebelum kuis', what: 'Simulasi format workbook/TOCFL berwaktu dan laporan per bagian.', icon: <Exam size={20} />, href: '#/practice/exam' },
 ];
 
-export function Practice({ mode, query }: { mode?: string; sub?: string; query: URLSearchParams }) {
+export function Practice({ mode, sub, query }: { mode?: string; sub?: string; query: URLSearchParams }) {
+  if (mode === 'try') return <TryKind kind={sub as ExKind | undefined} />;
   if (mode === 'quick') return <QuickReview />;
   if (mode === 'listen') return <ListenOnly />;
   if (mode === 'write') return <WritePractice lesson={query.get('l')} />;
@@ -49,8 +50,79 @@ export function Practice({ mode, query }: { mode?: string; sub?: string; query: 
           </a>
         ))}
       </div>
+      <section>
+        <div className="zl-section-title"><h2>Katalog tipe latihan</h2><span className="zl-faint body-s">{Object.keys(EX_LABEL).length} tipe · coba satu per satu</span></div>
+        <div className="zl-row-flex zl-gap-2 zl-wrap">
+          {(Object.keys(EX_LABEL) as ExKind[]).filter((k, i, a) => a.findIndex(x => EX_LABEL[x] === EX_LABEL[k]) === i).map(k => <a key={k} className="zl-chip" href={`#/practice/try/${k}`}>{EX_LABEL[k]}</a>)}
+        </div>
+      </section>
     </div>
   );
+}
+
+/** Try one exercise type with a random item from the lessons already met (or Bab 1–3). */
+function TryKind({ kind }: { kind?: ExKind }) {
+  const c = content();
+  const [n, setN] = useState(0);
+  const [ex, setEx] = useState<Exercise | null>(null);
+  useEffect(() => {
+    if (!kind) return;
+    const known = [...progress().words.keys()].map(id => c.wordById.get(id)!).filter(w => w && w.lesson !== 'W');
+    const pool = known.length > 8 ? known : c.words.filter(w => w.lesson !== 'W' && (w.lesson as number) >= 1 && (w.lesson as number) <= 3);
+    const maxL = Math.max(3, ...pool.map(w => w.lesson as number));
+    (async () => {
+      let e: Exercise | null = null;
+      for (let guard = 0; guard < 40 && !e; guard++) e = await makeKind(kind, pool, maxL);
+      setEx(e);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kind, n]);
+  if (!kind || !EX_LABEL[kind]) return <div className="zl-page"><Back /><Empty icon={<Sparkle size={20} />} title="Tipe latihan tidak dikenal." /></div>;
+  return (
+    <div className="zl-session">
+      <div className="zl-session__bar"><a href="#/practice" className="zl-btn zl-btn--ghost zl-btn--sm"><ArrowLeft size={14} />Latihan</a><span className="body-s zl-muted">Coba: {EX_LABEL[kind]}</span><span /></div>
+      {ex ? <ExerciseView key={ex.key + n} item={ex} overridesLeft={1} onNext={async (r) => { if (r && ex.trace !== 'X' && progress().traces.has(traceKey(ex.itemId, ex.trace))) await review(ex.itemId, ex.trace, r.rating, { ex: ex.kind, correct: r.correct, toneOk: r.toneOk }); setN(n + 1); }} />
+        : <p className="zl-muted">Menyiapkan soal…</p>}
+    </div>
+  );
+}
+
+async function makeKind(kind: ExKind, pool: Word[], maxL: number): Promise<Exercise | null> {
+  const c = content();
+  const w = pool[Math.floor(Math.random() * pool.length)];
+  const ss = c.sentences.filter(s => s.lesson <= maxL && s.tokens.filter(t => !t.p).length >= 3 && s.tokens.filter(t => !t.p).length <= 10);
+  const s = ss[Math.floor(Math.random() * ss.length)];
+  const byTrace = (t: 'R' | 'P' | 'A' | 'T', step: number, want: ExKind) => { const e = wordExercise(w, t, step); return e.kind === want ? e : null; };
+  switch (kind) {
+    case 'meaning-choice': return byTrace('R', 0, kind);
+    case 'meaning-type': return { ...wordExercise(w, 'R', 0), kind, options: undefined };
+    case 'hanzi-tiles': return byTrace('P', 0, kind);
+    case 'hanzi-type': return { ...wordExercise(w, 'P', 3), kind, answer: w.f, options: undefined };
+    case 'homophone': return byTrace('P', 0, kind);
+    case 'pinyin-type': return { ...wordExercise(w, 'T', 2), kind, answer: w.py[0] };
+    case 'classifier': return w.m ? classifierEx(w) : null;
+    case 'stroke': { const ch = [...w.f[0]].find(x => c.chars[x]?.stroke); return ch ? strokeExercise(ch) : null; }
+    case 'tone-tap': return w.tones[0].length <= 3 ? { ...wordExercise(w, 'T', 2), kind, answer: w.tones[0].map(String) } : null;
+    case 'minimal-pair': return byTrace('T', 2, kind);
+    case 'listen-choice': return byTrace('A', 0, kind);
+    case 'dictation': return s ? { ...dictationEx(s, s.id), trace: 'X' } : null;
+    case 'shadowing': return s ? { ...shadowEx(s, s.id), trace: 'X' } : null;
+    case 'reorder': return s ? { ...reorderEx(s, s.id), trace: 'X' } : null;
+    case 'fill': return s ? fillEx(s) : null;
+    case 'correct': case 'transform': case 'pattern-choice': {
+      const gs = c.grammar.filter(g => g.lesson <= maxL);
+      const e = grammarExercise(gs[Math.floor(Math.random() * gs.length)]);
+      return e.kind === kind ? { ...e, trace: 'X' } : null;
+    }
+    case 'translate-zh': return s ? { ...translateZhEx(s, s.id), trace: 'X' } : null;
+    case 'translate-id': return s ? { ...translateIdEx(s, s.id), trace: 'X' } : null;
+    case 'reading': case 'listening': case 'dialog': {
+      const ts = c.texts.filter(t => t.lesson <= maxL && (kind !== 'dialog' || t.genre === 'dialog'));
+      const t = await loadText(ts[Math.floor(Math.random() * ts.length)].id);
+      if (kind === 'dialog') return dialogEx(t);
+      return kind === 'reading' ? readingEx(t) : t.questions.length ? listeningEx(t) : null;
+    }
+  }
 }
 
 function Back({ to = '#/practice', label = 'Latihan' }: { to?: string; label?: string }) {

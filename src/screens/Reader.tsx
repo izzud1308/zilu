@@ -130,7 +130,7 @@ export function Reader({ id }: { id: string }) {
     if (t.nw) return 'zl-m-new';
     if (!s.status || !t.w || t.n) return '';
     const m = mastery(t.w);
-    return m === 'dikuasai' ? '' : m === 'sedang' ? 'zl-m-sedang' : 'zl-m-baru';
+    return m === 'sedang' ? 'zl-m-sedang' : '';
   };
   const newWords = Object.entries(text.baru);
   const wordsInText = [...new Set(text.lines.flatMap(l => l.tokens).filter(t => t.w && !t.n).map(t => t.w!))];
@@ -178,7 +178,7 @@ export function Reader({ id }: { id: string }) {
           </span>
           <button className="zl-btn zl-btn--secondary zl-btn--sm" onClick={playAll}>{playing !== null ? <><Pause size={14} />Berhenti</> : <><Play size={14} />Putar semua</>}</button>
         </div>
-        {s.status && <p className="zl-reader__legend body-s zl-faint"><span className="zl-m-sedang">putus-putus</span> sedang dipelajari · <span className="zl-m-baru">titik-titik</span> belum dikenalkan · {newWords.length > 0 && <><span className="zl-m-new">stabilo</span> kata baru · </>}tanpa tanda = dikuasai. Ketuk kata untuk melihat artinya.</p>}
+        {s.status && <p className="zl-reader__legend body-s zl-faint"><span className="zl-m-sedang">putus-putus</span> = sedang dipelajari (pensil) · {newWords.length > 0 && <><span className="zl-m-new">stabilo</span> = kata baru · </>}tanpa tanda = dikuasai atau belum dikenalkan. Ketuk kata untuk melihat artinya.</p>}
         <div className={`zl-reader__body ${text.genre === 'dialog' || text.genre === 'pesan' ? 'is-dialog' : ''}`} lang={s.script === 'trad' ? 'zh-Hant' : 'zh-Hans'}>
           {text.lines.map((l, li) => (
             <div key={li} id={`ln-${li}`} className={`zl-line ${playing === li ? 'is-playing' : ''} ${l.s ? 'has-speaker' : ''}`}>

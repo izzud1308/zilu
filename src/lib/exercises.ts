@@ -106,7 +106,8 @@ export function wordExercise(w: Word, trace: Trace, step = 0): Exercise {
       if (homos && Math.random() < 0.5) {
         const others = homos.ids.filter(i => i !== w.id).map(i => content().wordById.get(i)!).filter(Boolean);
         const extra = distractors(w, Math.max(0, 3 - others.length), 'form');
-        return { ...base, key: key(`ho:${w.id}`), kind: 'homophone', options: shuffle([w.f[0], ...others.map(o => o.f[0]), ...extra.map(e => e.f[0])].slice(0, 4)), answer: w.f[0], related: homos.ids };
+        const opts = [...new Set([w.f[0], ...others.map(o => o.f[0]), ...extra.map(e => e.f[0])])].slice(0, 4);
+        if (opts.length >= 2) return { ...base, key: key(`ho:${w.id}`), kind: 'homophone', options: shuffle(opts), answer: w.f[0], related: homos.ids };
       }
       if (step < 2) {
         const chars = [...w.f[0]];
@@ -157,7 +158,8 @@ export function reorderEx(s: Sentence, itemId: string, trace: Trace | 'G' = 'G')
 export function fillEx(s: Sentence, wordId?: string): Exercise | null {
   let idx = s.tokens.findIndex(t => wordId && t.w === wordId && !t.mo);
   if (idx < 0) idx = s.tokens.findIndex(t => ['的', '得', '了', '吧', '嗎', '呢', '都', '也', '在', '有', '會', '可以', '要'].includes(t.t));
-  if (idx < 0) idx = s.tokens.findIndex(t => t.w && !t.n && [...t.t].length <= 2);
+  // otherwise a content word that the context really determines (not a pronoun, name or number)
+  if (idx < 0) idx = s.tokens.findIndex(t => { const w = t.w ? content().wordById.get(t.w) : undefined; return !!w && !t.n && !t.mo && !['pron', 'num', 'nama'].includes(w.cls) && [...t.t].length <= 2; });
   if (idx < 0) return null;
   const t = s.tokens[idx];
   return { key: key(`fi:${s.id}`), kind: 'fill', itemId: t.w ?? s.id, trace: t.w ? 'P' : 'X', sentence: s, blank: idx, answer: t.t, word: t.w ? content().wordById.get(t.w) : undefined };
@@ -204,7 +206,7 @@ export function grammarExercise(g: Grammar): Exercise {
 
 // ---------- text exercises ----------
 export function dialogEx(text: Text): Exercise | null {
-  const lines = text.lines.map((l, i) => ({ l, i })).filter(x => x.l.s && [...x.l.zh].length >= 4 && [...x.l.zh].length <= 24);
+  const lines = text.lines.map((l, i) => ({ l, i })).filter(x => x.l.s && [...x.l.zh].length >= 4 && [...x.l.zh].length <= 24 && x.l.tokens.filter(t => !t.p).length >= 3);
   if (!lines.length) return null;
   const { l, i } = rand(lines.slice(1).length ? lines.slice(1) : lines);
   const toks = l.tokens.filter((t: Tok) => !t.p).map(t => t.t);
