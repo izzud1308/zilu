@@ -1,0 +1,37 @@
+{
+  "name": "zilu",
+  "version": "0.1.0",
+  "description": "字路 Zìlù — platform belajar Mandarin interaktif untuk 時代華語 1",
+  "scripts": {
+    "dev": "vite",
+    "content": "node scripts/build-content.mjs",
+    "content:check": "node scripts/build-content.mjs --check --report",
+    "build": "node scripts/build-content.mjs && tsc --noEmit -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "dexie": "^4.4.7",
+    "hanzi-writer": "^3.7.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-fsrs": "^5.4.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "hanzi-writer-data": "^2.0.1",
+    "opencc-js": "^1.4.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "type": "module"
+}

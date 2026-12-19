@@ -1,0 +1,135 @@
+- id: g7-1
+  lesson: 7
+  title: Arah pergerakan — 從 … 到 … + 來/去
+  pattern: ["S + 從 + A + 到 + B + 來/去", "S + 到 + Tempat + 來/去 + V (tujuan)"]
+  fungsi: Menyebut asal, tujuan, dan maksud perjalanan.
+  penjelasan: |
+    從 menandai titik awal, 到 menandai tujuan. 來 dipakai jika tujuannya mendekati pembicara, 去 jika menjauh. Seluruh frasa tempat diletakkan sebelum 來/去.
+    Tujuan kegiatan diletakkan setelah 來/去: 我到郵局去寄信 (saya pergi ke kantor pos untuk mengirim surat).
+  contoh:
+    - zh: 我從印尼到臺灣來學中文。
+      id: Saya datang dari Indonesia ke Taiwan untuk belajar bahasa Mandarin.
+    - zh: 你明天要到哪裡去？
+      id: Besok kamu mau pergi ke mana?
+    - zh: 他到超市去買水果。
+      id: Dia pergi ke supermarket untuk membeli buah.
+  bandingkan: |
+    到臺灣來 (datang ke Taiwan — pembicara di Taiwan) vs 到臺灣去 (pergi ke Taiwan — pembicara di luar Taiwan).
+  kesalahan:
+    - salah: 我來臺灣從印尼。
+      benar: 我從印尼來臺灣。
+      alasan: Frasa 從 sebelum kata kerja.
+  drill:
+    - type: susun
+      kata: [從, 到, 學校, 家, 我, 走路, 去]
+      jawab: 我從家走路到學校去。
+  match: "從|到.{1,6}[來去]"
+
+- id: g7-2
+  lesson: 7
+  title: Cara bepergian — 怎麼去 / 坐…去 / 走路去
+  pattern: ["S + 怎麼 + 去/來 + Tempat？", "S + 坐 + kendaraan + 去 + Tempat", "S + 騎/開 + kendaraan + 去", "S + 走路 + 去"]
+  fungsi: Menanyakan dan menjelaskan alat transportasi.
+  penjelasan: |
+    Cara bepergian diletakkan sebelum 去/來. Untuk kendaraan umum atau yang dinaiki penumpang dipakai 坐 (坐公車, 坐捷運, 坐計程車, 坐飛機). Untuk sepeda/motor 騎, untuk menyetir mobil sendiri 開. Berjalan kaki: 走路.
+    怎麼 + kata kerja menanyakan caranya: 怎麼去？ (pergi dengan apa / bagaimana caranya?).
+  contoh:
+    - zh: 你怎麼去機場？——我坐捷運去。
+      id: Kamu ke bandara naik apa? — Saya naik MRT.
+    - zh: 我每天騎腳踏車去學校。
+      id: Setiap hari saya bersepeda ke sekolah.
+    - zh: 郵局很近，我們走路去吧。
+      id: Kantor pos dekat, ayo kita jalan kaki.
+  bandingkan: |
+    怎麼去 (bagaimana caranya pergi) vs 怎麼樣 (bagaimana keadaannya, Bab 3).
+  kesalahan:
+    - salah: 我去學校坐公車。
+      benar: 我坐公車去學校。
+      alasan: Cara sebelum 去.
+  drill:
+    - type: susun
+      kata: [坐, 去, 他, 火車, 台北]
+      jawab: 他坐火車去台北。
+  match: "怎麼|坐|騎|走路|開車"
+
+- id: g7-3
+  lesson: 7
+  title: 了 — keadaan baru / perubahan
+  pattern: ["S + Vs + 了", "S + (不) + (Vaux) + V + 了"]
+  fungsi: Menandai bahwa sebuah keadaan sudah berubah ("sudah", "sekarang jadi").
+  penjelasan: |
+    了 di akhir kalimat menunjukkan situasi baru dibandingkan sebelumnya: 我餓了 (sekarang saya sudah lapar), 天氣冷了 (cuacanya sudah jadi dingin). Dengan negatif, 不…了 berarti "tidak lagi": 我不去了 (saya tidak jadi pergi).
+    了 ini menyangkut perubahan keadaan, bukan sekadar masa lampau.
+  contoh:
+    - zh: 八點了，我們走吧！
+      id: Sudah jam delapan, ayo berangkat!
+    - zh: 我不想喝咖啡了。
+      id: Saya sudah tidak mau minum kopi lagi.
+    - zh: 公車來了！
+      id: Busnya datang!
+  bandingkan: |
+    我很累 (saya lelah — deskripsi) vs 我累了 (saya sudah jadi lelah — ada perubahan).
+  kesalahan:
+    - salah: 我昨天很忙了。
+      benar: 我昨天很忙。
+      alasan: Keadaan masa lampau tanpa perubahan tidak perlu 了.
+  drill:
+    - type: ubah
+      soal: 我要去。(nyatakan bahwa sekarang tidak jadi pergi)
+      jawab: 我不去了。
+  match: "了[。！？，]"
+
+- id: g7-4
+  lesson: 7
+  title: Kegiatan sebagai topik — V(O) + Vs
+  pattern: ["V (O) + (很) + Vs"]
+  fungsi: Menilai suatu kegiatan (naik MRT itu praktis, jalan kaki itu lambat).
+  penjelasan: |
+    Kata kerja atau frasa kata kerja bisa menjadi subjek tanpa perubahan bentuk. Bandingkan dengan bahasa Indonesia "Naik MRT itu praktis".
+  contoh:
+    - zh: 坐捷運很方便。
+      id: Naik MRT itu praktis.
+    - zh: 走路去學校太遠了。
+      id: Jalan kaki ke sekolah terlalu jauh.
+    - zh: 在台北開車不方便。
+      id: Menyetir di Taipei tidak praktis.
+  bandingkan: |
+    捷運很方便 (MRT-nya praktis) vs 坐捷運很方便 (naik MRT-nya praktis).
+  kesalahan:
+    - salah: 是坐捷運很方便。
+      benar: 坐捷運很方便。
+      alasan: Tidak perlu 是 sebelum Vs.
+  drill:
+    - type: susun
+      kata: [很, 公車, 坐, 舒服, 不]
+      jawab: 坐公車很不舒服。
+  match: "[坐騎開走買寄].{0,4}(很|太|不)"
+
+- id: g7-5
+  lesson: 7
+  title: 又…又… — sekaligus
+  pattern: ["S + 又 + Vs1 + 又 + Vs2"]
+  fungsi: Menyebut dua sifat yang ada bersamaan.
+  penjelasan: |
+    又…又… menggabungkan dua sifat (biasanya sama-sama positif atau sama-sama negatif) yang dimiliki subjek sekaligus. Tidak memakai 很 di dalamnya.
+  contoh:
+    - zh: 捷運又快又方便。
+      id: MRT cepat sekaligus praktis.
+    - zh: 這家飯館又便宜又好吃。
+      id: Rumah makan ini murah dan enak.
+    - zh: 我今天又餓又累。
+      id: Hari ini saya lapar dan lelah.
+  bandingkan: |
+    又快又方便 (dua sifat setara, ditekankan) vs 很快，也很方便 (urutan biasa).
+  kesalahan:
+    - salah: 又很快又很方便
+      benar: 又快又方便
+      alasan: Tanpa 很.
+    - salah: 又便宜又貴
+      benar: 又便宜又好吃
+      alasan: Kedua sifat harus searah (bukan bertentangan).
+  drill:
+    - type: susun
+      kata: [又, 又, 這家, 近, 飯館, 便宜]
+      jawab: 這家飯館又近又便宜。
+  match: "又.{1,3}又"

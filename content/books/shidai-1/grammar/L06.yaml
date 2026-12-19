@@ -1,0 +1,117 @@
+- id: g6-1
+  lesson: 6
+  title: 會 — bisa karena sudah belajar
+  pattern: ["S + 會 + V (O)", "S + 不會 + V (O)", "S + 會不會 + V？"]
+  fungsi: Menyatakan kemampuan atau keterampilan yang dipelajari.
+  penjelasan: |
+    會 dipakai untuk kemampuan yang didapat dengan belajar: berenang, bermain tenis, berbahasa Mandarin, menyetir. Negatif: 不會. Pertanyaan: 會不會 atau 會…嗎.
+    會 juga bisa langsung diikuti bahasa: 我會中文 (saya bisa bahasa Mandarin).
+  contoh:
+    - zh: 我會游泳，可是不會打網球。
+      id: Saya bisa berenang, tetapi tidak bisa bermain tenis.
+    - zh: 你會不會說中文？
+      id: Kamu bisa berbahasa Mandarin atau tidak?
+    - zh: 她很會唱歌。
+      id: Dia pandai bernyanyi.
+  bandingkan: |
+    會 (bisa karena keahlian) vs 可以 (boleh / ada kesempatan, g6-4). 我會開車 = saya bisa menyetir; 我可以開車嗎？= bolehkah saya menyetir?
+  kesalahan:
+    - salah: 我會不游泳。
+      benar: 我不會游泳。
+      alasan: 不 diletakkan sebelum 會.
+  drill:
+    - type: ubah
+      soal: 他會踢足球。(jadikan pertanyaan A-不-A)
+      jawab: 他會不會踢足球？
+  match: "會"
+
+- id: g6-2
+  lesson: 6
+  title: Komplemen derajat dengan 得
+  pattern: ["S + V + 得 + (很) Vs", "S + V + O + V + 得 + Vs", "O，S + V + 得 + Vs", "S + 的 + O + V + 得 + Vs"]
+  fungsi: Menilai cara atau hasil suatu kegiatan ("berlari dengan cepat", "menyanyi dengan merdu").
+  penjelasan: |
+    得 menghubungkan kata kerja dengan penilaian tentang kegiatan itu. Penilaian (Vs) diletakkan SETELAH 得, biasanya dengan 很, 不, atau 太…了.
+    Jika ada objek, kata kerjanya diulang: 他說中文說得很好. Atau objek dipindahkan ke depan sebagai topik: 中文他說得很好, atau dijadikan milik: 他的中文說得很好.
+    Negatif ada pada bagian penilaian: 他跑得不快 (bukan 他不跑得快).
+  contoh:
+    - zh: 他跑得很快。
+      id: Dia berlari dengan cepat.
+    - zh: 她唱歌唱得很好。
+      id: Dia menyanyi dengan bagus.
+    - zh: 網球，我打得不好。
+      id: Tenis, saya mainnya tidak bagus.
+    - zh: 你的中文說得真好！
+      id: Bahasa Mandarinmu bagus sekali!
+  bandingkan: |
+    他很快 (dia cepat — tentang orangnya) vs 他跑得很快 (dia larinya cepat — tentang kegiatannya).
+  kesalahan:
+    - salah: 他說中文得很好。
+      benar: 他說中文說得很好。
+      alasan: 得 langsung setelah kata kerja; jika ada objek, ulangi kata kerjanya.
+    - salah: 他不跑得快。
+      benar: 他跑得不快。
+      alasan: Negatif di bagian penilaian.
+  drill:
+    - type: susun
+      kata: [得, 他, 很, 慢, 跑]
+      jawab: 他跑得很慢。
+    - type: ubah
+      soal: 她游泳。很快。(gabungkan dengan 得)
+      jawab: 她游泳游得很快。
+  match: "得"
+
+- id: g6-3
+  lesson: 6
+  title: 有一點兒 + Vs — agak (hal negatif)
+  pattern: ["S + 有(一)點(兒) + Vs"]
+  fungsi: Mengatakan sesuatu "agak" atau "sedikit" — biasanya hal yang tidak diinginkan.
+  penjelasan: |
+    有一點兒 / 有點兒 / 有點 sebelum Vs berarti "agak", dan biasanya dipakai untuk keluhan ringan: agak mahal, agak lelah, agak dingin. Untuk hal positif lebih wajar memakai 很 atau 比較 (belum dipelajari).
+  contoh:
+    - zh: 今天有一點兒冷。
+      id: Hari ini agak dingin.
+    - zh: 這件衣服有點貴。
+      id: Baju ini agak mahal.
+    - zh: 我有一點兒累，想休息。
+      id: Saya agak lelah, ingin istirahat.
+  bandingkan: |
+    有一點兒貴 (agak mahal — keluhan) vs 一點兒 setelah kata kerja/benda (Bab 4: 喝一點兒水 = minum sedikit air).
+  kesalahan:
+    - salah: 這件衣服一點兒貴。
+      benar: 這件衣服有一點兒貴。
+      alasan: Sebelum Vs harus memakai 有.
+  drill:
+    - type: isi
+      soal: 這杯咖啡___熱，我等一下再喝。
+      pilihan: [有一點兒, 一點兒, 很多]
+      jawab: 有一點兒
+  match: "有一點兒|有點兒|有一點|有點"
+
+- id: g6-4
+  lesson: 6
+  title: 可以 — boleh, bisa (izin dan saran)
+  pattern: ["S + 可以 + V", "S + 可以 + V + 嗎？", "S + 不可以 + V"]
+  fungsi: Meminta atau memberi izin; memberi saran pilihan.
+  penjelasan: |
+    可以 menyatakan izin ("boleh") atau kemungkinan/saran ("bisa saja"). Negatif untuk larangan: 不可以 (atau 不要, "jangan").
+    Untuk saran, 可以 berarti "kamu bisa…" sebagai pilihan: 你可以去海邊看風景.
+  contoh:
+    - zh: 我可以看你的書嗎？——可以。
+      id: Bolehkah saya melihat bukumu? — Boleh.
+    - zh: 週末你可以去爬山。
+      id: Akhir pekan kamu bisa pergi mendaki gunung.
+    - zh: 這裡不可以停車。
+      id: Di sini tidak boleh parkir.
+  bandingkan: |
+    我不會游泳 (tidak bisa — belum pernah belajar) vs 我今天不可以游泳 (tidak boleh/tidak bisa hari ini — karena keadaan).
+  kesalahan:
+    - salah: 我可以說中文。(maksudnya "saya bisa bahasa Mandarin")
+      benar: 我會說中文。
+      alasan: Keahlian memakai 會.
+  drill:
+    - type: isi
+      soal: 媽媽，我___去朋友家玩嗎？
+      pilihan: [可以, 會, 得]
+      jawab: 可以
+  match: "可以"

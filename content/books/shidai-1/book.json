@@ -1,0 +1,18 @@
+{
+  "id": "shidai-1",
+  "title": "時代華語 1",
+  "titleEn": "Modern Chinese 1",
+  "variant": "zh-Hant-TW",
+  "description": "Kurikulum Bab 0–8 berdasarkan textbook, workbook, dan buku hanzi 時代華語 1 (Taiwan).",
+  "lessons": [
+    { "n": 0, "zh": "中文基礎", "id": "Dasar bahasa Mandarin", "theme": "angka, kata ganti, sapaan, nada" },
+    { "n": 1, "zh": "新同學", "id": "Teman sekelas baru", "theme": "perkenalan, negara, nama" },
+    { "n": 2, "zh": "你幾點去學校？", "id": "Jam berapa kamu ke sekolah?", "theme": "waktu, tanggal, kegiatan harian" },
+    { "n": 3, "zh": "買生日禮物", "id": "Membeli hadiah ulang tahun", "theme": "belanja, warna, kata satuan" },
+    { "n": 4, "zh": "你要咖啡還是茶？", "id": "Mau kopi atau teh?", "theme": "minuman, cuaca, angka besar, musim" },
+    { "n": 5, "zh": "我的錢包在哪裡？", "id": "Dompetku di mana?", "theme": "tempat, posisi, rumah, keluarga" },
+    { "n": 6, "zh": "週末去打網球吧！", "id": "Akhir pekan main tenis yuk!", "theme": "hobi, olahraga, kemampuan" },
+    { "n": 7, "zh": "怎麼到飯店去？", "id": "Bagaimana ke hotel?", "theme": "transportasi, arah, kota" },
+    { "n": 8, "zh": "這條裙子真好看", "id": "Rok ini cantik sekali", "theme": "pakaian, penampilan, belanja di mal" }
+  ]
+}

@@ -1,0 +1,137 @@
+- id: g5-1
+  lesson: 5
+  title: 在 sebagai kata kerja — berada di
+  pattern: ["S + 在 + Tempat", "S + 不在 + Tempat"]
+  fungsi: Menyatakan lokasi orang atau benda.
+  penjelasan: |
+    在 berarti "berada di". Subjeknya adalah benda/orang yang sudah diketahui (dompetku, ibu), lalu tempatnya. Negatif: 不在. Pertanyaan: 在哪裡？/ 在哪兒？
+  contoh:
+    - zh: 我的錢包在哪裡？
+      id: Dompetku di mana?
+    - zh: 媽媽不在家，她在學校。
+      id: Ibu tidak di rumah, dia di sekolah.
+    - zh: 你的手機在桌子上。
+      id: Ponselmu ada di atas meja.
+  bandingkan: |
+    在 (benda tertentu + di tempat) vs 有 (di tempat + ada benda, g5-5).
+  kesalahan:
+    - salah: 我的錢包是在桌子。
+      benar: 我的錢包在桌子上。
+      alasan: Tidak perlu 是; benda seperti 桌子 perlu kata arah (上).
+  drill:
+    - type: susun
+      kata: [在, 書, 哪裡, 我的]
+      jawab: 我的書在哪裡？
+  match: "在"
+
+- id: g5-2
+  lesson: 5
+  title: 在 + tempat + kata kerja — melakukan sesuatu di
+  pattern: ["S + 在 + Tempat + V (O)"]
+  fungsi: Menyebut tempat suatu kegiatan.
+  penjelasan: |
+    Tempat kegiatan disebut dengan 在 + tempat SEBELUM kata kerja. Ini berbeda dengan bahasa Indonesia yang menaruh tempat di belakang ("makan di restoran").
+    Kata waktu biasanya mendahului frasa tempat: 我晚上在家看書.
+  contoh:
+    - zh: 我們在咖啡廳喝下午茶吧。
+      id: Ayo kita minum teh sore di kafe.
+    - zh: 他常常在房間裡聽音樂。
+      id: Dia sering mendengarkan musik di kamar.
+    - zh: 你週末在哪裡吃飯？
+      id: Akhir pekan kamu makan di mana?
+  bandingkan: |
+    "Saya belajar di perpustakaan" → 我在圖書館看書 (tempat sebelum kata kerja), bukan 我看書在圖書館.
+  kesalahan:
+    - salah: 我看書在圖書館。
+      benar: 我在圖書館看書。
+      alasan: 在 + tempat sebelum kata kerja.
+  drill:
+    - type: susun
+      kata: [在, 吃, 我們, 餐廳, 晚飯, 那家]
+      jawab: 我們在那家餐廳吃晚飯。
+    - type: koreksi
+      soal: 媽媽做飯在廚房。
+      jawab: 媽媽在廚房做飯。
+  match: "在[^，。？！]{1,8}[吃喝看聽做買睡玩找等]"
+
+- id: g5-3
+  lesson: 5
+  title: 吧 — ajakan dan saran
+  pattern: ["(我們) + V + 吧"]
+  fungsi: Mengajak atau menyarankan dengan lembut.
+  penjelasan: |
+    吧 di akhir kalimat membuat kalimat menjadi ajakan ("yuk", "ayo") atau saran ("…saja"). Kata 我們 sering dipakai untuk ajakan. Nadanya netral (ba).
+  contoh:
+    - zh: 我們去喝咖啡吧！
+      id: Yuk kita pergi minum kopi!
+    - zh: 你太累了，回家睡覺吧。
+      id: Kamu terlalu lelah, pulanglah dan tidur.
+    - zh: 明天再去吧。
+      id: Besok saja pergi lagi.
+  bandingkan: |
+    你去 (perintah biasa) vs 你去吧 (saran lebih lembut). Di Bab 8, 吧 juga dipakai untuk dugaan (g8-3).
+  kesalahan:
+    - salah: 吧我們去。
+      benar: 我們去吧。
+      alasan: 吧 selalu di akhir kalimat.
+  drill:
+    - type: ubah
+      soal: 我們一起吃晚飯。(jadikan ajakan)
+      jawab: 我們一起吃晚飯吧。
+  match: "吧"
+
+- id: g5-4
+  lesson: 5
+  title: Benda + kata arah — di atas, di dalam, di samping
+  pattern: ["N + 上/下/裡/外/前/後/旁邊 (+ 面)"]
+  fungsi: Menyebut posisi relatif terhadap suatu benda.
+  penjelasan: |
+    Kata arah diletakkan SETELAH benda acuannya: 桌子上 (di atas meja), 房間裡 (di dalam kamar), 學校旁邊 (di samping sekolah). Bentuk panjang (上面, 裡面) bisa berdiri sendiri; bentuk pendek (上, 裡) menempel pada benda.
+    Nama tempat (學校, 圖書館, 臺灣) tidak memerlukan kata arah setelah 在: 在學校, tetapi benda biasa memerlukannya: 在桌子上.
+  contoh:
+    - zh: 床旁邊有一張桌子。
+      id: Di samping tempat tidur ada sebuah meja.
+    - zh: 貓在沙發上面。
+      id: Kucing ada di atas sofa.
+    - zh: 學校後面有一家咖啡廳。
+      id: Di belakang sekolah ada sebuah kafe.
+  bandingkan: |
+    Indonesia: "di atas meja" (arah dulu). Mandarin: 桌子上 (benda dulu, arah di belakang).
+  kesalahan:
+    - salah: 在上面桌子
+      benar: 在桌子上面
+      alasan: Kata arah setelah benda.
+    - salah: 我的書在桌子。
+      benar: 我的書在桌子上。
+      alasan: 桌子 bukan nama tempat, perlu kata arah.
+  drill:
+    - type: susun
+      kata: [裡, 有, 房間, 兩張, 床]
+      jawab: 房間裡有兩張床。
+  match: "(上面|下面|裡面|外面|前面|後面|旁邊|[^\\s]上[，。有]|裡[，。有])"
+
+- id: g5-5
+  lesson: 5
+  title: Kalimat eksistensial — tempat + 有 + benda
+  pattern: ["Tempat + 有 + (Nu M) N", "Tempat + 沒有 + N"]
+  fungsi: Mengatakan apa saja yang ada di suatu tempat.
+  penjelasan: |
+    Untuk menyebut benda yang belum diketahui pendengar, tempat disebut lebih dulu, lalu 有, lalu bendanya (biasanya dengan bilangan + kata satuan). Tidak memakai 在.
+  contoh:
+    - zh: 客廳裡有一張沙發和一台電視。
+      id: Di ruang keluarga ada sebuah sofa dan sebuah televisi.
+    - zh: 冰箱裡沒有牛奶嗎？
+      id: Di kulkas tidak ada susu?
+    - zh: 我家旁邊有很多商店。
+      id: Di samping rumahku ada banyak toko.
+  bandingkan: |
+    桌子上有一本書 (ada sebuah buku — buku baru disebut) vs 那本書在桌子上 (buku itu — sudah diketahui — ada di meja).
+  kesalahan:
+    - salah: 一本書在桌子上有。
+      benar: 桌子上有一本書。
+      alasan: Tempat + 有 + benda.
+  drill:
+    - type: ubah
+      soal: Di atas meja ada dua pena. (tulis dalam Mandarin)
+      jawab: 桌子上有兩枝筆。
+  match: "有"

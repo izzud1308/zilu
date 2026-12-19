@@ -1,0 +1,155 @@
+- id: g1-1
+  lesson: 1
+  title: Menyebut nama, marga, dan identitas
+  pattern: ["S + 叫 + nama", "S + 姓 + marga", "S + 是 + N"]
+  fungsi: Memperkenalkan diri dan orang lain.
+  penjelasan: |
+    叫 dipakai untuk nama lengkap atau nama panggilan. 姓 hanya untuk marga (nama keluarga), dan marga di Tiongkok/Taiwan ditulis di depan. 是 menghubungkan subjek dengan identitas atau kebangsaan, mirip "adalah".
+    Ketiganya adalah kata kerja, jadi bentuk negatifnya cukup diberi 不 di depan: 不叫, 不姓, 不是.
+  contoh:
+    - zh: 我叫李中明。
+      id: Nama saya Li Zhongming.
+    - zh: 她姓王，叫王宜文。
+      id: Marganya Wang, namanya Wang Yiwen.
+    - zh: 我是印尼人，不是日本人。
+      id: Saya orang Indonesia, bukan orang Jepang.
+    - zh: 老師姓林。
+      id: Marga guru (adalah) Lin.
+  bandingkan: |
+    姓 + marga saja (我姓李), sedangkan 叫 + nama lengkap atau nama depan (我叫李中明 / 我叫中明). Kalimat 我姓李中明 salah karena 李中明 bukan marga.
+  kesalahan:
+    - salah: 我是叫中明。
+      benar: 我叫中明。
+      alasan: 叫 sudah kata kerja; tidak perlu 是.
+    - salah: 我姓中明。
+      benar: 我姓李。
+      alasan: Setelah 姓 hanya marga.
+  drill:
+    - type: susun
+      kata: [叫, 我, 高家樂]
+      jawab: 我叫高家樂。
+    - type: isi
+      soal: 他___王，叫王國安。
+      pilihan: [姓, 叫, 是]
+      jawab: 姓
+    - type: ubah
+      soal: 我是美國人。(jadikan negatif)
+      jawab: 我不是美國人。
+  match: "叫|姓|是"
+
+- id: g1-2
+  lesson: 1
+  title: Kata kerja sifat dengan 很 dan 不
+  pattern: ["S + 很 + Vs", "S + 不 + Vs"]
+  fungsi: Mendeskripsikan sifat atau keadaan.
+  penjelasan: |
+    Dalam bahasa Mandarin, kata sifat bertindak sebagai kata kerja (Vs, verba keadaan), jadi tidak memakai 是. Dalam kalimat pernyataan biasa, Vs hampir selalu didahului 很. Di sini 很 sering tidak berarti "sangat" — fungsinya membuat kalimat terdengar wajar.
+    Untuk negatif, ganti 很 dengan 不.
+  contoh:
+    - zh: 她很漂亮。
+      id: Dia cantik.
+    - zh: 小林友美很可愛。
+      id: Kobayashi Tomomi imut.
+    - zh: 珍珠奶茶不好喝嗎？
+      id: Apakah bubble tea tidak enak?
+  bandingkan: |
+    她很漂亮 = "dia cantik" (wajar). 她漂亮 tanpa 很 terdengar seperti sedang membandingkan ("dia yang cantik, bukan yang lain").
+  kesalahan:
+    - salah: 她是漂亮。
+      benar: 她很漂亮。
+      alasan: Vs tidak memakai 是.
+    - salah: 我很不喜歡。
+      benar: 我不喜歡。 / 我很不喜歡。
+      alasan: Keduanya bisa, tetapi 很不 berarti "sangat tidak"; untuk negatif biasa cukup 不.
+  drill:
+    - type: koreksi
+      soal: 老師是很好。
+      jawab: 老師很好。
+    - type: ubah
+      soal: 我很喜歡她。(jadikan negatif)
+      jawab: 我不喜歡她。
+  match: "很|不"
+
+- id: g1-3
+  lesson: 1
+  title: Pertanyaan ya/tidak dengan 嗎
+  pattern: ["Kalimat pernyataan + 嗎？"]
+  fungsi: Membuat pertanyaan yang dijawab ya atau tidak.
+  penjelasan: |
+    Cukup tambahkan 嗎 di akhir kalimat pernyataan; urutan kata tidak berubah. Jawaban "ya" diulang dengan kata kerjanya (是, 喜歡, 很好), jawaban "tidak" memakai 不 + kata kerja.
+    嗎 tidak dipakai bila kalimat sudah memiliki kata tanya seperti 誰, 什麼, 哪.
+  contoh:
+    - zh: 你是英國人嗎？
+      id: Apakah kamu orang Inggris?
+    - zh: 你喜歡喝茶嗎？——喜歡。
+      id: Kamu suka minum teh? — Suka.
+    - zh: 她是新同學嗎？——不是。
+      id: Apakah dia teman sekelas baru? — Bukan.
+  bandingkan: |
+    你是誰？ (kata tanya 誰, tanpa 嗎) vs 你是老師嗎？ (pertanyaan ya/tidak, pakai 嗎).
+  kesalahan:
+    - salah: 你叫什麼名字嗎？
+      benar: 你叫什麼名字？
+      alasan: Sudah ada kata tanya 什麼.
+  drill:
+    - type: ubah
+      soal: 他是學生。(jadikan pertanyaan ya/tidak)
+      jawab: 他是學生嗎？
+    - type: isi
+      soal: 你喜歡吃水果___？
+      pilihan: [嗎, 呢, 什麼]
+      jawab: 嗎
+  match: "嗎"
+
+- id: g1-4
+  lesson: 1
+  title: Pertanyaan lanjutan dengan 呢
+  pattern: ["N + 呢？"]
+  fungsi: Menanyakan hal yang sama tentang orang/benda lain ("kalau…?").
+  penjelasan: |
+    Setelah satu topik dibicarakan, 呢 dipakai untuk menanyakan hal yang sama pada orang lain tanpa mengulang seluruh kalimat. Artinya mirip "bagaimana dengan…?" atau "kalau kamu?".
+  contoh:
+    - zh: 我是印尼人，你呢？
+      id: Saya orang Indonesia, kalau kamu?
+    - zh: 我喜歡喝茶。她呢？
+      id: Saya suka minum teh. Kalau dia?
+  bandingkan: |
+    你呢？ hanya bisa dipakai jika konteksnya jelas. Pada awal percakapan gunakan pertanyaan lengkap: 你是哪國人？
+  kesalahan:
+    - salah: 你呢是哪國人？
+      benar: 你是哪國人？ / 我是日本人，你呢？
+      alasan: 呢 berdiri di akhir, menggantikan bagian yang diulang.
+  drill:
+    - type: susun
+      kata: [我, 呢, 你, 叫, 中明, ，]
+      jawab: 我叫中明，你呢？
+  match: "呢"
+
+- id: g1-5
+  lesson: 1
+  title: Urutan dasar S–V–O dan kata tanya di tempat jawaban
+  pattern: ["S + V + O", "S + V + kata tanya"]
+  fungsi: Menyusun kalimat dan pertanyaan informasi.
+  penjelasan: |
+    Urutan dasar sama seperti bahasa Indonesia: subjek–kata kerja–objek. Untuk bertanya, kata tanya (誰, 什麼, 哪國) diletakkan tepat di posisi jawabannya. Urutan kalimat tidak dibalik seperti dalam bahasa Inggris.
+  contoh:
+    - zh: 你喜歡喝什麼？——我喜歡喝茶。
+      id: Kamu suka minum apa? — Saya suka minum teh.
+    - zh: 她是誰？——她是新同學。
+      id: Dia siapa? — Dia teman sekelas baru.
+    - zh: 你是哪國人？——我是臺灣人。
+      id: Kamu orang mana? — Saya orang Taiwan.
+  bandingkan: |
+    Bahasa Inggris: "What do you like?" (kata tanya di depan). Mandarin: 你喜歡什麼？ (kata tanya di posisi objek).
+  kesalahan:
+    - salah: 什麼你喜歡喝？
+      benar: 你喜歡喝什麼？
+      alasan: Kata tanya tetap di posisi jawaban.
+  drill:
+    - type: susun
+      kata: [什麼, 叫, 名字, 你]
+      jawab: 你叫什麼名字？
+    - type: ubah
+      soal: 他是王老師。(tanyakan bagian 王老師)
+      jawab: 他是誰？
+  match: "什麼|誰|哪"

@@ -1,0 +1,139 @@
+- id: g4-1
+  lesson: 4
+  title: Objek dipindah ke depan sebagai topik
+  pattern: ["O (topik), S + V", "O + S + 都 + V"]
+  fungsi: Menonjolkan benda yang sedang dibicarakan.
+  penjelasan: |
+    Objek yang sudah diketahui atau ingin ditekankan boleh dipindah ke awal kalimat sebagai topik. Jika topiknya mencakup banyak hal, tambahkan 都 sebelum kata kerja.
+  contoh:
+    - zh: 咖啡，我不喝；茶，我喝。
+      id: Kopi, saya tidak minum; teh, saya minum.
+    - zh: 牛肉麵，我很喜歡吃。
+      id: Mi daging sapi, saya sangat suka makan.
+    - zh: 紅茶、綠茶，他都喜歡喝。
+      id: Teh hitam maupun teh hijau, dia suka minum keduanya.
+  bandingkan: |
+    我很喜歡吃牛肉麵 (urutan biasa) vs 牛肉麵，我很喜歡吃 (menonjolkan 牛肉麵).
+  kesalahan:
+    - salah: 紅茶、綠茶，他喜歡都喝。
+      benar: 紅茶、綠茶，他都喜歡喝。
+      alasan: 都 diletakkan sebelum kata kerja pertama.
+  drill:
+    - type: ubah
+      soal: 我喜歡喝咖啡和茶。(pindahkan objek ke depan, pakai 都)
+      jawab: 咖啡和茶，我都喜歡喝。
+  match: "，[^，。]*都|，我|，他|，她"
+
+- id: g4-2
+  lesson: 4
+  title: 也 — juga
+  pattern: ["S + 也 + V", "S1 + V，S2 + 也 + V"]
+  fungsi: Menyatakan hal yang sama berlaku untuk orang atau hal lain.
+  penjelasan: |
+    也 adalah kata keterangan, diletakkan setelah subjek dan sebelum kata kerja — tidak pernah di awal atau akhir kalimat. Dengan negatif: 也不 (juga tidak). Jika dipakai bersama 都, urutannya 也都.
+  contoh:
+    - zh: 我喝咖啡，她也喝咖啡。
+      id: Saya minum kopi, dia juga minum kopi.
+    - zh: 今天很熱，明天也很熱。
+      id: Hari ini panas, besok juga panas.
+    - zh: 他不餓，也不渴。
+      id: Dia tidak lapar, juga tidak haus.
+  bandingkan: |
+    Bahasa Indonesia "Saya juga" boleh di akhir; Mandarin harus 我也是 / 我也喝.
+  kesalahan:
+    - salah: 也我喜歡喝茶。
+      benar: 我也喜歡喝茶。
+      alasan: 也 setelah subjek.
+    - salah: 我喜歡喝茶也。
+      benar: 我也喜歡喝茶。
+      alasan: 也 sebelum kata kerja.
+  drill:
+    - type: susun
+      kata: [也, 我, 想, 果汁, 喝]
+      jawab: 我也想喝果汁。
+  match: "也"
+
+- id: g4-3
+  lesson: 4
+  title: 太…了 — terlalu / sekali
+  pattern: ["S + 太 + Vs + 了"]
+  fungsi: Mengungkapkan tingkat yang berlebihan atau kekaguman.
+  penjelasan: |
+    太 + Vs + 了 bisa berarti "terlalu" (keluhan: 太貴了 = terlalu mahal) atau "sekali/sangat" (pujian: 太好了 = bagus sekali!). Artinya dibaca dari konteks. Negatifnya 不太 + Vs (tidak begitu), tanpa 了.
+  contoh:
+    - zh: 這杯咖啡太熱了。
+      id: Kopi ini terlalu panas.
+    - zh: 牛肉麵太好吃了！
+      id: Mi daging sapinya enak sekali!
+    - zh: 今天不太冷。
+      id: Hari ini tidak begitu dingin.
+  bandingkan: |
+    很貴 (mahal, netral) vs 太貴了 (terlalu mahal / mahal sekali, beremosi).
+  kesalahan:
+    - salah: 今天不太冷了。
+      benar: 今天不太冷。
+      alasan: 不太 tidak memakai 了.
+  drill:
+    - type: isi
+      soal: 這個蛋糕太甜___！
+      pilihan: [了, 嗎, 的]
+      jawab: 了
+  match: "太.{1,3}了|不太"
+
+- id: g4-4
+  lesson: 4
+  title: Sistem bilangan besar — 百、千、萬、零
+  pattern: ["Nu千 Nu百 Nu十 Nu", "萬 = 10.000"]
+  fungsi: Menyebut harga dan bilangan besar.
+  penjelasan: |
+    百 = 100, 千 = 1.000, 萬 = 10.000. Mandarin menghitung per empat digit: 12.000 = 一萬兩千 (satu "sepuluh ribu" dan dua ribu). 零 dipakai untuk menandai digit nol di tengah: 105 = 一百零五, 1.050 = 一千零五十.
+    Di depan 百/千/萬, "dua" boleh 兩: 兩百, 兩千, 兩萬. Angka 十 di tengah bilangan dibaca 一十: 115 = 一百一十五.
+  contoh:
+    - zh: 這杯咖啡一百二十塊。
+      id: Kopi ini 120 dolar.
+    - zh: 一共兩千零五十元。
+      id: Totalnya 2.050 dolar.
+    - zh: 這件衣服一萬五千塊。
+      id: Baju ini 15.000 dolar.
+  bandingkan: |
+    Indonesia: 15.000 = "lima belas ribu" (per tiga digit). Mandarin: 一萬五千 ("satu wan lima ribu", per empat digit).
+  kesalahan:
+    - salah: 十五千
+      benar: 一萬五千
+      alasan: Setelah 9.999 dipakai 萬.
+    - salah: 一百五 (untuk 105)
+      benar: 一百零五
+      alasan: 一百五 berarti 150.
+  drill:
+    - type: ubah
+      soal: Tulis 3.008 dalam hanzi.
+      jawab: 三千零八
+    - type: ubah
+      soal: Tulis 25.000 dalam hanzi.
+      jawab: 兩萬五千
+  match: "[百千萬零]"
+
+- id: g4-5
+  lesson: 4
+  title: 多 — lebih dari (jumlah perkiraan)
+  pattern: ["Nu(kelipatan 10) + 多 + M + N", "Nu + M + 多 + N"]
+  fungsi: Menyatakan jumlah lebih sedikit dari angka bulat.
+  penjelasan: |
+    Jika angkanya bulat puluhan/ratusan, 多 diletakkan setelah angka dan sebelum kata satuan: 二十多個人 (dua puluh lebih orang). Jika angkanya 1–9 dan kelebihannya berupa pecahan satuan, 多 setelah kata satuan: 三塊多 (tiga dolar lebih, 3,xx).
+  contoh:
+    - zh: 今天有三十多個學生來喝咖啡。
+      id: Hari ini ada tiga puluh lebih murid datang minum kopi.
+    - zh: 這本書兩百多塊。
+      id: Buku ini dua ratus lebih dolar.
+  bandingkan: |
+    十多杯 (lebih dari 10 gelas, 11–19) vs 一杯多 (satu gelas lebih, kurang dari dua).
+  kesalahan:
+    - salah: 二十個多人
+      benar: 二十多個人
+      alasan: Untuk angka puluhan, 多 sebelum kata satuan.
+  drill:
+    - type: isi
+      soal: 他們家有十___個孩子嗎？(lebih dari sepuluh)
+      pilihan: [多, 少, 幾]
+      jawab: 多
+  match: "[十百千萬]多|[塊元]多"

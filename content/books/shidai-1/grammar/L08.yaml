@@ -1,0 +1,128 @@
+- id: g8-1
+  lesson: 8
+  title: 好 / 難 + kata kerja — mudah/enak vs sulit/tidak enak
+  pattern: ["好 + V", "難 + V"]
+  fungsi: Menilai bagaimana rasanya melakukan sesuatu.
+  penjelasan: |
+    好 atau 難 di depan kata kerja menghasilkan kata sifat baru. 好吃 (enak dimakan), 好喝 (enak diminum), 好看 (enak dilihat, cantik/bagus), 好聽 (enak didengar), 好學 (mudah dipelajari), 好找 (mudah dicari). Lawannya dengan 難: 難吃, 難喝, 難看, 難聽, 難學, 難找.
+    Pasangan ini adalah Vs, jadi memakai 很, 不, 太…了 seperti kata sifat lain.
+  contoh:
+    - zh: 中文好學嗎？——不太難學。
+      id: Bahasa Mandarin mudah dipelajari? — Tidak terlalu sulit.
+    - zh: 這首歌很好聽，可是很難唱。
+      id: Lagu ini enak didengar, tetapi sulit dinyanyikan.
+    - zh: 這家店很難找。
+      id: Toko ini sulit dicari.
+  bandingkan: |
+    好看 (bagus dilihat) vs 好 (baik). 難看 berarti "jelek", bukan "sulit dilihat".
+  kesalahan:
+    - salah: 這件衣服很不好看。(maksudnya "jelek")
+      benar: 這件衣服很難看。
+      alasan: Keduanya bisa, tetapi lawan yang lazim adalah 難看.
+  drill:
+    - type: isi
+      soal: 這杯咖啡太___了，我不想喝。
+      pilihan: [難喝, 好喝, 難看]
+      jawab: 難喝
+  match: "[好難][吃喝看聽唱學找騎]"
+
+- id: g8-2
+  lesson: 8
+  title: 因為…所以… — sebab dan akibat
+  pattern: ["因為 + sebab，所以 + akibat", "S + 為什麼 + V？"]
+  fungsi: Menjelaskan alasan.
+  penjelasan: |
+    因為 memperkenalkan sebab, 所以 memperkenalkan akibat. Berbeda dari bahasa Indonesia, keduanya boleh dipakai bersamaan dalam satu kalimat. Salah satunya juga boleh dihilangkan.
+    Pertanyaan "mengapa" memakai 為什麼, yang diletakkan setelah subjek (atau di awal kalimat).
+  contoh:
+    - zh: 因為今天很冷，所以我穿大衣。
+      id: Karena hari ini dingin, (maka) saya memakai mantel.
+    - zh: 你為什麼不買那條裙子？——因為太貴了。
+      id: Kenapa kamu tidak membeli rok itu? — Karena terlalu mahal.
+    - zh: 我最近很忙，所以沒有時間運動。
+      id: Akhir-akhir ini saya sibuk, jadi tidak ada waktu berolahraga.
+  bandingkan: |
+    Indonesia jarang memakai "karena… maka…" sekaligus; Mandarin memakai 因為…所以… sangat wajar.
+  kesalahan:
+    - salah: 所以我很累，因為我昨天很忙。
+      benar: 因為我昨天很忙，所以我今天很累。
+      alasan: 所以 untuk akibat, diletakkan pada bagian akibat.
+  drill:
+    - type: susun
+      kata: [因為, 所以, 太冷了, 天氣, 我, 不去, ，]
+      jawab: 因為天氣太冷了，所以我不去。
+  match: "因為|所以|為什麼"
+
+- id: g8-3
+  lesson: 8
+  title: 吧 — dugaan
+  pattern: ["Pernyataan + 吧？"]
+  fungsi: Menyatakan dugaan dan meminta konfirmasi ("…kan?", "mungkin…").
+  penjelasan: |
+    Selain ajakan (g5-3), 吧 di akhir kalimat dapat menunjukkan bahwa pembicara cukup yakin tetapi ingin konfirmasi: 你是學生吧？ (kamu pelajar, kan?).
+  contoh:
+    - zh: 這條裙子很貴吧？
+      id: Rok ini mahal, kan?
+    - zh: 你是英國人吧？
+      id: Kamu orang Inggris, ya?
+  bandingkan: |
+    你是英國人嗎？ (netral, tidak tahu) vs 你是英國人吧？ (menduga ya).
+  kesalahan:
+    - salah: 吧你很累？
+      benar: 你很累吧？
+      alasan: 吧 di akhir kalimat.
+  drill:
+    - type: ubah
+      soal: 你餓了嗎？(ubah menjadi dugaan)
+      jawab: 你餓了吧？
+  match: "吧"
+
+- id: g8-4
+  lesson: 8
+  title: Kata kerja diulang + 看 — mencoba
+  pattern: ["VV看", "V一V"]
+  fungsi: Menyatakan mencoba melakukan sesuatu sebentar.
+  penjelasan: |
+    Kata kerja satu suku kata diulang lalu ditambah 看: 穿穿看 (coba pakai), 吃吃看 (coba makan), 聽聽看 (coba dengar). Kata kerja yang diulang dibaca netral pada suku kedua. Sangat lazim saat berbelanja.
+  contoh:
+    - zh: 這件外套很好看，你穿穿看。
+      id: Jaket ini bagus, coba kamu pakai.
+    - zh: 這是新的巧克力，你吃吃看。
+      id: Ini cokelat baru, coba kamu makan.
+  bandingkan: |
+    看看 (melihat-lihat sebentar) vs 穿穿看 (mencoba memakai).
+  kesalahan:
+    - salah: 你看穿穿。
+      benar: 你穿穿看。
+      alasan: 看 di belakang kata kerja yang diulang.
+  drill:
+    - type: ubah
+      soal: 你喝這杯茶。(jadikan "coba minum")
+      jawab: 你喝喝看這杯茶。
+  match: "(.)\\1看"
+
+- id: g8-5
+  lesson: 8
+  title: Segera terjadi — 快(要)…了 / 要…了
+  pattern: ["S + 快(要) + V/Vs + 了", "S + 要 + V + 了"]
+  fungsi: Mengatakan sesuatu akan segera terjadi.
+  penjelasan: |
+    快要…了, 快…了, dan 要…了 berarti "hampir" atau "sebentar lagi". 了 di akhir wajib. Jika ada kata waktu yang tepat (明天, 下個星期), pakai 要…了, bukan 快要…了.
+  contoh:
+    - zh: 快要下課了，我們去吃午飯吧。
+      id: Sebentar lagi kelas selesai, ayo kita makan siang.
+    - zh: 百貨公司快關門了。
+      id: Mal sebentar lagi tutup.
+    - zh: 我明天要回印尼了。
+      id: Besok saya akan pulang ke Indonesia.
+  bandingkan: |
+    明天要回印尼了 (benar) vs 明天快要回印尼了 (salah — sudah ada waktu yang tepat).
+  kesalahan:
+    - salah: 快要冬天。
+      benar: 快要冬天了。
+      alasan: 了 di akhir wajib.
+  drill:
+    - type: susun
+      kata: [了, 快要, 火車, 來]
+      jawab: 火車快要來了。
+  match: "快要.{1,6}了|快.{1,4}了|要.{1,6}了"

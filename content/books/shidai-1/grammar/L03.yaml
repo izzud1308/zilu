@@ -1,0 +1,142 @@
+- id: g3-1
+  lesson: 3
+  title: Bilangan + kata satuan + benda, dan 幾 + kata satuan
+  pattern: ["Nu + M + N", "幾 + M + N？"]
+  fungsi: Menghitung benda.
+  penjelasan: |
+    Di antara angka dan benda harus ada kata satuan (measure word, M). Kata satuan bergantung pada bendanya: 一本書, 兩枝筆, 三件衣服, 一朵花. 個 adalah kata satuan umum.
+    Untuk "dua" sebelum kata satuan dipakai 兩, bukan 二: 兩本書. Untuk bertanya jumlah kecil (kira-kira di bawah 10) dipakai 幾 + M.
+  contoh:
+    - zh: 我想買兩本書。
+      id: Saya ingin membeli dua buku.
+    - zh: 你要買幾枝筆？
+      id: Kamu mau beli berapa pena?
+    - zh: 我有三件紅色的衣服。
+      id: Saya punya tiga baju merah.
+  bandingkan: |
+    二 untuk menghitung angka (一、二、三, 十二), 兩 untuk jumlah benda (兩個人).
+  kesalahan:
+    - salah: 我有兩書。
+      benar: 我有兩本書。
+      alasan: Kata satuan tidak boleh dihilangkan.
+    - salah: 我有二本書。
+      benar: 我有兩本書。
+      alasan: Sebelum kata satuan pakai 兩.
+  drill:
+    - type: isi
+      soal: 我想送她一___花。
+      pilihan: [朵, 本, 件, 枝]
+      jawab: 朵
+    - type: isi
+      soal: 他有___個孩子？
+      pilihan: [幾, 什麼, 哪]
+      jawab: 幾
+  match: "[一兩三四五六七八九十幾][個本朵枝件種塊]"
+
+- id: g3-2
+  lesson: 3
+  title: Memberi dengan dua objek — 送
+  pattern: ["S + 送 + orang + barang"]
+  fungsi: Mengatakan siapa memberi apa kepada siapa.
+  penjelasan: |
+    送 (dan kemudian 給 di Bab 4) memiliki dua objek: penerima disebut lebih dulu, lalu barangnya. Tidak perlu kata depan seperti "kepada".
+  contoh:
+    - zh: 我想送媽媽一朵花。
+      id: Saya ingin memberi ibu sekuntum bunga.
+    - zh: 朋友送我一本中文書。
+      id: Teman memberi saya sebuah buku bahasa Mandarin.
+  bandingkan: |
+    Bahasa Indonesia: "memberi bunga kepada ibu". Mandarin: 送媽媽花 (penerima dulu, tanpa "kepada").
+  kesalahan:
+    - salah: 我送一本書媽媽。
+      benar: 我送媽媽一本書。
+      alasan: Penerima sebelum barang.
+  drill:
+    - type: susun
+      kata: [送, 他, 我, 一個, 禮物]
+      jawab: 他送我一個禮物。
+  match: "送"
+
+- id: g3-3
+  lesson: 3
+  title: Penunjuk 這 / 那 / 哪 + bilangan + kata satuan
+  pattern: ["這/那/哪 + (Nu) + M + N"]
+  fungsi: Menunjuk benda tertentu ("ini", "itu", "yang mana").
+  penjelasan: |
+    這, 那, 哪 juga memerlukan kata satuan sebelum benda: 這本書, 那件衣服, 哪枝筆. Jika jumlahnya satu, 一 biasanya dihilangkan; jika lebih, angkanya disebut: 這兩本書. Untuk jamak tak tentu pakai 這些 / 那些.
+  contoh:
+    - zh: 這件衣服很好看。
+      id: Baju ini bagus.
+    - zh: 那兩枝筆都很便宜。
+      id: Kedua pena itu murah.
+    - zh: 你喜歡哪種顏色？
+      id: Kamu suka warna yang mana?
+  bandingkan: |
+    這是書 (ini adalah buku — 這 sebagai subjek, tanpa M) vs 這本書很新 (buku ini baru — 這 sebelum benda, dengan M).
+  kesalahan:
+    - salah: 這衣服很貴。
+      benar: 這件衣服很貴。
+      alasan: Sebelum benda perlu kata satuan.
+  drill:
+    - type: isi
+      soal: 那___筆很便宜。(pena itu)
+      pilihan: [枝, 本, 件]
+      jawab: 枝
+    - type: koreksi
+      soal: 我喜歡這書。
+      jawab: 我喜歡這本書。
+  match: "[這那哪](兩|[一三四五六七八九十])?[個本朵枝件種塊]|這些|那些"
+
+- id: g3-4
+  lesson: 3
+  title: 的 sebagai penjelas kata benda
+  pattern: ["Vs + 的 + N", "Vs(1 suku kata) + N", "… + 的 (benda dihilangkan)"]
+  fungsi: Menerangkan benda dengan sifat; menyebut benda tanpa mengulang.
+  penjelasan: |
+    Sifat yang menerangkan benda diletakkan di depan benda dengan 的: 很便宜的筆, 紅色的衣服. Jika sifatnya satu suku kata dan menyatu dengan bendanya, 的 sering dihilangkan: 新書, 大蛋糕, 好朋友.
+    Jika bendanya sudah jelas dari konteks, benda boleh dihilangkan dan 的 tetap: 我要大的 (saya mau yang besar).
+  contoh:
+    - zh: 我想買一些便宜的東西。
+      id: Saya ingin membeli beberapa barang murah.
+    - zh: 她有兩本新書。
+      pola: false
+      id: Dia punya dua buku baru.
+    - zh: 紅的衣服很貴，我想買白的。
+      id: Baju yang merah mahal, saya ingin membeli yang putih.
+  bandingkan: |
+    Bahasa Indonesia: "baju merah" (penjelas di belakang). Mandarin: 紅色的衣服 (penjelas di depan).
+  kesalahan:
+    - salah: 衣服紅色的
+      benar: 紅色的衣服
+      alasan: Penjelas di depan benda.
+  drill:
+    - type: susun
+      kata: [我, 的, 喜歡, 白色, 花]
+      jawab: 我喜歡白色的花。
+  match: "的"
+
+- id: g3-5
+  lesson: 3
+  title: 都 — semua / keduanya
+  pattern: ["S (jamak) + 都 + V/Vs"]
+  fungsi: Menyatakan bahwa sesuatu berlaku untuk semua anggota kelompok.
+  penjelasan: |
+    都 adalah kata keterangan, jadi selalu diletakkan setelah subjek dan sebelum kata kerja. Subjeknya harus jamak atau berisi beberapa hal. 都不 = semuanya tidak; 不都 = tidak semuanya.
+  contoh:
+    - zh: 我們都是學生。
+      id: Kami semua pelajar.
+    - zh: 這兩本書都很貴。
+      id: Kedua buku ini mahal.
+    - zh: 他們都不喜歡吃蛋糕。
+      id: Mereka semua tidak suka makan kue.
+  bandingkan: |
+    都不好 (semuanya tidak bagus) vs 不都好 (tidak semuanya bagus).
+  kesalahan:
+    - salah: 都我們是學生。
+      benar: 我們都是學生。
+      alasan: 都 setelah subjek.
+  drill:
+    - type: susun
+      kata: [都, 很, 這些, 好看, 衣服]
+      jawab: 這些衣服都很好看。
+  match: "都"

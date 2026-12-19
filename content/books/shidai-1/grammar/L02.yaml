@@ -1,0 +1,178 @@
+- id: g2-1
+  lesson: 2
+  title: Menyebut tanggal, hari, dan jam
+  pattern: ["(年) + 月 + 號/日 + 星期", "點 + 分"]
+  fungsi: Mengatakan waktu dengan urutan dari besar ke kecil.
+  penjelasan: |
+    Waktu disebut dari satuan terbesar ke terkecil: bulan → tanggal → hari → bagian hari → jam → menit. 號 dipakai saat berbicara, 日 lebih umum dalam tulisan.
+    Hari dalam seminggu: 星期一 (Senin) sampai 星期六 (Sabtu); hari Minggu adalah 星期天 atau 星期日. Jam: 八點 (pukul 8), 八點十分 (pukul 8.10), 八點半 (pukul 8.30, dipelajari di Bab 5).
+    Untuk bertanya: 幾月幾號？ 星期幾？ 幾點？
+  contoh:
+    - zh: 今天是五月十號，星期三。
+      id: Hari ini tanggal 10 Mei, hari Rabu.
+    - zh: 現在幾點？——現在早上九點二十分。
+      id: Sekarang jam berapa? — Sekarang pukul 9.20 pagi.
+    - zh: 我的生日是十二月一號。
+      id: Ulang tahunku tanggal 1 Desember.
+  bandingkan: |
+    Bahasa Indonesia: "Rabu, 10 Mei" (kecil ke besar). Mandarin: 五月十號星期三 (besar ke kecil).
+  kesalahan:
+    - salah: 今天是十號五月。
+      benar: 今天是五月十號。
+      alasan: Bulan disebut lebih dulu.
+    - salah: 現在是九點早上。
+      benar: 現在是早上九點。
+      alasan: Bagian hari (早上) mendahului jam.
+  drill:
+    - type: susun
+      kata: [星期二, 是, 今天, 三月, 八號, ，]
+      jawab: 今天是三月八號，星期二。
+    - type: isi
+      soal: 明天星期___？
+      pilihan: [幾, 什麼, 誰]
+      jawab: 幾
+  match: "月|號|點|星期"
+
+- id: g2-2
+  lesson: 2
+  title: Letak kata keterangan waktu
+  pattern: ["S + Waktu + V (O)", "Waktu + S + V (O)"]
+  fungsi: Menyebut kapan suatu kegiatan dilakukan.
+  penjelasan: |
+    Kata waktu (今天, 明天, 早上, 八點) diletakkan sebelum kata kerja — boleh setelah subjek atau di awal kalimat. Kata waktu tidak boleh diletakkan di akhir kalimat seperti dalam bahasa Indonesia.
+    Jika ada lebih dari satu kata waktu, urutannya tetap dari besar ke kecil: 明天早上八點.
+  contoh:
+    - zh: 我明天早上八點去學校。
+      id: Besok pukul 8 pagi saya pergi ke sekolah.
+    - zh: 星期六我不去學校。
+      id: Hari Sabtu saya tidak pergi ke sekolah.
+    - zh: 爸爸晚上幾點回家？
+      id: Ayah pulang ke rumah malam pukul berapa?
+  bandingkan: |
+    "Saya pergi ke sekolah besok" → 我明天去學校, bukan 我去學校明天.
+  kesalahan:
+    - salah: 我去學校今天。
+      benar: 我今天去學校。
+      alasan: Kata waktu sebelum kata kerja.
+  drill:
+    - type: susun
+      kata: [我, 下午, 回家, 四點]
+      jawab: 我下午四點回家。
+    - type: koreksi
+      soal: 媽媽做飯晚上。
+      jawab: 媽媽晚上做飯。
+  match: "今天|明天|昨天|早上|中午|下午|上午|晚上|點|星期|現在|週末"
+
+- id: g2-3
+  lesson: 2
+  title: Memiliki dan ada dengan 有 / 沒有
+  pattern: ["S + 有 + O", "S + 沒有 + O", "S + 有沒有 + O？"]
+  fungsi: Menyatakan kepemilikan atau keberadaan sesuatu.
+  penjelasan: |
+    有 berarti "punya" atau "ada". Negatifnya selalu 沒有 (atau 沒), tidak pernah 不有. Pertanyaannya bisa memakai 嗎 atau bentuk 有沒有.
+  contoh:
+    - zh: 我今天下午有課。
+      id: Hari ini sore saya ada kelas.
+    - zh: 他沒有手機。
+      id: Dia tidak punya ponsel.
+    - zh: 你明天有沒有課？
+      id: Besok kamu ada kelas atau tidak?
+  bandingkan: |
+    不 untuk sebagian besar kata kerja (不去, 不喜歡), tetapi 有 hanya bisa dinegasikan dengan 沒: 沒有.
+  kesalahan:
+    - salah: 我不有課。
+      benar: 我沒有課。
+      alasan: 有 dinegasikan dengan 沒.
+  drill:
+    - type: ubah
+      soal: 她有孩子。(jadikan negatif)
+      jawab: 她沒有孩子。
+    - type: ubah
+      soal: 你有手機。(jadikan pertanyaan A-不-A)
+      jawab: 你有沒有手機？
+  match: "有|沒"
+
+- id: g2-4
+  lesson: 2
+  title: Kepemilikan dengan 的
+  pattern: ["N/Pron + 的 + N", "Pron + N (hubungan dekat)"]
+  fungsi: Menunjukkan milik atau hubungan.
+  penjelasan: |
+    的 menghubungkan pemilik dengan yang dimiliki, seperti "-nya" atau "milik". Untuk hubungan dekat (keluarga, sekolah, negara sendiri) 的 biasanya dihilangkan: 我媽媽, 我們學校.
+  contoh:
+    - zh: 老師的手機很新。
+      id: Ponsel guru baru.
+    - zh: 我爸爸很忙。
+      pola: false
+      id: Ayahku sangat sibuk.
+    - zh: 你的生日是幾月幾號？
+      id: Ulang tahunmu tanggal berapa?
+  bandingkan: |
+    我的手機 (的 wajib, benda) vs 我媽媽 (的 biasa dihilangkan, keluarga).
+  kesalahan:
+    - salah: 老師手機
+      benar: 老師的手機
+      alasan: Untuk benda milik orang lain 的 tidak dihilangkan.
+  drill:
+    - type: isi
+      soal: 這是我___手機。
+      pilihan: [的, 是, 有]
+      jawab: 的
+  match: "的"
+
+- id: g2-5
+  lesson: 2
+  title: Kata kerja bantu 要
+  pattern: ["S + 要 + V (O)", "S + 不要/不想 + V"]
+  fungsi: Menyatakan niat atau rencana ("mau", "akan").
+  penjelasan: |
+    要 diletakkan sebelum kata kerja utama untuk menyatakan rencana atau keinginan. Kata waktu tetap sebelum 要: 我明天要去學校.
+    Di Bab 2, negatif yang wajar untuk niat adalah 不去 atau 不要去 tergantung konteks; 不要 juga berarti "jangan" (Bab 6).
+  contoh:
+    - zh: 我晚上要做飯。
+      id: Malam ini saya mau memasak.
+    - zh: 你週末要做什麼？
+      id: Akhir pekan kamu mau melakukan apa?
+    - zh: 明天我要八點去學校。
+      id: Besok saya akan pergi ke sekolah pukul 8.
+  bandingkan: |
+    要 + kata kerja = mau melakukan; 要 + benda = mau benda itu (Bab 4: 我要咖啡).
+  kesalahan:
+    - salah: 我要明天去學校。
+      benar: 我明天要去學校。
+      alasan: Kata waktu biasanya sebelum 要.
+  drill:
+    - type: susun
+      kata: [要, 我, 圖書館, 去, 下午]
+      jawab: 我下午要去圖書館。
+  match: "要"
+
+- id: g2-6
+  lesson: 2
+  title: Pertanyaan A-不-A
+  pattern: ["S + V不V + O？", "S + Vs不Vs？", "S + 有沒有 + O？"]
+  fungsi: Bertanya ya/tidak tanpa 嗎.
+  penjelasan: |
+    Kata kerja diulang dengan 不 di tengah: 是不是, 去不去, 忙不忙. Untuk 有 bentuknya 有沒有. Karena sudah berbentuk pertanyaan, jangan tambahkan 嗎, dan jangan pakai 很.
+    Kata kerja dua suku kata boleh disingkat: 喜不喜歡.
+  contoh:
+    - zh: 你明天去不去學校？
+      id: Besok kamu ke sekolah atau tidak?
+    - zh: 你忙不忙？
+      id: Kamu sibuk tidak?
+    - zh: 他是不是你的同學？
+      id: Dia teman sekelasmu, bukan?
+  bandingkan: |
+    你忙嗎？ dan 你忙不忙？ artinya sama; bentuk A-不-A terdengar sedikit lebih menuntut jawaban.
+  kesalahan:
+    - salah: 你很忙不忙？
+      benar: 你忙不忙？
+      alasan: Bentuk A-不-A tidak memakai 很.
+    - salah: 你去不去學校嗎？
+      benar: 你去不去學校？
+      alasan: Tidak perlu 嗎.
+  drill:
+    - type: ubah
+      soal: 你喜歡喝茶嗎？(jadikan A-不-A)
+      jawab: 你喜不喜歡喝茶？
+  match: "(.)不\\1|有沒有|喜不喜歡"
