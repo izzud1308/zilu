@@ -40,3 +40,21 @@ Each word carries letters for where it came from: B textbook, W workbook, C char
 
 ## D8 — Licences of third-party data (2026-12-19)
 See `NOTICE.md`. Stroke data (hanzi-writer-data) and dictionary data (Make Me a Hanzi) keep their own licences; app code is MIT. Textbook content is not copied: vocabulary lists are facts, grammar explanations and all texts are written originally for Zìlù.
+
+## D9 — Design phase done in code (2026-12-19)
+Palette A 青花 was approved before implementation, so the five key screens were designed directly as the real app and verified with headless-Chrome screenshots at 1440 px and 390 px instead of a separate design canvas.
+
+## D10 — No Radix / Tailwind (2026-12-19)
+The few interactive primitives (segmented control, switch, dialog, bottom sheet, palette) are small hand-written components with ARIA roles. Supersedes the Radix/Tailwind row of the concept's stack table.
+
+## D11 — Word-level ruby (2026-12-19)
+Pinyin sits above the whole word, with per-syllable tone colours, instead of above each character; per-character ruby left large gaps between characters.
+
+## D12 — Contextual sense selection (2026-12-19)
+When a form has several entries (家 home / measure word, 好 good / very, 多 many / more than, 到 to / arrive, 幾 how many / several), the build picks the sense from context (number before → measure word, stative verb after → adverb, end of clause → verb) or from an explicit `gloss` on the line.
+
+## D13 — Reader marks (2026-12-19)
+Only "sedang dipelajari" words are marked (dashed pencil underline) and expanded-mode new words are highlighted. Words not yet introduced are left unmarked to keep texts calm.
+
+## D14 — Typo override only for typed answers (2026-12-19)
+"Aku sebenarnya benar" appears only on typed exercises (max 3 per session), never on multiple choice.

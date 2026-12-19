@@ -51,7 +51,7 @@ export function Practice({ mode, sub, query }: { mode?: string; sub?: string; qu
         ))}
       </div>
       <section>
-        <div className="zl-section-title"><h2>Katalog tipe latihan</h2><span className="zl-faint body-s">{Object.keys(EX_LABEL).length} tipe · coba satu per satu</span></div>
+        <div className="zl-section-title"><h2>Katalog tipe latihan</h2><span className="zl-faint body-s">{new Set(Object.values(EX_LABEL)).size} tipe · coba satu per satu</span></div>
         <div className="zl-row-flex zl-gap-2 zl-wrap">
           {(Object.keys(EX_LABEL) as ExKind[]).filter((k, i, a) => a.findIndex(x => EX_LABEL[x] === EX_LABEL[k]) === i).map(k => <a key={k} className="zl-chip" href={`#/practice/try/${k}`}>{EX_LABEL[k]}</a>)}
         </div>

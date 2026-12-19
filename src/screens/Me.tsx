@@ -39,7 +39,7 @@ export function Me() {
   const grammarSeen = c.grammar.filter(g => prog.traces.has(traceKey(g.id, 'G'))).length;
   return (
     <div className="zl-page">
-      <header className="zl-pagehead zl-row-flex zl-gap-4 zl-wrap" style={{ alignItems: 'flex-end' }}>
+      <header className="zl-pagehead zl-gap-4 zl-wrap" style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
         <div className="zl-grow"><p className="zl-eyebrow">Progres</p><h1 className="display-l">我的路</h1></div>
         <a href="#/settings" className="zl-btn zl-btn--secondary"><Gear size={16} />Pengaturan</a>
         <button className="zl-btn zl-btn--secondary" onClick={downloadBackup}><DownloadSimple size={16} />Ekspor progres</button>
