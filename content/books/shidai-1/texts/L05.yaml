@@ -371,7 +371,7 @@ lines:
   - zh: 每個房間：兩張床、兩張桌子、一台冷氣
     id: "Setiap kamar: dua tempat tidur, dua meja, satu AC"
   - zh: 宿舍裡沒有貓，沒有狗。
-    id: Di asrama tidak boleh ada kucing dan anjing.
+    id: Di asrama tidak ada kucing dan tidak ada anjing.
 questions:
   - type: short
     zh: true

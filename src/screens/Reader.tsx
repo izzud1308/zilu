@@ -154,7 +154,7 @@ export function Reader({ id }: { id: string }) {
         </nav>
       )}
       <article className="zl-viewer__stage">
-        {!wide && <a href="#/read" className="zl-btn zl-btn--ghost zl-btn--sm" style={{ marginBottom: 8 }}><ArrowLeft size={14} />Perpustakaan</a>}
+        {!wide && <a href="#/read" className="zl-btn zl-btn--ghost zl-btn--sm" style={{ marginBottom: 8, alignSelf: 'flex-start' }}><ArrowLeft size={14} />Perpustakaan</a>}
         <header className="zl-reader__head">
           <span className="zl-row-flex zl-gap-1 zl-wrap">
             <span className="zl-badge zl-badge--outline">Bab {text.lesson}</span>
