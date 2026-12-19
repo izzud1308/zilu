@@ -79,6 +79,8 @@ for (const bookId of books) {
       const next = toks.slice(i + 1).find(x => !x.p);
       if (!pick && prev && NUMLIKE.test(prev.t)) pick = words.find(r => r.e.cls === 'm') ?? words.find(r => r.e.cls === 'num' && r.e.arti.includes('lebih'));
       if (!pick && next && STATIVE.has(next.t)) pick = words.find(r => r.e.cls === 'adv');
+      // 到 at the end of a clause (到了, 到嗎) is the verb "arrive"
+      if (!pick && t.t === '到' && (!next || ['了', '嗎', '呢'].includes(next.t) || toks[i + 1]?.p)) pick = words.find(r => r.e.cls === 'v');
       if (pick) t.refs = [pick, ...t.refs.filter(r => r !== pick)];
     });
     return toks;

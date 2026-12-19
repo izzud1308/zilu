@@ -1,0 +1,485 @@
+id: L07-01
+lesson: 7
+title: 怎麼到飯店去？
+titleId: Bagaimana ke hotel?
+genre: dialog
+level: 2
+grammar: [g7-1, g7-2]
+lines:
+  - speaker: 元真
+    zh: 請問，從機場到天美飯店怎麼去？
+    id: Permisi, dari bandara ke Hotel Tianmei bagaimana caranya?
+  - speaker: 小姐
+    zh: 妳可以坐捷運，也可以坐計程車。
+    id: Kamu bisa naik MRT, bisa juga naik taksi.
+  - speaker: 元真
+    zh: 坐捷運方便嗎？
+    id: Naik MRT praktis?
+  - speaker: 小姐
+    zh: 很方便。妳先坐捷運到台北車站，再走路去飯店。
+    id: Sangat praktis. Kamu naik MRT dulu sampai Stasiun Taipei, lalu jalan kaki ke hotel.
+  - speaker: 元真
+    zh: 從車站走路到飯店遠不遠？
+    id: Dari stasiun jalan kaki ke hotel jauh tidak?
+  - speaker: 小姐
+    zh: 不遠，很近，走路十分鐘。
+    id: Tidak jauh, dekat, jalan kaki sepuluh menit.
+  - speaker: 元真
+    zh: 坐計程車呢？
+    id: Kalau naik taksi?
+  - speaker: 小姐
+    zh: 坐計程車很舒服，可是很貴。
+    id: Naik taksi nyaman, tapi mahal.
+  - speaker: 元真
+    zh: 好，我坐捷運去。謝謝！
+    id: Baik, saya naik MRT saja. Terima kasih!
+questions:
+  - type: short
+    zh: true
+    q: 元真怎麼去飯店？
+    a: [坐捷運, 坐捷運去]
+  - type: tf
+    q: Dari stasiun ke hotel jauh.
+    a: false
+  - type: tf
+    zh: true
+    q: 坐計程車很便宜。
+    a: false
+---
+id: L07-02
+lesson: 7
+title: 坐公車還是坐捷運？
+titleId: Naik bus atau MRT?
+genre: dialog
+level: 2
+grammar: [g7-2, g7-5]
+lines:
+  - speaker: 宜文
+    zh: 家樂，我們明天怎麼去市場？
+    id: Jiale, besok kita ke pasar naik apa?
+  - speaker: 家樂
+    zh: 坐公車還是坐捷運？
+    id: Naik bus atau naik MRT?
+  - speaker: 宜文
+    zh: 公車站很近，可是公車很慢。
+    id: Halte busnya dekat, tapi busnya lambat.
+  - speaker: 家樂
+    zh: 捷運又快又方便。
+    id: MRT cepat dan praktis.
+  - speaker: 宜文
+    zh: 可是捷運站有一點兒遠。
+    id: Tapi stasiun MRT-nya agak jauh.
+  - speaker: 家樂
+    zh: 我們可以騎腳踏車到捷運站。
+    id: Kita bisa bersepeda ke stasiun MRT.
+  - speaker: 宜文
+    zh: 好！我們先騎腳踏車去捷運站，再坐捷運去市場。
+    id: Oke! Kita bersepeda dulu ke stasiun MRT, lalu naik MRT ke pasar.
+  - speaker: 家樂
+    zh: 幾點見？
+    id: Ketemu jam berapa?
+  - speaker: 宜文
+    zh: 九點，在我家門外面。
+    id: Jam sembilan, di luar pintu rumahku.
+questions:
+  - type: mc
+    q: Bagaimana mereka akan pergi ke pasar?
+    options: [騎腳踏車，再坐捷運, 坐公車, 走路]
+    a: 騎腳踏車，再坐捷運
+  - type: tf
+    zh: true
+    q: 公車又快又方便。
+    a: false
+---
+id: L07-03
+lesson: 7
+title: 郵局在哪裡？
+titleId: Kantor pos di mana?
+genre: dialog
+level: 2
+grammar: [g5-1, g5-5]
+lines:
+  - speaker: 中明
+    zh: 請問，這附近有郵局嗎？
+    id: Permisi, di sekitar sini ada kantor pos?
+  - speaker: 先生
+    zh: 有。你走這條路，郵局在超市旁邊。
+    id: Ada. Kamu jalan lewat jalan ini, kantor posnya di samping supermarket.
+  - speaker: 中明
+    zh: 遠嗎？
+    id: Jauh?
+  - speaker: 先生
+    zh: 不遠，走路五分鐘。
+    id: Tidak jauh, jalan kaki lima menit.
+  - speaker: 中明
+    zh: 謝謝！
+    id: Terima kasih!
+  - speaker: 中明
+    zh: 小姐，我要寄這封信到印尼。
+    id: Mbak, saya mau mengirim surat ini ke Indonesia.
+  - speaker: 小姐
+    zh: 好。信封上有地址嗎？
+    id: Baik. Di amplopnya ada alamat?
+  - speaker: 中明
+    zh: 有。寄到印尼多少錢？
+    id: Ada. Kirim ke Indonesia berapa?
+  - speaker: 小姐
+    zh: 四十塊。
+    id: Empat puluh dolar.
+note: Dua baris terakhir terjadi di dalam kantor pos.
+questions:
+  - type: short
+    zh: true
+    q: 郵局在哪裡？
+    a: [超市旁邊, 在超市旁邊]
+  - type: short
+    zh: true
+    q: 中明要寄信到哪裡？
+    a: [印尼, 寄到印尼]
+  - type: mc
+    q: Berapa ongkos kirimnya?
+    options: [四十塊, 十四塊, 四百塊]
+    a: 四十塊
+---
+id: L07-04
+lesson: 7
+title: 元真到台灣來
+titleId: Yuanzhen datang ke Taiwan
+genre: narasi
+level: 3
+grammar: [g7-1, g7-3, g7-5]
+lines:
+  - zh: 元真是韓國人。她從韓國到台灣來學中文。
+    id: Yuanzhen orang Korea. Dia datang dari Korea ke Taiwan untuk belajar bahasa Mandarin.
+  - zh: 星期六早上九點，飛機起飛。
+    id: Sabtu pagi jam sembilan, pesawatnya lepas landas.
+  - zh: 中午十二點，元真到台灣了。
+    id: Jam dua belas siang, Yuanzhen sudah tiba di Taiwan.
+  - zh: 她從機場坐捷運去飯店。
+    id: Dari bandara dia naik MRT ke hotel.
+  - zh: 台北很大，路很多。元真看地圖，她覺得台北的路很多。
+    id: Taipei besar, jalannya banyak. Yuanzhen melihat peta, menurutnya jalan di Taipei banyak sekali.
+  - zh: 飯店在捷運站附近，很方便。
+    id: Hotelnya di dekat stasiun MRT, sangat praktis.
+  - zh: 晚上她在飯店附近吃牛肉麵。
+    id: Malamnya dia makan mi daging sapi di dekat hotel.
+  - zh: 她覺得台北又漂亮又方便。
+    id: Menurutnya Taipei indah dan praktis.
+questions:
+  - type: short
+    zh: true
+    q: 元真是哪國人？
+    a: [韓國人, 韓國]
+  - type: mc
+    q: Bagaimana Yuanzhen pergi dari bandara ke hotel?
+    options: [坐捷運, 坐計程車, 坐公車]
+    a: 坐捷運
+  - type: tf
+    zh: true
+    q: 飯店在捷運站附近。
+    a: true
+---
+id: L07-05
+lesson: 7
+title: 中明怎麼去學校？
+titleId: Zhongming ke sekolah naik apa?
+genre: narasi
+level: 3
+grammar: [g7-2, g7-4, g7-5]
+lines:
+  - zh: 中明住在學校附近的宿舍。
+    id: Zhongming tinggal di asrama dekat sekolah.
+  - zh: 平常他走路去學校，走路十分鐘。
+    id: Biasanya dia jalan kaki ke sekolah, sepuluh menit.
+  - zh: 中明每天七點四十分從宿舍走，八點到學校。
+    id: Setiap hari Zhongming berangkat dari asrama jam tujuh empat puluh, tiba di sekolah jam delapan.
+  - zh: 有的時候他騎腳踏車去，騎腳踏車只要五分鐘。
+    id: Kadang-kadang dia bersepeda, hanya lima menit.
+  - zh: 週末他常常坐捷運到台北車站，再坐公車去市場買東西。
+    id: Akhir pekan dia sering naik MRT ke Stasiun Taipei, lalu naik bus ke pasar untuk belanja.
+  - zh: 中明不會開車，他也沒有車子。
+    id: Zhongming tidak bisa menyetir, dia juga tidak punya mobil.
+  - zh: 他覺得台灣的捷運又快又舒服。
+    id: Menurutnya MRT di Taiwan cepat dan nyaman.
+  - zh: 坐計程車太貴了，他不常坐。
+    id: Naik taksi terlalu mahal, dia jarang naik.
+questions:
+  - type: short
+    zh: true
+    q: 中明平常怎麼去學校？
+    a: [走路, 走路去, 走路去學校]
+  - type: tf
+    zh: true
+    q: 中明會開車。
+    a: false
+  - type: mc
+    q: Jam berapa Zhongming tiba di sekolah?
+    options: [八點, 七點四十分, 七點]
+    a: 八點
+---
+id: L07-06
+lesson: 7
+title: 我家附近
+titleId: Sekitar rumahku
+genre: deskripsi
+level: 3
+grammar: [g5-5, g7-5]
+lines:
+  - zh: 我家附近很方便。
+    id: Sekitar rumahku sangat praktis.
+  - zh: 我家前面有一條大馬路，路上車子很多。
+    id: Di depan rumahku ada jalan raya, banyak mobil di jalan.
+  - zh: 馬路旁邊有一家超市，超市很大，東西很多。
+    id: Di samping jalan ada supermarket; supermarketnya besar, barangnya banyak.
+  - zh: 超市後面是郵局，我常常去郵局寄信。
+    id: Di belakang supermarket ada kantor pos; aku sering ke sana mengirim surat.
+  - zh: 走路五分鐘，有一個市場。
+    id: Lima menit jalan kaki, ada sebuah pasar.
+  - zh: 市場的水果又便宜又好吃。
+    id: Buah di pasar murah dan enak.
+  - zh: 從我家到捷運站很近，走路十分鐘。
+    id: Dari rumahku ke stasiun MRT dekat, jalan kaki sepuluh menit.
+  - zh: 我很喜歡住在這裡。
+    id: Aku sangat suka tinggal di sini.
+note: 'Kata "我" di teks ini adalah 國安.'
+questions:
+  - type: short
+    zh: true
+    q: 郵局在哪裡？
+    a: [超市後面, 在超市後面]
+  - type: mc
+    q: Bagaimana buah di pasar?
+    options: [又便宜又好吃, 很貴, 不好吃]
+    a: 又便宜又好吃
+---
+id: L07-07
+lesson: 7
+title: 騎機車
+titleId: Naik sepeda motor
+genre: deskripsi
+level: 3
+mode: expanded
+baru:
+  機車: "jīchē | sepeda motor (Taiwan)"
+  安全帽: "ānquánmào | helm"
+grammar: [g7-4, g7-5]
+lines:
+  - zh: 在台灣，很多人騎機車。
+    id: Di Taiwan, banyak orang naik sepeda motor.
+  - zh: 機車又快又便宜，很方便。
+    id: Sepeda motor cepat dan murah, sangat praktis.
+  - zh: 台北的馬路上，機車很多，車子也很多。
+    id: Di jalan-jalan Taipei, sepeda motor banyak, mobil juga banyak.
+  - zh: 騎機車的時候，一定要有安全帽。
+    id: Saat naik sepeda motor, harus memakai helm.
+  - zh: 國安每天騎機車去店裡。他的安全帽是藍色的，很好看。
+    id: Setiap hari Guo'an naik sepeda motor ke toko. Helmnya biru, bagus.
+  - zh: 國安的媽媽不喜歡機車，她覺得騎機車太快了。
+    id: Ibu Guo'an tidak suka sepeda motor, menurutnya naik motor terlalu cepat.
+  - zh: 她常常說：「你的安全帽在哪裡？你應該坐捷運！」
+    id: 'Dia sering berkata: "Helmmu di mana? Kamu sebaiknya naik MRT!"'
+questions:
+  - type: mc
+    q: Apa warna helm Guo'an?
+    options: [藍色, 紅色, 白色]
+    a: 藍色
+  - type: tf
+    q: Ibu Guo'an suka sepeda motor.
+    a: false
+---
+id: L07-08
+lesson: 7
+title: 你到了嗎？
+titleId: Kamu sudah sampai?
+genre: pesan
+level: 2
+grammar: [g7-3]
+lines:
+  - speaker: 友美
+    zh: 家樂，你到了嗎？
+    id: Jiale, kamu sudah sampai?
+  - speaker: 家樂
+    zh: 還沒，我在公車上。
+    id: Belum, aku masih di bus.
+  - speaker: 友美
+    zh: 你在哪一站？
+    id: Kamu di halte mana?
+  - speaker: 家樂
+    zh: 台北車站。公車很慢！
+    id: Stasiun Taipei. Busnya lambat!
+  - speaker: 友美
+    zh: 我在電影院前面等你。電影七點半。
+    id: Aku menunggumu di depan bioskop. Filmnya jam setengah delapan.
+  - speaker: 家樂
+    zh: 好，我先下車，再走路去。
+    id: Oke, aku turun dulu, lalu jalan kaki ke sana.
+  - speaker: 友美
+    zh: 好，你快一點！
+    id: Oke, cepat sedikit ya!
+  - speaker: 家樂
+    zh: 我一定七點二十分到！
+    id: Aku pasti sampai jam tujuh dua puluh!
+questions:
+  - type: tf
+    zh: true
+    q: 家樂到電影院了。
+    a: false
+  - type: short
+    zh: true
+    q: 電影幾點？
+    a: [七點半]
+---
+id: L07-09
+lesson: 7
+title: 坐火車去海邊
+titleId: Naik kereta ke pantai
+genre: catatan
+level: 3
+grammar: [g7-1, g7-4, g7-5]
+lines:
+  - zh: 五月二號，星期六。
+    id: Dua Mei, hari Sabtu.
+  - zh: 今天我跟宜文去火車站，坐火車去海邊。
+    id: Hari ini aku dan Yiwen ke stasiun kereta, naik kereta ke pantai.
+  - zh: 火車很舒服，窗戶外面的風景很漂亮。
+    id: Keretanya nyaman, pemandangan di luar jendela indah.
+  - zh: 我們先坐火車，再坐公車到海邊。
+    id: Kami naik kereta dulu, lalu naik bus ke pantai.
+  - zh: 海邊又大又漂亮，我們在海邊走路、吃東西。
+    id: Pantainya luas dan indah, kami berjalan-jalan dan makan di pantai.
+  - zh: 晚上我們坐火車回台北。我很累，可是很開心。
+    id: Malam kami naik kereta kembali ke Taipei. Aku lelah, tapi senang.
+  - zh: 我覺得坐火車又方便又舒服。
+    id: Menurutku naik kereta praktis dan nyaman.
+note: 'Kata "我" di catatan ini adalah 元真.'
+questions:
+  - type: order
+    q: "Urutkan perjalanan: 坐公車 / 去火車站 / 坐火車"
+    a: [去火車站, 坐火車, 坐公車]
+  - type: tf
+    q: Mereka pulang naik bus.
+    a: false
+---
+id: L07-10
+lesson: 7
+title: 捷運台北車站
+titleId: Stasiun MRT Taipei
+genre: realia
+level: 2
+grammar: []
+note: Papan petunjuk di stasiun MRT (nama stasiun fiktif).
+lines:
+  - zh: 捷運台北車站
+    id: Stasiun MRT Taipei
+  - zh: 藍線：機場站、台北車站、市場站
+    id: "Jalur biru: Stasiun Bandara, Stasiun Taipei, Stasiun Pasar"
+  - zh: 紅線：台北車站、學校站、海邊站
+    id: "Jalur merah: Stasiun Taipei, Stasiun Sekolah, Stasiun Pantai"
+  - zh: 上車：先下車，再上車。
+    id: "Naik kereta: biarkan penumpang turun dulu, baru naik."
+  - zh: 捷運上不可以吃東西、喝飲料。
+    id: Di dalam MRT tidak boleh makan dan minum.
+questions:
+  - type: mc
+    q: 從台北車站去海邊站，坐什麼線？
+    zh: true
+    options: [紅線, 藍線]
+    a: 紅線
+  - type: tf
+    q: Di MRT boleh minum.
+    a: false
+---
+id: L07-11
+lesson: 7
+title: 中明的錢包又不在
+titleId: Dompet Zhongming hilang lagi
+genre: cerita
+level: 3
+series: zhongming
+grammar: [g7-1, g7-3]
+note: Cerita bersambung, episode 7. Zhongming tersesat di Taipei.
+lines:
+  - speaker: 中明
+    zh: 這是哪裡？我不懂這張地圖！
+    id: Ini di mana? Aku tidak mengerti peta ini!
+  - speaker: 司機
+    zh: 您好，您要去哪裡？
+    id: Selamat siang, Anda mau ke mana?
+  - speaker: 中明
+    zh: 我要到台北車站。從這裡到車站遠不遠？
+    id: Saya mau ke Stasiun Taipei. Dari sini ke stasiun jauh tidak?
+  - speaker: 司機
+    zh: 不遠，開車十分鐘。
+    id: Tidak jauh, sepuluh menit naik mobil.
+  - speaker: 中明
+    zh: 司機先生，這條街很漂亮！
+    id: Pak sopir, jalan ini indah!
+  - speaker: 司機
+    zh: 是啊。你是哪國人？你的中文說得很好！
+    id: Iya. Kamu orang mana? Bahasa Mandarinmu bagus!
+  - speaker: 中明
+    zh: 我是印尼人，我在台灣學中文。
+    id: Saya orang Indonesia, saya belajar bahasa Mandarin di Taiwan.
+  - speaker: 司機
+    zh: 到了！一共一百二十塊。
+    id: Sudah sampai! Totalnya seratus dua puluh dolar.
+  - speaker: 中明
+    zh: 好……啊！我的錢包在哪裡？
+    id: Baik… Lho! Dompetku di mana?
+questions:
+  - type: short
+    zh: true
+    q: 中明要去哪裡？
+    a: [台北車站, 到台北車站]
+  - type: tf
+    q: Sopir memuji bahasa Mandarin Zhongming.
+    a: true
+  - type: mc
+    q: Apa masalah Zhongming di akhir cerita?
+    options: [錢包不在, 手機不在, 地圖不在]
+    a: 錢包不在
+---
+id: L07-12
+lesson: 7
+title: 元真的星期六
+titleId: Hari Sabtu Yuanzhen
+genre: ulangan
+level: 3
+grammar: [g7-1, g7-2, g7-3, g7-5]
+note: Teks ulangan panjang Bab 1–7.
+lines:
+  - zh: 我叫元真，我是韓國人。我住在台北，每天坐捷運去學校。
+    id: Namaku Yuanzhen, aku orang Korea. Aku tinggal di Taipei, setiap hari naik MRT ke sekolah.
+  - zh: 台北的捷運又快又方便，車站也很多。
+    id: MRT Taipei cepat dan praktis, stasiunnya juga banyak.
+  - zh: 星期六，我跟中明、宜文一起去市場。
+    id: Hari Sabtu, aku bersama Zhongming dan Yiwen pergi ke pasar.
+  - zh: 我們先坐捷運到台北車站，再坐公車去市場。
+    id: Kami naik MRT dulu ke Stasiun Taipei, lalu naik bus ke pasar.
+  - zh: 市場裡人很多，東西很便宜。
+    id: Pasarnya ramai, barangnya murah.
+  - zh: 我買一些水果，宜文買一件衣服。
+    id: Aku membeli beberapa buah, Yiwen membeli sebuah baju.
+  - zh: 中午我們在市場附近吃牛肉麵。
+    id: Siang kami makan mi daging sapi di dekat pasar.
+  - zh: 下午我想寄一封信給我媽媽，我們去郵局。郵局在超市旁邊，很近。
+    id: Sore aku ingin mengirim surat untuk ibuku, kami ke kantor pos. Kantor posnya di samping supermarket, dekat.
+  - zh: 晚上，中明想坐計程車回宿舍，可是坐計程車太貴了。
+    id: Malamnya, Zhongming ingin naik taksi pulang ke asrama, tapi naik taksi terlalu mahal.
+  - zh: 我們走路回去。走路三十分鐘，大家都很累了。
+    id: Kami jalan kaki pulang. Tiga puluh menit jalan kaki, semua jadi lelah.
+  - zh: 可是我覺得今天很有趣！
+    id: Tapi menurutku hari ini seru!
+questions:
+  - type: short
+    zh: true
+    q: 元真每天怎麼去學校？
+    a: [坐捷運, 坐捷運去學校]
+  - type: mc
+    q: Apa yang dibeli Yiwen?
+    options: [一件衣服, 一些水果, 一封信]
+    a: 一件衣服
+  - type: tf
+    zh: true
+    q: 他們坐計程車回宿舍。
+    a: false

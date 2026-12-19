@@ -23,7 +23,7 @@
     - type: susun
       kata: [從, 到, 學校, 家, 我, 走路, 去]
       jawab: 我從家走路到學校去。
-  match: "從|到.{1,6}[來去]"
+  match: "從|到.{1,6}[來去]|[坐騎].{1,4}到"
 
 - id: g7-2
   lesson: 7
@@ -77,7 +77,7 @@
     - type: ubah
       soal: 我要去。(nyatakan bahwa sekarang tidak jadi pergi)
       jawab: 我不去了。
-  match: "了[。！？，]"
+  match: "了[。！？，嗎]"
 
 - id: g7-4
   lesson: 7
@@ -103,7 +103,7 @@
     - type: susun
       kata: [很, 公車, 坐, 舒服, 不]
       jawab: 坐公車很不舒服。
-  match: "[坐騎開走買寄].{0,4}(很|太|不)"
+  match: "[坐騎開走買寄].{0,4}(很|太|不|又)"
 
 - id: g7-5
   lesson: 7
