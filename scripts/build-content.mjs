@@ -64,8 +64,27 @@ for (const bookId of books) {
   // ---------- helpers ----------
   const tokenize = (zh, maxLesson, idx = index) => pinyinTokens(segment(zh, idx, maxLesson));
   const lessonOfRef = (r) => r.kind === 'name' ? r.n.lesson : (r.e.lesson === 'W' ? 99 : r.e.lesson);
-  function checkSentence(zh, maxLesson, where, allowNew = new Set(), idx = index) {
-    const toks = tokenize(zh, maxLesson, idx);
+  // choose the contextual sense when one form has several entries (家 home/measure, 好 good/very, 多 many/more than…)
+  const NUMLIKE = /^[一二三四五六七八九十百千萬零兩幾這那哪每]+$/;
+  const STATIVE = new Set(entries.filter(e => e.cls === 'vs').flatMap(e => e.forms));
+  function chooseSenses(toks, maxLesson, gloss = {}) {
+    toks.forEach((t, i) => {
+      if (!t.refs || t.refs.length < 2) return;
+      const words = t.refs.filter(r => r.kind === 'word' && lessonOfRef(r) <= maxLesson);
+      if (words.length < 2) return;
+      let pick;
+      const g = gloss[t.t];
+      if (g) pick = words.find(r => r.e.arti.includes(g) || g.split(/[,;]\s*/).some(x => r.e.arti.includes(x)));
+      const prev = toks.slice(0, i).reverse().find(x => !x.p);
+      const next = toks.slice(i + 1).find(x => !x.p);
+      if (!pick && prev && NUMLIKE.test(prev.t)) pick = words.find(r => r.e.cls === 'm') ?? words.find(r => r.e.cls === 'num' && r.e.arti.includes('lebih'));
+      if (!pick && next && STATIVE.has(next.t)) pick = words.find(r => r.e.cls === 'adv');
+      if (pick) t.refs = [pick, ...t.refs.filter(r => r !== pick)];
+    });
+    return toks;
+  }
+  function checkSentence(zh, maxLesson, where, allowNew = new Set(), idx = index, gloss = {}) {
+    const toks = chooseSenses(tokenize(zh, maxLesson, idx), maxLesson, gloss);
     const unknown = [];
     for (const t of toks) {
       if (t.unknown) unknown.push(t.t);
@@ -117,7 +136,7 @@ for (const bookId of books) {
     for (const k of ['title', 'titleId', 'genre', 'level', 'lines']) if (t[k] === undefined) err(`${where}: field ${k} hilang`);
     if (t.title) checkSentence(t.title, maxL, `${where} judul`, allowNew, tIndex);
     const lines = (t.lines || []).map((ln, i) => {
-      const toks = checkSentence(ln.zh, maxL, `${where} baris ${i + 1}`, allowNew, tIndex);
+      const toks = checkSentence(ln.zh, maxL, `${where} baris ${i + 1}`, allowNew, tIndex, ln.gloss);
       if (!ln.id) err(`${where} baris ${i + 1}: terjemahan hilang`);
       for (const tk of toks) if (tk.refs) for (const r of tk.refs.slice(0, 1)) if (r.kind === 'word' && !r.e.id.startsWith('new:')) wordUse.set(r.e.id, (wordUse.get(r.e.id) || 0) + 1);
       return { s: ln.speaker, zh: ln.zh, zhs: toSimp(ln.zh), id: ln.id, gloss: ln.gloss, tokens: toks.map(compactTok) };
@@ -258,7 +277,7 @@ for (const bookId of books) {
     // sentence pool for exercises: grammar examples + text lines, each with tokens and translation
     const sentences = [];
     for (const g of grammarOut) (g.contoh || []).forEach((c, i) => {
-      for (const part of splitDialogue(c.zh, c.id)) sentences.push({ id: `${g.id}.${i}${part.k}`, lesson: g.lesson, zh: part.zh, zhs: toSimp(part.zh), tr: part.id, tokens: tokenize(part.zh, g.lesson).map(compactTok), src: `g:${g.id}` });
+      for (const part of splitDialogue(c.zh, c.id)) sentences.push({ id: `${g.id}.${i}${part.k}`, lesson: g.lesson, zh: part.zh, zhs: toSimp(part.zh), tr: part.id, tokens: chooseSenses(tokenize(part.zh, g.lesson), g.lesson).map(compactTok), src: `g:${g.id}` });
     });
     for (const t of textsOut) t.lines.forEach((l, i) => {
       if ([...l.zh].length < 4) return;

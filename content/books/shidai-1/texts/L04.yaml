@@ -1,0 +1,465 @@
+id: L04-01
+lesson: 4
+title: 你要咖啡還是茶？
+titleId: Mau kopi atau teh?
+genre: dialog
+level: 2
+grammar: [g4-2, g4-3]
+lines:
+  - speaker: 店員
+    zh: 您好！你們要喝什麼？
+    id: Selamat datang! Kalian mau minum apa?
+  - speaker: 國安
+    zh: 宜文，妳要咖啡還是茶？
+    id: Yiwen, kamu mau kopi atau teh?
+  - speaker: 宜文
+    zh: 我要一杯熱咖啡。
+    id: Aku mau secangkir kopi panas.
+  - speaker: 國安
+    zh: 我也要咖啡。
+    id: Aku juga mau kopi.
+  - speaker: 店員
+    zh: 好，兩杯熱咖啡。還要什麼？
+    id: Baik, dua kopi panas. Mau apa lagi?
+  - speaker: 宜文
+    zh: 有沒有蛋糕？我很餓。
+    id: Ada kue? Aku lapar sekali.
+  - speaker: 店員
+    zh: 有，我們的蛋糕最好吃！
+    id: Ada, kue kami yang paling enak!
+  - speaker: 國安
+    zh: 太好了！我們要一個。
+    id: Bagus sekali! Kami mau satu.
+questions:
+  - type: mc
+    q: Yiwen mau minum apa?
+    options: [熱咖啡, 茶, 果汁]
+    a: 熱咖啡
+  - type: tf
+    zh: true
+    q: 國安要茶。
+    a: false
+  - type: short
+    zh: true
+    q: 他們要幾杯咖啡？
+    a: [兩杯, 兩杯咖啡, 兩杯熱咖啡]
+---
+id: L04-02
+lesson: 4
+title: 一碗牛肉麵多少錢？
+titleId: Semangkuk mi daging sapi berapa?
+genre: dialog
+level: 2
+grammar: [g4-4]
+lines:
+  - speaker: 中明
+    zh: 請問，牛肉麵一碗多少錢？
+    id: Permisi, mi daging sapi semangkuk berapa?
+  - speaker: 店員
+    zh: 一碗一百二十塊。
+    id: Seratus dua puluh dolar semangkuk.
+  - speaker: 中明
+    zh: 好，我要兩碗牛肉麵。
+    id: Baik, saya mau dua mangkuk mi daging sapi.
+  - speaker: 店員
+    zh: 要喝什麼？
+    id: Mau minum apa?
+  - speaker: 中明
+    zh: 一瓶綠茶、一杯果汁。
+    id: Sebotol teh hijau dan segelas jus.
+  - speaker: 店員
+    zh: 一共兩百九十塊。
+    id: Totalnya dua ratus sembilan puluh dolar.
+  - speaker: 中明
+    zh: 給您三百塊。
+    id: Ini tiga ratus dolar.
+  - speaker: 店員
+    zh: 找您十塊。謝謝！
+    id: Kembaliannya sepuluh dolar. Terima kasih!
+questions:
+  - type: short
+    zh: true
+    q: 一共多少錢？
+    a: [兩百九十塊, 二百九十塊, 290]
+  - type: short
+    zh: true
+    q: 店員找中明多少錢？
+    a: [十塊, 十塊錢]
+  - type: mc
+    q: Berapa mangkuk mi yang dipesan?
+    options: [兩碗, 一碗, 三碗]
+    a: 兩碗
+---
+id: L04-03
+lesson: 4
+title: 今天好熱！
+titleId: Hari ini panas sekali!
+genre: dialog
+level: 2
+grammar: [g4-2, g4-3]
+lines:
+  - speaker: 家樂
+    zh: 今天好熱啊！
+    id: Hari ini panas sekali!
+    gloss: { 好: sangat, sekali }
+  - speaker: 友美
+    zh: 是啊，太熱了！我很渴。
+    id: Iya, panas sekali! Aku haus.
+  - speaker: 家樂
+    zh: 我也很渴。我們去買飲料，好不好？
+    id: Aku juga haus. Ayo kita beli minuman, ya?
+  - speaker: 友美
+    zh: 好！我要一杯紅茶。你呢？
+    id: Oke! Aku mau segelas teh hitam. Kamu?
+  - speaker: 家樂
+    zh: 我要一瓶牛奶。
+    id: Aku mau sebotol susu.
+  - speaker: 友美
+    zh: 天氣很熱，你喝牛奶？
+    id: Cuaca panas begini, kamu minum susu?
+  - speaker: 家樂
+    zh: 是啊，我每天都喝牛奶！
+    id: Iya, aku minum susu setiap hari!
+questions:
+  - type: mc
+    q: 友美要喝什麼？
+    zh: true
+    options: [紅茶, 牛奶, 綠茶]
+    a: 紅茶
+  - type: tf
+    zh: true
+    q: 家樂每天都喝牛奶。
+    a: true
+---
+id: L04-04
+lesson: 4
+title: 國安的店
+titleId: Toko Guo'an
+genre: narasi
+level: 2
+grammar: [g4-1, g4-2]
+lines:
+  - zh: 國安是店員。他的店賣很多飲料。
+    id: Guo'an adalah pegawai toko. Tokonya menjual banyak minuman.
+  - zh: 紅茶、綠茶、咖啡、果汁、牛奶，這家店都賣。
+    id: Teh hitam, teh hijau, kopi, jus, susu — toko ini menjual semuanya.
+  - zh: 有的人喜歡喝紅茶，有的人喜歡喝咖啡。
+    id: Ada yang suka teh hitam, ada yang suka kopi.
+  - zh: 夏天天氣很熱，大家都喝冷的綠茶。
+    id: Musim panas cuacanya panas, semua minum teh hijau dingin.
+  - zh: 冬天很冷，大家都喝熱咖啡。
+    id: Musim dingin dingin, semua minum kopi panas.
+  - zh: 咖啡，國安不喝；果汁，他每天都喝。
+    id: Kopi, Guo'an tidak minum; jus, dia minum setiap hari.
+  - zh: 國安每天都很忙，也很累。
+    id: Guo'an setiap hari sibuk, juga lelah.
+questions:
+  - type: mc
+    q: Apa yang diminum orang pada musim dingin?
+    options: [熱咖啡, 綠茶, 果汁]
+    a: 熱咖啡
+  - type: tf
+    zh: true
+    q: 國安每天都喝咖啡。
+    a: false
+  - type: short
+    q: Minuman apa yang diminum Guo'an setiap hari? (hanzi)
+    a: [果汁]
+---
+id: L04-05
+lesson: 4
+title: 臺灣的天氣
+titleId: Cuaca Taiwan
+genre: narasi
+level: 2
+grammar: [g4-2, g4-3]
+lines:
+  - zh: 臺灣的春天不冷也不熱。
+    id: Musim semi di Taiwan tidak dingin dan tidak panas.
+  - zh: 夏天太熱了！
+    id: Musim panasnya panas sekali!
+  - zh: 秋天天氣很好。
+    id: Musim gugur cuacanya bagus.
+  - zh: 冬天很冷嗎？不太冷。
+    id: Apakah musim dinginnya dingin sekali? Tidak terlalu dingin.
+  - zh: 我最喜歡秋天。
+    id: Aku paling suka musim gugur.
+  - zh: 你最喜歡春天、夏天、秋天，還是冬天？
+    id: Kamu paling suka musim semi, musim panas, musim gugur, atau musim dingin?
+questions:
+  - type: tf
+    zh: true
+    q: 臺灣的冬天很冷。
+    a: false
+  - type: mc
+    q: Musim mana yang paling disukai penulis?
+    options: [秋天, 夏天, 春天]
+    a: 秋天
+---
+id: L04-06
+lesson: 4
+title: 這家飯館
+titleId: Rumah makan ini
+genre: deskripsi
+level: 2
+grammar: [g4-3, g4-4]
+lines:
+  - zh: 這家飯館不大，人很多。
+    id: Rumah makan ini tidak besar, tapi ramai.
+  - zh: 飯館賣牛肉麵、麵、飯。
+    id: Rumah makan ini menjual mi daging sapi, mi, dan nasi.
+  - zh: 牛肉麵最好吃。
+    id: Yang paling enak mi daging sapinya.
+  - zh: 一碗牛肉麵一百塊，不太貴。
+    id: Semangkuk mi daging sapi seratus dolar, tidak terlalu mahal.
+  - zh: 有的人喝紅茶，有的人喝果汁。
+    id: Ada yang minum teh hitam, ada yang minum jus.
+  - zh: 店員很好，每天都很忙。
+    id: Pegawainya ramah, setiap hari sibuk.
+  - zh: 我每個星期都來吃。
+    id: Aku datang makan setiap minggu.
+questions:
+  - type: short
+    zh: true
+    q: 這家飯館什麼最好吃？
+    a: [牛肉麵]
+  - type: tf
+    q: Semangkuk mi daging sapi harganya seratus dolar.
+    a: true
+---
+id: L04-07
+lesson: 4
+title: 豆漿和便當
+titleId: Susu kedelai dan nasi kotak
+genre: deskripsi
+level: 2
+mode: expanded
+baru:
+  豆漿: "dòujiāng | susu kedelai"
+  便當: "biàndāng | nasi kotak"
+grammar: [g4-2]
+lines:
+  - zh: 中明每天早上都喝豆漿。
+    id: Setiap pagi Zhongming minum susu kedelai.
+  - zh: 豆漿很便宜，一杯二十塊。
+    id: Susu kedelai murah, dua puluh dolar segelas.
+  - zh: 中午他常常吃便當。
+    id: Siang hari dia sering makan nasi kotak.
+  - zh: 學校的便當不太貴，也很好吃。
+    id: Nasi kotak di sekolah tidak terlalu mahal, juga enak.
+  - zh: 有的便當有蛋，有的便當沒有蛋。
+    id: Ada nasi kotak yang berisi telur, ada yang tidak.
+  - zh: 晚上中明不喝豆漿，他喝熱茶。
+    id: Malam hari Zhongming tidak minum susu kedelai, dia minum teh panas.
+questions:
+  - type: short
+    zh: true
+    q: 一杯豆漿多少錢？
+    a: [二十塊, 二十塊錢]
+  - type: tf
+    q: Zhongming minum susu kedelai pada malam hari.
+    a: false
+---
+id: L04-08
+lesson: 4
+title: 你們要喝什麼？
+titleId: Kalian mau minum apa?
+genre: pesan
+level: 2
+grammar: [g4-2, g4-4]
+lines:
+  - speaker: 國安
+    zh: 大家好！我要去買飲料，你們要喝什麼？
+    id: Halo semua! Aku mau beli minuman, kalian mau minum apa?
+  - speaker: 宜文
+    zh: 我要一杯綠茶，謝謝！
+    id: Aku mau segelas teh hijau, terima kasih!
+  - speaker: 中明
+    zh: 我要一杯珍珠奶茶。
+    id: Aku mau segelas bubble tea.
+  - speaker: 友美
+    zh: 我也要珍珠奶茶！
+    id: Aku juga mau bubble tea!
+  - speaker: 家樂
+    zh: 我要一瓶水。
+    id: Aku mau sebotol air.
+  - speaker: 國安
+    zh: 好！一杯綠茶、兩杯珍珠奶茶、一瓶水，一共一百六十塊。
+    id: Oke! Segelas teh hijau, dua bubble tea, sebotol air, totalnya seratus enam puluh dolar.
+  - speaker: 宜文
+    zh: 謝謝國安！
+    id: Terima kasih, Guo'an!
+questions:
+  - type: short
+    zh: true
+    q: 誰要喝水？
+    a: [家樂]
+  - type: mc
+    q: Berapa gelas bubble tea yang dipesan?
+    options: [兩杯, 一杯, 三杯]
+    a: 兩杯
+---
+id: L04-09
+lesson: 4
+title: 好冷的一天
+titleId: Hari yang dingin sekali
+genre: catatan
+level: 2
+grammar: [g4-3]
+lines:
+  - zh: 一月十五號，星期六。
+    id: Lima belas Januari, hari Sabtu.
+  - zh: 今天好冷！
+    id: Hari ini dingin sekali!
+    gloss: { 好: sangat, sekali }
+  - zh: 天氣太冷了，我十點起床。
+    id: Cuacanya terlalu dingin, aku bangun jam sepuluh.
+  - zh: 我喝一杯熱牛奶，吃一點蛋糕。
+    id: Aku minum segelas susu panas dan makan sedikit kue.
+  - zh: 下午我不想去圖書館。
+    id: Sore aku tidak ingin ke perpustakaan.
+  - zh: 晚上我和家人吃牛肉麵。
+    id: Malam aku makan mi daging sapi bersama keluarga.
+  - zh: 熱的牛肉麵最好吃！
+    id: Mi daging sapi yang panas paling enak!
+questions:
+  - type: mc
+    q: Apa yang diminum pagi itu?
+    options: [熱牛奶, 熱咖啡, 果汁]
+    a: 熱牛奶
+  - type: tf
+    zh: true
+    q: 下午她去圖書館。
+    a: false
+---
+id: L04-10
+lesson: 4
+title: 牛肉麵店
+titleId: Kedai mi daging sapi
+genre: realia
+level: 1
+grammar: [g4-4]
+note: Daftar harga yang ditempel di dinding kedai.
+lines:
+  - zh: 牛肉麵店
+    id: Kedai mi daging sapi
+  - zh: 牛肉麵：一碗一百五十元
+    id: "Mi daging sapi: seratus lima puluh dolar semangkuk"
+  - zh: 麵：一碗八十元
+    id: "Mi: delapan puluh dolar semangkuk"
+  - zh: 飯：一碗二十元
+    id: "Nasi: dua puluh dolar semangkuk"
+  - zh: 紅茶、綠茶：一杯三十元
+    id: "Teh hitam, teh hijau: tiga puluh dolar segelas"
+  - zh: 果汁：一杯五十元
+    id: "Jus: lima puluh dolar segelas"
+  - zh: 一碗牛肉麵，送一杯紅茶！
+    id: Setiap semangkuk mi daging sapi, gratis segelas teh hitam!
+questions:
+  - type: short
+    zh: true
+    q: 一碗牛肉麵和一杯果汁，一共多少錢？
+    a: [兩百元, 二百元, 兩百塊, 200]
+  - type: tf
+    q: Pembeli mi daging sapi mendapat teh hitam gratis.
+    a: true
+---
+id: L04-11
+lesson: 4
+title: 三碗牛肉麵
+titleId: Tiga mangkuk mi daging sapi
+genre: cerita
+level: 2
+series: zhongming
+grammar: [g4-3, g4-4]
+note: Cerita bersambung, episode 4.
+lines:
+  - speaker: 中明
+    zh: 國安，我好餓！
+    id: Guo'an, aku lapar sekali!
+    gloss: { 好: sangat, sekali }
+  - speaker: 國安
+    zh: 我也很餓。我們去吃牛肉麵，好不好？
+    id: Aku juga lapar. Kita makan mi daging sapi, ya?
+  - speaker: 店員
+    zh: 您好，幾位？
+    id: Selamat datang, berapa orang?
+  - speaker: 國安
+    zh: 兩位。
+    id: Dua orang.
+  - speaker: 店員
+    zh: 要吃什麼？
+    id: Mau makan apa?
+  - speaker: 中明
+    zh: 我要三碗牛肉麵！
+    id: Aku mau tiga mangkuk mi daging sapi!
+  - speaker: 國安
+    zh: 三碗？太多了！
+    id: Tiga mangkuk? Kebanyakan!
+  - speaker: 中明
+    zh: 不多，我很餓！
+    id: Tidak banyak, aku lapar sekali!
+  - speaker: 店員
+    zh: 好，三碗牛肉麵。還要喝什麼？
+    id: Baik, tiga mangkuk mi daging sapi. Mau minum apa lagi?
+  - speaker: 國安
+    zh: 一杯紅茶、一杯綠茶。
+    id: Segelas teh hitam dan segelas teh hijau.
+  - speaker: 店員
+    zh: 一共四百八十塊。
+    id: Totalnya empat ratus delapan puluh dolar.
+  - speaker: 國安
+    zh: 中明，今天你請我！
+    id: Zhongming, hari ini kamu yang traktir!
+questions:
+  - type: short
+    zh: true
+    q: 中明要幾碗牛肉麵？
+    a: [三碗]
+  - type: tf
+    q: Menurut Guo'an, tiga mangkuk itu kebanyakan.
+    a: true
+  - type: mc
+    q: Siapa yang membayar?
+    options: [中明, 國安, 店員]
+    a: 中明
+---
+id: L04-12
+lesson: 4
+title: 我是店員
+titleId: Aku pegawai toko
+genre: ulangan
+level: 3
+grammar: [g4-2, g4-3, g4-4, g4-5]
+note: Teks ulangan Bab 0–4.
+lines:
+  - zh: 我叫國安，我是臺灣人。
+    id: Namaku Guo'an, aku orang Taiwan.
+  - zh: 我是店員，我的店賣飲料。
+    id: Aku pegawai toko, tokoku menjual minuman.
+  - zh: 春天、秋天天氣很好，有的人喝紅茶，有的人喝咖啡。
+    id: Musim semi dan gugur cuacanya bagus; ada yang minum teh hitam, ada yang minum kopi.
+  - zh: 夏天太熱了，大家都很渴，每天都來買果汁、綠茶。
+    id: Musim panas panas sekali, semua orang haus dan setiap hari datang membeli jus dan teh hijau.
+  - zh: 冬天很冷，大家都喝熱咖啡、熱牛奶。
+    id: Musim dingin dingin, semua minum kopi panas dan susu panas.
+  - zh: 一杯咖啡六十塊，一杯牛奶四十塊。
+    id: Secangkir kopi enam puluh dolar, segelas susu empat puluh dolar.
+  - zh: 昨天一個男學生買二十多杯飲料，一共一千兩百塊！
+    id: Kemarin seorang mahasiswa membeli dua puluhan gelas minuman, totalnya seribu dua ratus dolar!
+  - zh: 他買給他的同學。
+    id: Dia membelikannya untuk teman-teman sekelasnya.
+  - zh: 我很忙，也很開心。
+    id: Aku sibuk, tapi juga senang.
+questions:
+  - type: short
+    zh: true
+    q: 一杯牛奶多少錢？
+    a: [四十塊, 四十塊錢]
+  - type: mc
+    q: Berapa total belanja mahasiswa kemarin?
+    options: [一千兩百塊, 一百二十塊, 兩千一百塊]
+    a: 一千兩百塊
+  - type: tf
+    q: Pada musim dingin semua orang minum jus.
+    a: false
