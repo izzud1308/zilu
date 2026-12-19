@@ -1,0 +1,481 @@
+id: L05-01
+lesson: 5
+title: 我的錢包在哪裡？
+titleId: Dompetku di mana?
+genre: dialog
+level: 2
+grammar: [g5-1, g5-4]
+lines:
+  - speaker: 中明
+    zh: 家樂，我的錢包在哪裡？
+    id: Jiale, dompetku di mana?
+  - speaker: 家樂
+    zh: 在桌子上嗎？
+    id: Di atas meja?
+  - speaker: 中明
+    zh: 不在桌子上。
+    id: Tidak ada di atas meja.
+  - speaker: 家樂
+    zh: 在你的床上面嗎？
+    id: Di atas tempat tidurmu?
+  - speaker: 中明
+    zh: 也不在。我的手機在床上，錢包不在。
+    id: Juga tidak. Ponselku di atas tempat tidur, dompetnya tidak.
+  - speaker: 家樂
+    zh: 我幫你找。……啊！在這裡，在椅子下面。
+    id: Aku bantu cari. …Ah! Di sini, di bawah kursi.
+  - speaker: 中明
+    zh: 太好了！謝謝你。
+    id: Syukurlah! Terima kasih.
+questions:
+  - type: short
+    zh: true
+    q: 中明的錢包在哪裡？
+    a: [椅子下面, 在椅子下面]
+  - type: tf
+    zh: true
+    q: 中明的手機在桌子上。
+    a: false
+  - type: mc
+    q: Siapa yang menemukan dompet?
+    options: [家樂, 中明, 友美]
+    a: 家樂
+---
+id: L05-02
+lesson: 5
+title: 一起去喝下午茶吧！
+titleId: Ayo minum teh sore bersama!
+genre: dialog
+level: 2
+grammar: [g5-2, g5-3]
+lines:
+  - speaker: 宜文
+    zh: 友美，妳星期六下午有空嗎？
+    id: Tomomi, Sabtu sore kamu ada waktu?
+  - speaker: 友美
+    zh: 有空。妳要做什麼？
+    id: Ada. Kamu mau ngapain?
+  - speaker: 宜文
+    zh: 學校旁邊有一家咖啡廳，那裡的下午茶很不錯。
+    id: Di samping sekolah ada sebuah kafe, teh sorenya enak sekali.
+  - speaker: 友美
+    zh: 好啊！我們跟家樂一起去吧。
+    id: Boleh! Ayo kita pergi bersama Jiale.
+  - speaker: 宜文
+    zh: 好，兩點半在咖啡廳前面見，怎麼樣？
+    id: Oke, jam setengah tiga ketemu di depan kafe, bagaimana?
+  - speaker: 友美
+    zh: 沒問題！那家咖啡廳有冰淇淋嗎？
+    id: Tidak masalah! Kafe itu ada es krim?
+  - speaker: 宜文
+    zh: 有，巧克力冰淇淋最好吃！
+    id: Ada, es krim cokelatnya paling enak!
+questions:
+  - type: short
+    zh: true
+    q: 咖啡廳在哪裡？
+    a: [學校旁邊, 在學校旁邊]
+  - type: mc
+    q: Jam berapa mereka bertemu?
+    options: [兩點半, 兩點, 三點半]
+    a: 兩點半
+  - type: tf
+    q: Mereka akan pergi bertiga dengan Jiale.
+    a: true
+---
+id: L05-03
+lesson: 5
+title: 你家有幾個房間？
+titleId: Rumahmu punya berapa kamar?
+genre: dialog
+level: 2
+grammar: [g5-5, g5-4]
+lines:
+  - speaker: 友美
+    zh: 國安，你家在哪裡？
+    id: Guo'an, rumahmu di mana?
+  - speaker: 國安
+    zh: 在飯館後面。我家是一棟小房子。
+    id: Di belakang rumah makan. Rumahku sebuah rumah kecil.
+  - speaker: 友美
+    zh: 你家有幾個房間？
+    id: Rumahmu punya berapa kamar?
+  - speaker: 國安
+    zh: 三個房間，一個客廳，一個廚房。
+    id: Tiga kamar, satu ruang keluarga, satu dapur.
+  - speaker: 友美
+    zh: 客廳裡有什麼？
+    id: Di ruang keluarga ada apa?
+  - speaker: 國安
+    zh: 有一張沙發、一台電視。沙發上常常有一隻貓！
+    id: Ada sebuah sofa dan sebuah televisi. Di atas sofa sering ada seekor kucing!
+  - speaker: 友美
+    zh: 你有貓？我很喜歡貓！
+    id: Kamu punya kucing? Aku suka sekali kucing!
+questions:
+  - type: short
+    zh: true
+    q: 國安家有幾個房間？
+    a: [三個, 三個房間]
+  - type: mc
+    q: Apa yang sering ada di atas sofa?
+    options: [貓, 狗, 鳥]
+    a: 貓
+  - type: tf
+    zh: true
+    q: 國安家在學校後面。
+    a: false
+---
+id: L05-04
+lesson: 5
+title: 中明的房間
+titleId: Kamar Zhongming
+genre: narasi
+level: 2
+grammar: [g5-1, g5-2, g5-4, g5-5]
+lines:
+  - zh: 我叫李中明，我是印尼人。
+    id: Namaku Li Zhongming, aku orang Indonesia.
+  - zh: 現在我在台灣，每天都有中文課。
+    id: Sekarang aku di Taiwan, setiap hari ada kelas bahasa Mandarin.
+  - zh: 我的房間不大，可是很漂亮。
+    id: Kamarku tidak besar, tapi bagus.
+  - zh: 房間裡有一張床、一張桌子跟兩張椅子。
+    id: Di dalam kamar ada sebuah tempat tidur, sebuah meja, dan dua kursi.
+  - zh: 桌子上面有很多書，有中文書，也有英文書。
+    id: Di atas meja ada banyak buku, ada buku bahasa Mandarin dan juga bahasa Inggris.
+  - zh: 我的手機常常不在桌子上，在床上。
+    id: Ponselku sering tidak di atas meja, tapi di atas tempat tidur.
+  - zh: 週末我不去學校，我喜歡在房間裡聽音樂、看書。
+    id: Akhir pekan aku tidak ke sekolah, aku suka mendengarkan musik dan membaca di kamar.
+  - zh: 我很喜歡我的房間。
+    id: Aku sangat suka kamarku.
+questions:
+  - type: short
+    zh: true
+    q: 中明是哪國人？
+    a: [印尼人, 印尼]
+  - type: short
+    zh: true
+    q: 房間裡有幾張椅子？
+    a: [兩張, 兩張椅子]
+  - type: tf
+    zh: true
+    q: 中明的手機常常在桌子上。
+    a: false
+  - type: short
+    zh: true
+    q: 週末中明喜歡做什麼？
+    a: [聽音樂、看書, 聽音樂, 看書, 在房間裡聽音樂、看書]
+---
+id: L05-05
+lesson: 5
+title: 宜文的哥哥、姐姐
+titleId: Kakak-kakak Yiwen
+genre: narasi
+level: 2
+grammar: [g5-1, g5-5]
+lines:
+  - zh: 宜文家有五個人：爸爸、媽媽、哥哥、姐姐跟宜文。
+    id: "Keluarga Yiwen ada lima orang: ayah, ibu, kakak laki-laki, kakak perempuan, dan Yiwen."
+  - zh: 宜文沒有弟弟，也沒有妹妹。
+    id: Yiwen tidak punya adik laki-laki, juga tidak punya adik perempuan.
+  - zh: 她哥哥現在在美國，他有一家公司。
+    id: Kakak laki-lakinya sekarang di Amerika, dia punya sebuah perusahaan.
+  - zh: 她姐姐在日本，她是英文老師。
+    id: Kakak perempuannya di Jepang, dia guru bahasa Inggris.
+  - zh: 宜文家有一隻狗跟兩隻鳥。
+    id: Keluarga Yiwen punya seekor anjing dan dua ekor burung.
+  - zh: 狗常常在門外面曬太陽。
+    id: Anjingnya sering berjemur di luar pintu.
+  - zh: 鳥在窗戶旁邊，很可愛。
+    id: Burung-burungnya di samping jendela, lucu sekali.
+  - zh: 宜文很想她的哥哥、姐姐。
+    id: Yiwen sangat merindukan kakak-kakaknya.
+questions:
+  - type: tf
+    zh: true
+    q: 宜文有一個妹妹。
+    a: false
+  - type: short
+    zh: true
+    q: 狗常常在哪裡曬太陽？
+    a: [門外面, 在門外面]
+  - type: mc
+    q: Kakak perempuan Yiwen tinggal di mana?
+    options: [日本, 美國, 臺灣]
+    a: 日本
+---
+id: L05-06
+lesson: 5
+title: 我們的教室
+titleId: Ruang kelas kami
+genre: deskripsi
+level: 2
+grammar: [g5-4, g5-5]
+lines:
+  - zh: 我們的教室在圖書館旁邊。
+    id: Ruang kelas kami di samping perpustakaan.
+  - zh: 教室不大，裡面有十張桌子、二十張椅子。
+    id: Ruang kelasnya tidak besar, di dalamnya ada sepuluh meja dan dua puluh kursi.
+  - zh: 老師的桌子在前面。
+    id: Meja guru ada di depan.
+  - zh: 教室後面有一台冷氣，冷氣很冷！
+    id: Di belakang kelas ada sebuah AC, AC-nya dingin sekali!
+  - zh: 窗戶外面有一些花，很漂亮。
+    id: Di luar jendela ada beberapa bunga, indah sekali.
+  - zh: 下課，同學常常在教室外面喝飲料。
+    id: Setelah kelas, teman-teman sering minum di luar kelas.
+  - zh: 我很喜歡我們的教室。
+    id: Aku suka ruang kelas kami.
+questions:
+  - type: short
+    zh: true
+    q: 教室裡有幾張桌子？
+    a: [十張, 十張桌子]
+  - type: short
+    zh: true
+    q: 老師的桌子在哪裡？
+    a: [前面, 在前面]
+  - type: tf
+    q: Ruang kelas ada di samping kafe.
+    a: false
+---
+id: L05-07
+lesson: 5
+title: 去動物園
+titleId: Ke kebun binatang
+genre: deskripsi
+level: 2
+mode: expanded
+baru:
+  動物: "dòngwù | hewan, binatang"
+  動物園: "dòngwùyuán | kebun binatang"
+grammar: [g5-2, g5-5]
+lines:
+  - zh: 星期天，友美跟妹妹去動物園。
+    id: Hari Minggu, Tomomi dan adiknya pergi ke kebun binatang.
+  - zh: 動物園很大，裡面有很多動物。
+    id: Kebun binatangnya besar, di dalamnya ada banyak hewan.
+  - zh: 那裡有大象、馬、牛、羊，也有很多鳥。
+    id: Di sana ada gajah, kuda, sapi, domba, juga banyak burung.
+  - zh: 妹妹最喜歡大象。兩頭大象在外面曬太陽。
+    id: Adiknya paling suka gajah. Dua ekor gajah sedang berjemur di luar.
+  - zh: 友美最喜歡小動物：貓、鳥、魚。
+    id: "Tomomi paling suka hewan kecil: kucing, burung, ikan."
+  - zh: 這些動物都很可愛。
+    id: Hewan-hewan ini semuanya lucu.
+  - zh: 下午四點半，她們回家。她們很喜歡這家動物園。
+    id: Jam setengah lima sore mereka pulang. Mereka sangat suka kebun binatang ini.
+questions:
+  - type: mc
+    q: Hewan apa yang paling disukai adik Tomomi?
+    options: [大象, 貓, 馬]
+    a: 大象
+  - type: short
+    zh: true
+    q: 她們幾點回家？
+    a: [四點半, 下午四點半]
+---
+id: L05-08
+lesson: 5
+title: 妳在哪裡？
+titleId: Kamu di mana?
+genre: pesan
+level: 2
+grammar: [g5-1, g5-4]
+lines:
+  - speaker: 家樂
+    zh: 宜文，妳在哪裡？
+    id: Yiwen, kamu di mana?
+  - speaker: 宜文
+    zh: 我在咖啡廳旁邊。你呢？
+    id: Aku di samping kafe. Kamu?
+  - speaker: 家樂
+    zh: 我在咖啡廳裡面！
+    id: Aku di dalam kafe!
+  - speaker: 宜文
+    zh: 哪家咖啡廳？我在學校旁邊的咖啡廳。
+    id: Kafe yang mana? Aku di kafe samping sekolah.
+  - speaker: 家樂
+    zh: 不是這家，我在圖書館後面的咖啡廳。
+    id: Bukan yang itu, aku di kafe belakang perpustakaan.
+  - speaker: 宜文
+    zh: 好，我現在去！
+    id: Oke, aku ke sana sekarang!
+  - speaker: 家樂
+    zh: 沒問題，我幫妳買一杯咖啡。
+    id: Tidak masalah, aku belikan kamu secangkir kopi.
+questions:
+  - type: short
+    zh: true
+    q: 家樂在哪家咖啡廳？
+    a: [圖書館後面的咖啡廳, 圖書館後面]
+  - type: tf
+    q: Yiwen dan Jiale awalnya menunggu di kafe yang sama.
+    a: false
+---
+id: L05-09
+lesson: 5
+title: 我的新房間
+titleId: Kamar baruku
+genre: catatan
+level: 2
+grammar: [g5-1, g5-4, g5-5]
+lines:
+  - zh: 三月一號，星期一。
+    id: Satu Maret, hari Senin.
+  - zh: 今天我在宿舍，這是我的新房間。
+    id: Hari ini aku di asrama, ini kamar baruku.
+  - zh: 房間很小，有一張床、一張桌子、一張椅子。
+    id: Kamarnya kecil, ada sebuah tempat tidur, sebuah meja, dan sebuah kursi.
+  - zh: 窗戶外面是我們的教室。
+    id: Di luar jendela ada ruang kelas kami.
+  - zh: 浴室跟廁所在房間外面。
+    id: Kamar mandi dan toilet ada di luar kamar.
+  - zh: 廚房很大，同學常常在廚房做飯。
+    id: Dapurnya besar, teman-teman sering memasak di dapur.
+  - zh: 宿舍很好，可是房間裡沒有冷氣，太熱了！
+    id: Asramanya bagus, tapi di kamar tidak ada AC, panas sekali!
+  - zh: 明天我要去買一台小冰箱。
+    id: Besok aku mau membeli sebuah kulkas kecil.
+questions:
+  - type: tf
+    zh: true
+    q: 浴室在房間裡面。
+    a: false
+  - type: short
+    zh: true
+    q: 明天她要買什麼？
+    a: [冰箱, 一台小冰箱, 小冰箱]
+---
+id: L05-10
+lesson: 5
+title: 宿舍
+titleId: Denah asrama
+genre: realia
+level: 1
+grammar: [g5-4]
+note: Papan denah di pintu masuk asrama.
+lines:
+  - zh: 宿舍
+    id: Asrama
+  - zh: 前面：門、客廳
+    id: "Depan: pintu, ruang bersama"
+  - zh: 客廳裡：沙發、電視
+    id: "Di ruang bersama: sofa, televisi"
+  - zh: 後面：廚房、冰箱
+    id: "Belakang: dapur, kulkas"
+  - zh: 房間旁邊：浴室、洗手間
+    id: "Di samping kamar: kamar mandi, toilet"
+  - zh: 每個房間：兩張床、兩張桌子、一台冷氣
+    id: "Setiap kamar: dua tempat tidur, dua meja, satu AC"
+  - zh: 宿舍裡沒有貓，沒有狗。
+    id: Di asrama tidak boleh ada kucing dan anjing.
+questions:
+  - type: short
+    zh: true
+    q: 冰箱在哪裡？
+    a: [後面, 在後面, 廚房]
+  - type: mc
+    q: Berapa tempat tidur di setiap kamar?
+    options: [兩張, 一張, 三張]
+    a: 兩張
+---
+id: L05-11
+lesson: 5
+title: 花花在哪裡？
+titleId: Huahua di mana?
+genre: cerita
+level: 2
+series: zhongming
+grammar: [g5-1, g5-4]
+note: Cerita bersambung, episode 5. Zhongming berkunjung ke rumah Guo'an.
+lines:
+  - speaker: 中明
+    zh: 國安，你家很漂亮！
+    id: Guo'an, rumahmu bagus!
+  - speaker: 國安
+    zh: 謝謝！你看，這是我的貓。
+    id: Terima kasih! Lihat, ini kucingku.
+  - speaker: 中明
+    zh: 很可愛！貓叫什麼名字？
+    id: Lucu sekali! Kucingnya bernama apa?
+  - speaker: 國安
+    zh: 叫「花花」。
+    id: Namanya "Huahua".
+  - speaker: 中明
+    zh: 啊！我的手機在哪裡？
+    id: Lho! Ponselku di mana?
+  - speaker: 國安
+    zh: 不在桌子上嗎？
+    id: Tidak ada di meja?
+  - speaker: 中明
+    zh: 不在，也不在沙發上。
+    id: Tidak ada, di sofa juga tidak.
+  - speaker: 國安
+    zh: 花花！手機在你下面！
+    id: Huahua! Ponselnya di bawahmu!
+  - speaker: 中明
+    zh: 花花很喜歡我的手機！
+    id: Huahua suka sekali ponselku!
+  - speaker: 國安
+    zh: 花花喜歡熱的東西。
+    id: Huahua suka benda yang hangat.
+questions:
+  - type: mc
+    q: Di mana ponsel Zhongming?
+    options: [花花下面, 桌子上, 沙發上]
+    a: 花花下面
+  - type: short
+    zh: true
+    q: 國安的貓叫什麼名字？
+    a: [花花]
+---
+id: L05-12
+lesson: 5
+title: 宜文的週末
+titleId: Akhir pekan Yiwen
+genre: ulangan
+level: 3
+grammar: [g5-1, g5-2, g5-4, g5-5]
+note: Teks ulangan panjang Bab 1–5.
+lines:
+  - zh: 我叫王宜文，我是美國人。現在我在台灣，每天都有中文課。
+    id: Namaku Wang Yiwen, aku orang Amerika. Sekarang aku di Taiwan, setiap hari ada kelas bahasa Mandarin.
+  - zh: 我的宿舍在學校旁邊。房間不大，裡面有一張床、一張桌子、兩張椅子，也有一台冷氣。
+    id: Asramaku di samping sekolah. Kamarnya tidak besar; di dalamnya ada sebuah tempat tidur, sebuah meja, dua kursi, dan juga sebuah AC.
+  - zh: 週末我常常跟朋友一起玩。
+    id: Akhir pekan aku sering bermain bersama teman-teman.
+  - zh: 星期六上午，我跟友美去咖啡廳喝咖啡、吃巧克力冰淇淋。
+    id: Sabtu pagi, aku dan Tomomi ke kafe minum kopi dan makan es krim cokelat.
+  - zh: 那家咖啡廳很不錯，咖啡一杯六十塊，不太貴。
+    id: Kafe itu bagus, kopinya enam puluh dolar secangkir, tidak terlalu mahal.
+  - zh: 下午兩點半，我們去家樂家。
+    id: Jam setengah tiga sore, kami ke rumah Jiale.
+  - zh: 家樂家是一棟大房子，有四個房間。
+    id: Rumah Jiale adalah rumah besar dengan empat kamar.
+  - zh: 客廳裡有一張很大的沙發，沙發上有一隻貓。
+    id: Di ruang keluarga ada sofa yang sangat besar, di atas sofa ada seekor kucing.
+  - zh: 家樂的弟弟、妹妹都很可愛，他們喜歡踢足球、騎腳踏車。
+    id: Adik-adik Jiale lucu, mereka suka bermain sepak bola dan bersepeda.
+  - zh: 晚上，家樂的媽媽請我們吃小籠包跟牛肉麵。小籠包太好吃了！
+    id: Malamnya, ibu Jiale mentraktir kami xiaolongbao dan mi daging sapi. Xiaolongbao-nya enak sekali!
+  - zh: 九點半，我回宿舍。今天很累，可是很開心。
+    id: Jam setengah sepuluh, aku kembali ke asrama. Hari ini lelah, tapi senang.
+questions:
+  - type: short
+    zh: true
+    q: 宜文的宿舍在哪裡？
+    a: [學校旁邊, 在學校旁邊]
+  - type: mc
+    q: Apa yang dimakan Yiwen dan Tomomi di kafe?
+    options: [巧克力冰淇淋, 小籠包, 牛肉麵]
+    a: 巧克力冰淇淋
+  - type: tf
+    zh: true
+    q: 家樂家有三個房間。
+    a: false
+  - type: order
+    q: "Urutkan: 去家樂家 / 回宿舍 / 去咖啡廳"
+    a: [去咖啡廳, 去家樂家, 回宿舍]
