@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { loadBook, buildIndex, segment, pinyinTokens, PUNCT } from './lib/content.mjs';
-import { mark } from './lib/pinyin.mjs';
+import { mark, splitPinyin } from './lib/pinyin.mjs';
 
 const require = createRequire(import.meta.url);
 const OpenCC = require('opencc-js');
@@ -62,18 +62,16 @@ for (const bookId of books) {
   }
 
   // ---------- helpers ----------
-  const tokenize = (zh, maxLesson) => pinyinTokens(segment(zh, index, maxLesson));
+  const tokenize = (zh, maxLesson, idx = index) => pinyinTokens(segment(zh, idx, maxLesson));
   const lessonOfRef = (r) => r.kind === 'name' ? r.n.lesson : (r.e.lesson === 'W' ? 99 : r.e.lesson);
-  function checkSentence(zh, maxLesson, where, allowNew = new Set()) {
-    const toks = tokenize(zh, maxLesson);
+  function checkSentence(zh, maxLesson, where, allowNew = new Set(), idx = index) {
+    const toks = tokenize(zh, maxLesson, idx);
     const unknown = [];
     for (const t of toks) {
       if (t.unknown) unknown.push(t.t);
       else if (!t.p && lessonOfRef(t.refs[0]) > maxLesson && !allowNew.has(t.t)) unknown.push(`${t.t}(Bab ${lessonOfRef(t.refs[0])})`);
     }
     if (/[,.?!;:]/.test(zh.replace(/[0-9A-Za-z][.,:][0-9]/g, ''))) err(`${where}: tanda baca setengah lebar di "${zh}"`);
-    const simp = toSimp(zh);
-    // a char is "simplified-only" if converting the trad text changed nothing but the source char isn't in lexicon
     if (unknown.length) err(`${where}: kata di luar Bab ≤${maxLesson}: ${unknown.join(' ')} — "${zh}"`);
     return toks;
   }
@@ -102,12 +100,26 @@ for (const bookId of books) {
     if (!t.id || textIds.has(t.id)) err(`${where}: id kosong/ganda (${t._file})`);
     textIds.add(t.id);
     const maxL = t.lesson;
-    const allowNew = new Set(Object.keys(t.baru || {}));
+    // expanded texts: new words are declared as { 詞: "pīnyīn | arti" } and added to a per-text index
+    const baru = {};
+    let tIndex = index;
+    const extra = [];
+    for (const [zh, v] of Object.entries(t.baru || {})) {
+      const [py, arti] = String(v).split('|').map(x => x.trim());
+      const syl = splitPinyin(py ?? '', [...zh].length);
+      if (!syl || !arti) { err(`${where}: kata baru ${zh} perlu format "pinyin | arti"`); continue; }
+      baru[zh] = arti;
+      extra.push({ id: `new:${zh}`, lesson: t.lesson, forms: [zh], pinyin: [py], syl: [syl], arti, cls: 'baru', src: [], measure: [] });
+      if (index.byForm.has(zh)) warn(`${where}: kata baru ${zh} sudah ada di leksikon`);
+    }
+    if (extra.length) tIndex = buildIndex([...entries, ...extra], names);
+    const allowNew = new Set(Object.keys(baru));
     for (const k of ['title', 'titleId', 'genre', 'level', 'lines']) if (t[k] === undefined) err(`${where}: field ${k} hilang`);
+    if (t.title) checkSentence(t.title, maxL, `${where} judul`, allowNew, tIndex);
     const lines = (t.lines || []).map((ln, i) => {
-      const toks = checkSentence(ln.zh, maxL, `${where} baris ${i + 1}`, allowNew);
+      const toks = checkSentence(ln.zh, maxL, `${where} baris ${i + 1}`, allowNew, tIndex);
       if (!ln.id) err(`${where} baris ${i + 1}: terjemahan hilang`);
-      for (const tk of toks) if (tk.refs) for (const r of tk.refs.slice(0, 1)) if (r.kind === 'word') wordUse.set(r.e.id, (wordUse.get(r.e.id) || 0) + 1);
+      for (const tk of toks) if (tk.refs) for (const r of tk.refs.slice(0, 1)) if (r.kind === 'word' && !r.e.id.startsWith('new:')) wordUse.set(r.e.id, (wordUse.get(r.e.id) || 0) + 1);
       return { s: ln.speaker, zh: ln.zh, zhs: toSimp(ln.zh), id: ln.id, gloss: ln.gloss, tokens: toks.map(compactTok) };
     });
     // expanded mode: each new word must appear ≥3 times and density ≤ 1 per 30 chars
@@ -131,12 +143,12 @@ for (const bookId of books) {
     for (const [i, q] of (t.questions || []).entries()) {
       if (!q.q || q.a === undefined) err(`${where}: pertanyaan ${i + 1} tidak lengkap`);
       if (q.type === 'mc' && !(q.options || []).includes(q.a)) err(`${where}: jawaban pertanyaan ${i + 1} tidak ada di pilihan`);
-      if (q.zh) checkSentence(q.q, maxL, `${where} pertanyaan ${i + 1}`, allowNew);
+      if (q.zh) checkSentence(q.q, maxL, `${where} pertanyaan ${i + 1}`, allowNew, tIndex);
     }
     const charCount = lines.reduce((n, l) => n + [...l.zh].filter(c => !PUNCT.includes(c)).length, 0);
     textsOut.push({
       id: t.id, lesson: t.lesson, title: t.title, titleS: toSimp(t.title), titleId: t.titleId, genre: t.genre,
-      level: t.level, mode: t.mode || 'strict', grammar: t.grammar || [], baru: t.baru || {}, chars: charCount,
+      level: t.level, mode: t.mode || 'strict', grammar: t.grammar || [], baru, chars: charCount,
       series: t.series, lines, questions: t.questions || [], note: t.note,
     });
   }
@@ -289,7 +301,8 @@ function compactTok(t) {
   if (t.p) return { t: t.t, p: 1 };
   if (t.unknown) return { t: t.t, x: 1 };
   const r = t.refs[0];
-  return { t: t.t, ts: toSimp(t.t), py: t.py, tn: t.tones, w: r.kind !== 'name' ? r.e.id : undefined, mo: r.kind === 'morph' ? 1 : undefined, n: r.kind === 'name' ? 1 : undefined, alt: t.refs.length > 1 ? t.refs.slice(1).filter(x => x.kind === 'word').map(x => x.e.id) : undefined };
+  const isNew = r.kind !== 'name' && r.e.id.startsWith('new:');
+  return { t: t.t, ts: toSimp(t.t), py: t.py, tn: t.tones, w: r.kind !== 'name' && !isNew ? r.e.id : undefined, nw: isNew ? 1 : undefined, mo: r.kind === 'morph' ? 1 : undefined, n: r.kind === 'name' ? 1 : undefined, alt: t.refs.length > 1 ? t.refs.slice(1).filter(x => x.kind === 'word').map(x => x.e.id) : undefined };
 }
 
 for (const w of problems.warn) console.log('PERINGATAN', w);

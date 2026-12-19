@@ -1,0 +1,450 @@
+id: L02-01
+lesson: 2
+title: 你幾點去學校？
+titleId: Jam berapa kamu ke sekolah?
+genre: dialog
+level: 1
+grammar: [g2-1, g2-2, g2-3, g2-5]
+lines:
+  - speaker: 宜文
+    zh: 中明，現在幾點？
+    id: Zhongming, sekarang jam berapa?
+  - speaker: 中明
+    zh: 現在七點二十分。
+    id: Sekarang pukul tujuh lewat dua puluh.
+  - speaker: 宜文
+    zh: 你幾點去學校？
+    id: Jam berapa kamu ke sekolah?
+  - speaker: 中明
+    zh: 八點。今天我有課。妳呢？
+    id: Jam delapan. Hari ini aku ada kelas. Kalau kamu?
+  - speaker: 宜文
+    zh: 我今天沒有課，我要去圖書館。
+    id: Hari ini aku tidak ada kelas, aku mau ke perpustakaan.
+  - speaker: 中明
+    zh: 妳幾點去圖書館？
+    id: Jam berapa kamu ke perpustakaan?
+  - speaker: 宜文
+    zh: 下午三點。
+    id: Jam tiga sore.
+  - speaker: 中明
+    zh: 好，明天見！
+    id: Oke, sampai besok!
+questions:
+  - type: short
+    zh: true
+    q: 中明幾點去學校？
+    a: [八點, 八點去學校]
+  - type: tf
+    zh: true
+    q: 宜文今天有課。
+    a: false
+  - type: mc
+    q: Yiwen mau ke mana?
+    options: [圖書館, 學校, 家]
+    a: 圖書館
+---
+id: L02-02
+lesson: 2
+title: 生日快樂！
+titleId: Selamat ulang tahun!
+genre: dialog
+level: 2
+grammar: [g2-1, g2-4, g2-5]
+lines:
+  - speaker: 家樂
+    zh: 友美，妳的生日是幾月幾號？
+    id: Tomomi, ulang tahunmu tanggal berapa?
+  - speaker: 友美
+    zh: 十月九號。你的生日呢？
+    id: Sembilan Oktober. Ulang tahunmu?
+  - speaker: 家樂
+    zh: 我的生日是今天！
+    id: Ulang tahunku hari ini!
+  - speaker: 友美
+    zh: 今天？今天是十一月五號……啊！生日快樂！
+    id: Hari ini? Hari ini lima November… Ah! Selamat ulang tahun!
+  - speaker: 家樂
+    zh: 謝謝！
+    id: Terima kasih!
+  - speaker: 友美
+    zh: 你幾歲？
+    id: Umurmu berapa?
+  - speaker: 家樂
+    zh: 我二十歲。
+    id: Aku dua puluh tahun.
+  - speaker: 友美
+    zh: 晚上你要做什麼？
+    id: Malam ini kamu mau ngapain?
+  - speaker: 家樂
+    zh: 我要回家，我媽媽要做晚飯。
+    id: Aku mau pulang, ibuku mau memasak makan malam.
+questions:
+  - type: short
+    zh: true
+    q: 友美的生日是幾月幾號？
+    a: [十月九號]
+    accept: [10月9號, 9 Oktober]
+  - type: short
+    zh: true
+    q: 家樂幾歲？
+    a: [二十歲, 他二十歲]
+  - type: tf
+    q: Malam ini Jiale makan di luar.
+    a: false
+---
+id: L02-03
+lesson: 2
+title: 週末妳忙不忙？
+titleId: Akhir pekan kamu sibuk?
+genre: dialog
+level: 1
+grammar: [g2-6, g2-5, g2-2]
+lines:
+  - speaker: 中明
+    zh: 宜文，週末妳忙不忙？
+    id: Yiwen, akhir pekan kamu sibuk tidak?
+  - speaker: 宜文
+    zh: 不忙。你要做什麼？
+    id: Tidak. Kamu mau ngapain?
+  - speaker: 中明
+    zh: 我要去圖書館。妳去不去？
+    id: Aku mau ke perpustakaan. Kamu ikut tidak?
+  - speaker: 宜文
+    zh: 星期六我不去，星期天我去。
+    id: Sabtu aku tidak pergi, Minggu aku pergi.
+  - speaker: 中明
+    zh: 星期天幾點？
+    id: Minggu jam berapa?
+  - speaker: 宜文
+    zh: 早上十點，好不好？
+    id: Jam sepuluh pagi, bagaimana?
+  - speaker: 中明
+    zh: 好啊！沒問題。
+    id: Boleh! Tidak masalah.
+questions:
+  - type: mc
+    q: Hari apa Yiwen pergi ke perpustakaan?
+    options: [星期天, 星期六, 星期一]
+    a: 星期天
+  - type: short
+    zh: true
+    q: 他們幾點去圖書館？
+    a: [早上十點, 十點]
+---
+id: L02-04
+lesson: 2
+title: 中明很忙
+titleId: Zhongming sibuk
+genre: narasi
+level: 2
+grammar: [g2-1, g2-2]
+lines:
+  - zh: 中明早上六點起床。
+    id: Zhongming bangun jam enam pagi.
+  - zh: 七點吃早飯，八點去學校。
+    id: Jam tujuh sarapan, jam delapan ke sekolah.
+  - zh: 他上午有課，中午十二點下課。
+    id: Pagi dia ada kelas, jam dua belas siang kelas selesai.
+  - zh: 十二點十分，他吃午飯。
+    id: Jam dua belas lewat sepuluh, dia makan siang.
+  - zh: 下午他去圖書館。
+    id: Sore dia ke perpustakaan.
+  - zh: 晚上六點他回家，七點吃晚飯。
+    id: Jam enam sore dia pulang, jam tujuh makan malam.
+  - zh: 十一點，中明睡覺。
+    id: Jam sebelas, Zhongming tidur.
+  - zh: 中明很忙，很累！
+    id: Zhongming sangat sibuk dan lelah!
+questions:
+  - type: short
+    zh: true
+    q: 中明幾點起床？
+    a: [早上六點, 六點]
+  - type: mc
+    q: Jam berapa kelasnya selesai?
+    options: [十二點, 十一點, 八點]
+    a: 十二點
+  - type: tf
+    zh: true
+    q: 中明下午去圖書館。
+    a: true
+  - type: order
+    q: "Urutkan: 吃早飯 / 去學校 / 起床"
+    a: [起床, 吃早飯, 去學校]
+---
+id: L02-05
+lesson: 2
+title: 宜文的家人
+titleId: Keluarga Yiwen
+genre: narasi
+level: 1
+grammar: [g2-3, g2-4]
+lines:
+  - zh: 宜文的爸爸是老師，他很忙。
+    id: Ayah Yiwen guru, dia sangat sibuk.
+  - zh: 宜文的媽媽有公司，她很忙。
+    id: Ibu Yiwen punya perusahaan, dia juga sibuk.
+  - zh: 宜文家有狗嗎？有！
+    id: Apakah keluarga Yiwen punya anjing? Punya!
+  - zh: 宜文的狗很可愛，叫「七七」。
+    id: Anjing Yiwen lucu, namanya "Qiqi".
+  - zh: 週末爸爸做飯，媽媽睡覺。
+    id: Akhir pekan ayah memasak, ibu tidur.
+  - zh: 宜文很愛她的家人。
+    id: Yiwen sangat menyayangi keluarganya.
+questions:
+  - type: mc
+    q: Apa pekerjaan ayah Yiwen?
+    options: [老師, 學生, 公司]
+    a: 老師
+  - type: tf
+    zh: true
+    q: 週末媽媽做飯。
+    a: false
+  - type: short
+    zh: true
+    q: 宜文的狗叫什麼名字？
+    a: [七七]
+---
+id: L02-06
+lesson: 2
+title: 今天星期幾？
+titleId: Hari ini hari apa?
+genre: deskripsi
+level: 1
+grammar: [g2-1, g2-3]
+lines:
+  - zh: 今天是三月四號，星期二。
+    id: Hari ini tanggal empat Maret, hari Selasa.
+  - zh: 昨天是三月三號，星期一。
+    id: Kemarin tanggal tiga Maret, hari Senin.
+  - zh: 明天是三月五號，星期三。
+    id: Besok tanggal lima Maret, hari Rabu.
+  - zh: 今天我有課，上午九點上課。
+    id: Hari ini aku ada kelas, masuk kelas jam sembilan pagi.
+  - zh: 明天沒有課，我要去圖書館。
+    id: Besok tidak ada kelas, aku mau ke perpustakaan.
+questions:
+  - type: short
+    zh: true
+    q: 明天星期幾？
+    a: [星期三]
+  - type: tf
+    zh: true
+    q: 明天有課。
+    a: false
+---
+id: L02-07
+lesson: 2
+title: 爸爸、媽媽去上班
+titleId: Ayah dan ibu berangkat kerja
+genre: deskripsi
+level: 2
+mode: expanded
+baru:
+  上班: "shàngbān | masuk kerja, berangkat kerja"
+  下班: "xiàbān | pulang kerja"
+grammar: [g2-2, g2-5]
+lines:
+  - zh: 爸爸早上七點起床，八點去公司上班。
+    id: Ayah bangun jam tujuh pagi, jam delapan berangkat kerja ke kantor.
+  - zh: 媽媽九點上班。
+    id: Ibu masuk kerja jam sembilan.
+  - zh: 爸爸晚上六點下班，媽媽五點下班。
+    id: Ayah pulang kerja jam enam sore, ibu jam lima.
+  - zh: 星期六、星期天，爸爸媽媽不上班。
+    id: Sabtu dan Minggu, ayah dan ibu tidak bekerja.
+  - zh: 媽媽下班要回家做飯，爸爸下班要回家睡覺！
+    id: Pulang kerja, ibu mau pulang memasak, ayah mau pulang tidur!
+questions:
+  - type: short
+    zh: true
+    q: 媽媽幾點下班？
+    a: [五點]
+  - type: tf
+    q: Ayah dan ibu bekerja pada hari Sabtu.
+    a: false
+---
+id: L02-08
+lesson: 2
+title: 明天見
+titleId: Sampai besok
+genre: pesan
+level: 1
+grammar: [g2-3, g2-5]
+lines:
+  - speaker: 友美
+    zh: 家樂，你明天有課嗎？
+    id: Jiale, besok kamu ada kelas?
+  - speaker: 家樂
+    zh: 有，上午十點。
+    id: Ada, jam sepuluh pagi.
+  - speaker: 友美
+    zh: 下課你要做什麼？
+    id: Selesai kelas kamu mau ngapain?
+  - speaker: 家樂
+    zh: 我要去圖書館。妳呢？
+    id: Aku mau ke perpustakaan. Kamu?
+  - speaker: 友美
+    zh: 我要回家睡覺，我很累。
+    id: Aku mau pulang tidur, aku capek.
+  - speaker: 家樂
+    zh: 好，明天見！
+    id: Oke, sampai besok!
+questions:
+  - type: mc
+    q: Kenapa Tomomi mau pulang?
+    options: [很累, 很忙, 沒有課]
+    a: 很累
+  - type: short
+    zh: true
+    q: 家樂明天幾點有課？
+    a: [上午十點, 十點]
+---
+id: L02-09
+lesson: 2
+title: 今天很忙
+titleId: Hari ini sibuk
+genre: catatan
+level: 1
+grammar: [g2-1, g2-2, g2-5]
+lines:
+  - zh: 十一月八號，星期五。
+    id: Delapan November, hari Jumat.
+  - zh: 今天很忙。早上六點起床，上午有課。
+    id: Hari ini sibuk. Bangun jam enam pagi, pagi ada kelas.
+  - zh: 下午我要去圖書館。
+    id: Sore aku mau ke perpustakaan.
+  - zh: 晚上我要做飯。
+    id: Malam aku mau memasak.
+  - zh: 我很累，我要十點睡覺。
+    id: Aku capek, aku mau tidur jam sepuluh.
+questions:
+  - type: mc
+    q: Hari apa catatan ini ditulis?
+    options: [星期五, 星期六, 星期三]
+    a: 星期五
+  - type: short
+    zh: true
+    q: 她要幾點睡覺？
+    a: [十點]
+---
+id: L02-10
+lesson: 2
+title: 宜文的星期
+titleId: Minggu Yiwen
+genre: realia
+level: 1
+grammar: [g2-1, g2-3]
+note: Jadwal mingguan yang ditempel di meja belajar.
+lines:
+  - zh: 星期一：上午九點上課
+    id: "Senin: masuk kelas jam sembilan pagi"
+  - zh: 星期二：下午三點去圖書館
+    id: "Selasa: jam tiga sore ke perpustakaan"
+  - zh: 星期三：沒有課
+    id: "Rabu: tidak ada kelas"
+  - zh: 星期四：晚上七點回家吃晚飯
+    id: "Kamis: jam tujuh malam pulang makan malam"
+  - zh: 星期五：早上八點上課
+    id: "Jumat: masuk kelas jam delapan pagi"
+  - zh: 星期六、星期天：週末！
+    id: "Sabtu, Minggu: akhir pekan!"
+questions:
+  - type: tf
+    zh: true
+    q: 星期三宜文有課。
+    a: false
+  - type: mc
+    q: Hari apa Yiwen ke perpustakaan?
+    options: [星期二, 星期四, 星期一]
+    a: 星期二
+---
+id: L02-11
+lesson: 2
+title: 媽媽的手機
+titleId: Telepon dari ibu
+genre: cerita
+level: 2
+series: zhongming
+grammar: [g2-5, g2-6]
+note: Cerita bersambung, episode 2. Ibu Zhongming menelepon dari Indonesia.
+lines:
+  - speaker: 中明
+    zh: 媽媽，妳好！
+    id: Halo, Ma!
+  - speaker: 媽媽
+    zh: 中明！生日快樂！
+    id: Zhongming! Selamat ulang tahun!
+  - speaker: 中明
+    zh: 謝謝媽媽！今天是我的生日。
+    id: Terima kasih, Ma! Hari ini ulang tahunku.
+  - speaker: 媽媽
+    zh: 你今天要做什麼？
+    id: Hari ini kamu mau ngapain?
+  - speaker: 中明
+    zh: 上午有課，下午要去圖書館。
+    id: Pagi ada kelas, sore mau ke perpustakaan.
+  - speaker: 媽媽
+    zh: 晚上呢？
+    id: Malamnya?
+  - speaker: 中明
+    zh: 晚上同學要來。
+    id: Malam teman-teman sekelas mau datang.
+  - speaker: 媽媽
+    zh: 好啊！你忙不忙？累不累？
+    id: Bagus! Kamu sibuk tidak? Capek tidak?
+  - speaker: 中明
+    zh: 不累。媽媽，再見！
+    id: Tidak capek. Ma, sampai jumpa!
+questions:
+  - type: tf
+    zh: true
+    q: 今天是媽媽的生日。
+    a: false
+  - type: short
+    zh: true
+    q: 晚上誰要來？
+    a: [同學, 同學要來]
+  - type: mc
+    q: Sore ini Zhongming mau ke mana?
+    options: [圖書館, 學校, 公司]
+    a: 圖書館
+---
+id: L02-12
+lesson: 2
+title: 明天是我的生日
+titleId: Besok ulang tahunku
+genre: ulangan
+level: 2
+grammar: [g2-1, g2-2, g2-4, g2-5]
+note: Teks ulangan Bab 0–2.
+lines:
+  - zh: 我叫王宜文，我是美國人。
+    id: Namaku Wang Yiwen, aku orang Amerika.
+  - zh: 我爸爸是老師，我媽媽有公司。
+    id: Ayahku guru, ibuku punya perusahaan.
+  - zh: 今天是星期一。我早上七點起床，八點去學校。
+    id: Hari ini Senin. Aku bangun jam tujuh pagi, jam delapan ke sekolah.
+  - zh: 上午有課，中午我回家吃午飯。
+    id: Pagi ada kelas, siang aku pulang makan siang.
+  - zh: 下午我要去圖書館，晚上要做飯。
+    id: Sore aku mau ke perpustakaan, malam mau memasak.
+  - zh: 明天是我的生日，我二十歲。
+    id: Besok ulang tahunku, aku dua puluh tahun.
+  - zh: 同學要來我家，我很快樂！
+    id: Teman-teman sekelas mau datang ke rumahku, aku sangat senang!
+questions:
+  - type: short
+    zh: true
+    q: 宜文中午做什麼？
+    a: [回家吃午飯, 吃午飯]
+  - type: tf
+    zh: true
+    q: 今天是宜文的生日。
+    a: false
+  - type: mc
+    q: Berapa umur Yiwen besok?
+    options: [二十歲, 十二歲, 二歲]
+    a: 二十歲

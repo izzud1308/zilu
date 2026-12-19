@@ -11,7 +11,7 @@ import { Rating } from '../lib/srs';
 import type { ErrorKind, Tok } from '../lib/types';
 import { AudioBtn, Hz, Py, Ruby, wordPy, useZh } from './ui';
 import { StrokeQuiz, StrokeAnim } from './Stroke';
-import { checkQuestion } from '../screens/Reader';
+import { checkQuestion, OrderInput } from '../screens/Reader';
 
 export type ExResult = {
   correct: boolean;
@@ -643,7 +643,8 @@ function ReadingEx({ ex, done, finish }: P) {
             <p className="title-s">{q.zh ? <Hz t={q.q} /> : q.q}</p>
             {q.type === 'tf' ? <div className="zl-row-flex zl-gap-2">{['Benar', 'Salah'].map(o => <button key={o} disabled={done} className={`zl-chip ${ans[i] === o ? 'is-active' : ''}`} onClick={() => setAns(a => ({ ...a, [i]: o }))}>{o}</button>)}</div>
               : q.type === 'mc' ? <div className="zl-row-flex zl-gap-2 zl-wrap">{q.options!.map(o => <button key={o} disabled={done} className={`zl-chip ${ans[i] === o ? 'is-active' : ''}`} onClick={() => setAns(a => ({ ...a, [i]: o }))}><Hz t={o} /></button>)}</div>
-                : <input className="zl-input" disabled={done} value={ans[i] ?? ''} onChange={e => setAns(a => ({ ...a, [i]: e.target.value }))} />}
+                : q.type === 'order' ? <OrderInput items={q.a as string[]} value={ans[i] ?? ''} disabled={done} onChange={v => setAns(a => ({ ...a, [i]: v }))} />
+                  : <input className="zl-input" disabled={done} value={ans[i] ?? ''} onChange={e => setAns(a => ({ ...a, [i]: e.target.value }))} />}
           </li>
         ))}
       </ol>
@@ -651,7 +652,7 @@ function ReadingEx({ ex, done, finish }: P) {
         const res = qs.map((q, i) => checkQuestion(q, ans[i] ?? ''));
         const graded = res.filter(r => r !== null);
         const ok = graded.every(Boolean);
-        finish({ result: R(ok), answer: <span className="zl-stack">{qs.map((q, i) => <span key={i} className="body-s">{i + 1}. {String(q.type === 'tf' ? ((q.a === true || q.a === 'Benar') ? 'Benar' : 'Salah') : Array.isArray(q.a) ? q.a.join(' / ') : q.a)} {res[i] === true ? '✓' : res[i] === false ? '✗' : ''}</span>)}</span>, links: [{ href: `#/read/${t.id}`, label: 'Buka di pembaca' }] });
+        finish({ result: R(ok), answer: <span className="zl-stack">{qs.map((q, i) => <span key={i} className="body-s">{i + 1}. {String(q.type === 'tf' ? ((q.a === true || q.a === 'Benar') ? 'Benar' : 'Salah') : Array.isArray(q.a) ? q.a.join(q.type === 'order' ? ' → ' : ' / ') : q.a)} {res[i] === true ? '✓' : res[i] === false ? '✗' : ''}</span>)}</span>, links: [{ href: `#/read/${t.id}`, label: 'Buka di pembaca' }] });
         if (!shown) setShown(true);
       }}>Periksa</button>
     </>

@@ -9,7 +9,7 @@ import { db } from '../lib/db';
 import { go } from '../lib/router';
 import { gradeHanzi, gradeTranslation, normHanzi } from '../lib/grade';
 import type { Question, Text, TextMeta, Tok } from '../lib/types';
-import { Empty, Hz, Ruby, Seg, Switch, pct, toast, useMedia, useZh } from '../components/ui';
+import { AudioBtn, Empty, Hz, Py, Ruby, Seg, Switch, pct, toast, useMedia, useZh } from '../components/ui';
 import { WordPanel } from '../components/WordPanel';
 
 export const GENRE: Record<string, string> = {
@@ -127,8 +127,8 @@ export function Reader({ id }: { id: string }) {
     if (t.w) { recordLookup(t.w); db.texts.where('textId').equals(id).modify(r => { r.lookups = (r.lookups ?? 0) + 1; }).catch(() => {}); }
   };
   const tokClass = (t: Tok) => {
+    if (t.nw) return 'zl-m-new';
     if (!s.status || !t.w || t.n) return '';
-    if (text.baru[t.t]) return 'zl-m-new';
     const m = mastery(t.w);
     return m === 'dikuasai' ? '' : m === 'sedang' ? 'zl-m-sedang' : 'zl-m-baru';
   };
@@ -213,8 +213,20 @@ export function Reader({ id }: { id: string }) {
       {selWord && (wide
         ? <div className="zl-viewer__info"><WordPanel tok={selTok} word={selWord} gloss={gloss} onClose={() => setSel(null)} /></div>
         : <div className="zl-sheet-wrap" onClick={(e) => { if (e.target === e.currentTarget) setSel(null); }}><WordPanel sheet tok={selTok} word={selWord} gloss={gloss} onClose={() => setSel(null)} /></div>)}
-      {wide && !selWord && <div className="zl-viewer__info"><div className="zl-wordpanel zl-wordpanel--empty"><p className="title-s">Panel kata</p><p className="body-s zl-muted">Ketuk kata mana pun di teks untuk melihat pinyin sesuai konteks, arti di kalimat ini, kata satuan, keluarga hanzi, dan sumbernya.</p>{selTok?.n && <p className="body-s">Ini nama tokoh.</p>}</div></div>}
+      {wide && !selWord && !selTok?.nw && <div className="zl-viewer__info"><div className="zl-wordpanel zl-wordpanel--empty"><p className="title-s">Panel kata</p><p className="body-s zl-muted">Ketuk kata mana pun di teks untuk melihat pinyin sesuai konteks, arti di kalimat ini, kata satuan, keluarga hanzi, dan sumbernya.</p>{selTok?.n && <p className="body-s">Ini nama tokoh.</p>}</div></div>}
       {selTok?.n && !selWord && <NameToast tok={selTok} />}
+      {selTok?.nw && (
+        <div className={wide ? 'zl-viewer__info' : 'zl-sheet-wrap'} onClick={(e) => { if (!wide && e.target === e.currentTarget) setSel(null); }}>
+          <aside className={`zl-wordpanel ${wide ? '' : 'is-sheet'}`} aria-label="Kata baru">
+            <span className="zl-badge zl-badge--expanded" style={{ alignSelf: 'flex-start' }}>Kata baru · Expanded</span>
+            <Hz t={selTok.t} s={selTok.ts} className="zl-wordpanel__zh zl-m-new" />
+            <span className="zl-row-flex zl-gap-2"><Py py={selTok.py ?? []} tones={selTok.tn} className="title-m" /><AudioBtn text={selTok.t} /></span>
+            <p className="title-s">{text.baru[selTok.t]}</p>
+            <p className="body-s zl-muted">Kata ini belum ada di daftar Bab 0–8. Muncul beberapa kali di teks ini supaya bisa ditebak dari konteks.</p>
+            <button className="zl-btn zl-btn--ghost zl-btn--sm" style={{ alignSelf: 'flex-start' }} onClick={() => setSel(null)}>Tutup</button>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
@@ -277,10 +289,30 @@ function QuestionInput({ q, value, onChange, disabled }: { q: Question; value: s
       {q.options!.map(o => <button key={o} disabled={disabled} className={`zl-chip ${value === o ? 'is-active' : ''}`} onClick={() => onChange(o)}><Hz t={o} /></button>)}
     </div>
   );
+  if (q.type === 'order') return <OrderInput items={q.a as string[]} value={value} onChange={onChange} disabled={disabled} />;
   return <input className="zl-input" value={value} disabled={disabled} onChange={e => onChange(e.target.value)} placeholder="Jawab dengan hanzi, pinyin, atau bahasa Indonesia" />;
 }
 
+/** Tap items in order; value is the chosen order joined with "|". */
+export function OrderInput({ items, value, onChange, disabled }: { items: string[]; value: string; onChange: (v: string) => void; disabled: boolean }) {
+  // deterministic scramble that never shows the answer order
+  const shuffled = useMemo(() => (items.length > 1 ? [...items.slice(1), items[0]] : items), [items]);
+  const picked = value ? value.split('|') : [];
+  return (
+    <div className="zl-stack zl-gap-2">
+      <div className="zl-row-flex zl-gap-2 zl-wrap">
+        {shuffled.map(o => <button key={o} disabled={disabled || picked.includes(o)} className="zl-chip" onClick={() => onChange([...picked, o].join('|'))}><Hz t={o} /></button>)}
+      </div>
+      <div className="zl-row-flex zl-gap-2 zl-wrap body-s">
+        {picked.length ? picked.map((p, i) => <span key={p} className="zl-badge zl-badge--book">{i + 1}. <Hz t={p} /></span>) : <span className="zl-faint">Ketuk sesuai urutan</span>}
+        {picked.length > 0 && !disabled && <button className="zl-link" onClick={() => onChange('')}>Ulangi</button>}
+      </div>
+    </div>
+  );
+}
+
 function formatAnswer(q: Question) {
+  if (q.type === 'order') return (q.a as string[]).join(' → ');
   if (q.type === 'tf') return q.a === true || q.a === 'true' || q.a === 'Benar' ? 'Benar' : 'Salah';
   return Array.isArray(q.a) ? q.a.join(' / ') : String(q.a);
 }
@@ -289,6 +321,7 @@ function formatAnswer(q: Question) {
 export function checkQuestion(q: Question, v: string): boolean | null {
   if (q.type === 'tf') return !!v && (v === 'Benar') === (q.a === true || q.a === 'true' || q.a === 'Benar');
   if (q.type === 'mc') return v === q.a;
+  if (q.type === 'order') return v === (q.a as string[]).join('|');
   const refs = [...(Array.isArray(q.a) ? q.a : [String(q.a)]), ...(q.accept ?? [])];
   if (!v.trim()) return false;
   if (/[\u3400-\u9fff]/.test(v)) {

@@ -1,0 +1,454 @@
+id: L03-01
+lesson: 3
+title: 買生日禮物
+titleId: Membeli hadiah ulang tahun
+genre: dialog
+level: 2
+grammar: [g3-1, g3-2]
+lines:
+  - speaker: 中明
+    zh: 友美，明天是宜文的生日。
+    id: Tomomi, besok ulang tahun Yiwen.
+  - speaker: 友美
+    zh: 我知道。你想送她什麼？
+    id: Aku tahu. Kamu mau memberi dia apa?
+  - speaker: 中明
+    zh: 我想送她一本書。
+    id: Aku mau memberinya sebuah buku.
+  - speaker: 友美
+    zh: 什麼書？中文書嗎？
+    id: Buku apa? Buku bahasa Mandarin?
+  - speaker: 中明
+    zh: 不是，英文書。她很喜歡看英文書。
+    id: Bukan, buku bahasa Inggris. Dia suka membaca buku bahasa Inggris.
+  - speaker: 友美
+    zh: 我想送她一些花。
+    id: Aku mau memberinya beberapa bunga.
+  - speaker: 中明
+    zh: 好啊！我們一起去買，好不好？
+    id: Bagus! Kita beli bersama, ya?
+  - speaker: 友美
+    zh: 好，下午三點，怎麼樣？
+    id: Oke, jam tiga sore, bagaimana?
+questions:
+  - type: short
+    zh: true
+    q: 中明想送宜文什麼？
+    a: [一本書, 書, 英文書, 一本英文書]
+  - type: tf
+    zh: true
+    q: 宜文喜歡看中文書。
+    a: false
+  - type: mc
+    q: Tomomi mau memberi hadiah apa?
+    options: [花, 書, 蛋糕]
+    a: 花
+---
+id: L03-02
+lesson: 3
+title: 這件衣服怎麼樣？
+titleId: Bagaimana baju ini?
+genre: dialog
+level: 2
+grammar: [g3-3, g3-4, g3-5]
+lines:
+  - speaker: 宜文
+    zh: 友美，這件衣服怎麼樣？
+    id: Tomomi, baju ini bagaimana?
+  - speaker: 友美
+    zh: 很好看！什麼顏色？
+    id: Bagus! Warna apa?
+  - speaker: 宜文
+    zh: 紅色。我很喜歡紅色。
+    id: Merah. Aku sangat suka warna merah.
+  - speaker: 友美
+    zh: 那件白色的呢？
+    id: Kalau yang putih itu?
+  - speaker: 宜文
+    zh: 那件很貴，這件很便宜。
+    id: Yang itu mahal, yang ini murah.
+  - speaker: 友美
+    zh: 這兩件都很好看。
+    id: Kedua baju ini sama-sama bagus.
+  - speaker: 宜文
+    zh: 我想買紅的。我常常穿紅色的衣服。
+    id: Aku mau beli yang merah. Aku sering pakai baju merah.
+questions:
+  - type: mc
+    q: Baju mana yang murah?
+    options: [紅色的, 白色的]
+    a: 紅色的
+  - type: tf
+    zh: true
+    q: 宜文常常穿白色的衣服。
+    a: false
+  - type: short
+    q: Menurut Tomomi, bagaimana kedua baju itu? (hanzi)
+    a: [都很好看, 這兩件都很好看]
+---
+id: L03-03
+lesson: 3
+title: 鉛筆幾塊錢？
+titleId: Pensilnya berapa dolar?
+genre: dialog
+level: 2
+grammar: [g3-1, g3-3]
+note: Di toko alat tulis.
+lines:
+  - speaker: 家樂
+    zh: 請問，這種鉛筆幾塊錢？
+    id: Permisi, pensil jenis ini berapa dolar?
+  - speaker: 小姐
+    zh: 一枝十塊。
+    id: Sepuluh dolar sebatang.
+  - speaker: 家樂
+    zh: 那種筆呢？
+    id: Kalau pena jenis itu?
+  - speaker: 小姐
+    zh: 那種筆一枝二十五塊。
+    id: Pena itu dua puluh lima dolar sebatang.
+  - speaker: 家樂
+    zh: 好，我要買兩枝鉛筆、一枝筆。
+    id: Oke, saya mau beli dua pensil dan satu pena.
+  - speaker: 小姐
+    zh: 四十五塊。謝謝！
+    id: Empat puluh lima dolar. Terima kasih!
+questions:
+  - type: short
+    zh: true
+    q: 一枝鉛筆幾塊錢？
+    a: [十塊, 十塊錢, 一枝十塊]
+  - type: mc
+    q: Berapa pensil yang dibeli Jiale?
+    options: [兩枝, 一枝, 三枝]
+    a: 兩枝
+  - type: tf
+    q: Totalnya empat puluh lima dolar.
+    a: true
+---
+id: L03-04
+lesson: 3
+title: 宜文的生日
+titleId: Ulang tahun Yiwen
+genre: narasi
+level: 2
+grammar: [g3-1, g3-2, g3-5]
+lines:
+  - zh: 今天是宜文的生日。
+    id: Hari ini ulang tahun Yiwen.
+  - zh: 同學都來她家玩。
+    id: Teman-teman sekelas semua datang ke rumahnya.
+  - zh: 中明送她一本英文書。
+    id: Zhongming memberinya sebuah buku bahasa Inggris.
+  - zh: 友美送她十朵花。
+    id: Tomomi memberinya sepuluh tangkai bunga.
+  - zh: 家樂送她一個大蛋糕。
+    id: Jiale memberinya sebuah kue besar.
+  - zh: 蛋糕很甜，大家都喜歡吃。
+    id: Kuenya manis, semua orang suka.
+  - zh: 宜文的媽媽請大家吃點心。
+    id: Ibu Yiwen menjamu semua orang dengan camilan.
+  - zh: 宜文今天很開心！
+    id: Hari ini Yiwen sangat senang!
+questions:
+  - type: mc
+    q: 誰送宜文蛋糕？
+    zh: true
+    options: [家樂, 中明, 友美]
+    a: 家樂
+  - type: short
+    zh: true
+    q: 友美送她幾朵花？
+    a: [十朵, 十朵花]
+  - type: tf
+    q: Kuenya tidak manis.
+    a: false
+---
+id: L03-05
+lesson: 3
+title: 家樂和書
+titleId: Jiale dan buku
+genre: narasi
+level: 2
+grammar: [g3-3, g3-5]
+lines:
+  - zh: 家樂很喜歡看書。
+    id: Jiale sangat suka membaca buku.
+  - zh: 週末他常常去書店。
+    id: Akhir pekan dia sering pergi ke toko buku.
+  - zh: 他喜歡買舊書。
+    id: Dia suka membeli buku bekas.
+  - zh: 舊書很便宜，新書很貴。
+    id: Buku bekas murah, buku baru mahal.
+  - zh: 家樂有一些中文書。
+    id: Jiale punya beberapa buku bahasa Mandarin.
+  - zh: 那些書都很舊，家樂都很喜歡。
+    id: Buku-buku itu semuanya sudah tua, dan Jiale menyukai semuanya.
+  - zh: 你呢？你常常看書嗎？
+    id: Kalau kamu? Kamu sering membaca?
+questions:
+  - type: tf
+    zh: true
+    q: 家樂喜歡買新書。
+    a: false
+  - type: mc
+    q: Bagaimana buku bekas menurut teks?
+    options: [很便宜, 很貴, 很新]
+    a: 很便宜
+---
+id: L03-06
+lesson: 3
+title: 這是我的東西
+titleId: Ini barang-barangku
+genre: deskripsi
+level: 2
+grammar: [g3-1, g3-3, g3-4]
+lines:
+  - zh: 這是我的東西。
+    id: Ini barang-barangku.
+  - zh: 這本是中文書，那本是英文書。
+    id: Yang ini buku bahasa Mandarin, yang itu buku bahasa Inggris.
+  - zh: 中文書很新，英文書很舊。
+    id: Buku Mandarinnya baru, buku Inggrisnya sudah tua.
+  - zh: 我有兩枝鉛筆、一枝紅色的筆。
+    id: Aku punya dua pensil dan sebuah pena merah.
+  - zh: 這件白色的衣服是媽媽送我的。
+    id: Baju putih ini pemberian ibu.
+  - zh: 我很喜歡這些東西。
+    id: Aku sangat suka barang-barang ini.
+questions:
+  - type: short
+    zh: true
+    q: 哪本書很舊？
+    a: [英文書, 那本, 英文書很舊]
+  - type: mc
+    q: Siapa yang memberi baju putih?
+    options: [媽媽, 爸爸, 朋友]
+    a: 媽媽
+---
+id: L03-07
+lesson: 3
+title: 粉紅色的卡片
+titleId: Kartu merah muda
+genre: deskripsi
+level: 2
+mode: expanded
+baru:
+  粉紅色: "fěnhóngsè | merah muda"
+  卡片: "kǎpiàn | kartu (ucapan)"
+grammar: [g3-2, g3-4]
+lines:
+  - zh: 友美想送宜文卡片。
+    id: Tomomi ingin memberi Yiwen kartu ucapan.
+  - zh: 她去書店買卡片。
+    id: Dia pergi ke toko buku untuk membeli kartu.
+  - zh: 書店有紅色的卡片，有白色的卡片，有粉紅色的卡片。
+    id: Toko buku punya kartu merah, kartu putih, dan kartu merah muda.
+  - zh: 宜文很喜歡粉紅色。
+    id: Yiwen sangat suka warna merah muda.
+  - zh: 粉紅色的卡片很好看，很便宜。
+    id: Kartu merah muda itu bagus dan murah.
+  - zh: 友美買粉紅色的卡片。
+    id: Tomomi membeli kartu merah muda.
+questions:
+  - type: mc
+    q: Warna apa yang disukai Yiwen?
+    options: [粉紅色, 紅色, 白色]
+    a: 粉紅色
+  - type: tf
+    zh: true
+    q: 友美去書店買書。
+    a: false
+---
+id: L03-08
+lesson: 3
+title: 一起去書店
+titleId: Ke toko buku bersama
+genre: pesan
+level: 1
+grammar: [g2-6, g3-1]
+lines:
+  - speaker: 中明
+    zh: 家樂，你下午忙不忙？
+    id: Jiale, sore ini kamu sibuk tidak?
+  - speaker: 家樂
+    zh: 不忙，你要做什麼？
+    id: Tidak, kamu mau ngapain?
+  - speaker: 中明
+    zh: 我要去書店買禮物。我們一起去，好不好？
+    id: Aku mau ke toko buku beli hadiah. Kita pergi bersama, ya?
+  - speaker: 家樂
+    zh: 好啊！你想買什麼？
+    id: Boleh! Kamu mau beli apa?
+  - speaker: 中明
+    zh: 一本英文書，送宜文。
+    id: Sebuah buku bahasa Inggris, untuk Yiwen.
+  - speaker: 家樂
+    zh: 我想買一些甜點。三點見！
+    id: Aku mau beli beberapa makanan manis. Sampai jumpa jam tiga!
+  - speaker: 中明
+    zh: 好，三點見！
+    id: Oke, sampai jumpa jam tiga!
+questions:
+  - type: short
+    zh: true
+    q: 家樂想買什麼？
+    a: [甜點, 一些甜點]
+  - type: mc
+    q: Jam berapa mereka bertemu?
+    options: [三點, 兩點, 十點]
+    a: 三點
+---
+id: L03-09
+lesson: 3
+title: 這些禮物都很好
+titleId: Semua hadiah ini bagus
+genre: catatan
+level: 2
+grammar: [g3-2, g3-5]
+lines:
+  - zh: 十一月十號，星期天。
+    id: Sepuluh November, hari Minggu.
+  - zh: 今天是我的生日，我很開心！
+    id: Hari ini ulang tahunku, aku sangat senang!
+  - zh: 中明送我一本英文書。
+    id: Zhongming memberiku sebuah buku bahasa Inggris.
+  - zh: 友美送我一些白色的花。
+    id: Tomomi memberiku beberapa bunga putih.
+  - zh: 家樂送我一個小蛋糕。
+    id: Jiale memberiku sebuah kue kecil.
+  - zh: 媽媽做蛋糕，爸爸買甜點。
+    id: Ibu membuat kue, ayah membeli makanan manis.
+  - zh: 這些禮物都很好，我都很喜歡。
+    id: Semua hadiah ini bagus, aku suka semuanya.
+questions:
+  - type: mc
+    q: Bunga dari Tomomi warnanya apa?
+    options: [白色, 紅色, 粉紅色]
+    a: 白色
+  - type: tf
+    zh: true
+    q: 家樂送她一個大蛋糕。
+    a: false
+  - type: short
+    zh: true
+    q: 誰買甜點？
+    a: [爸爸, 她爸爸]
+---
+id: L03-10
+lesson: 3
+title: 舊書店
+titleId: Toko buku bekas
+genre: realia
+level: 1
+grammar: [g3-1]
+note: Papan harga di depan toko buku bekas dekat kampus.
+lines:
+  - zh: 舊書店
+    id: Toko buku bekas
+  - zh: 中文書：一本五十元
+    id: "Buku bahasa Mandarin: lima puluh dolar per buku"
+  - zh: 英文書：一本六十元
+    id: "Buku bahasa Inggris: enam puluh dolar per buku"
+  - zh: 鉛筆：一枝五元
+    id: "Pensil: lima dolar sebatang"
+  - zh: 筆：一枝十五元
+    id: "Pena: lima belas dolar sebatang"
+  - zh: 星期六、星期天：兩本書九十元！
+    id: "Sabtu, Minggu: dua buku sembilan puluh dolar!"
+questions:
+  - type: short
+    zh: true
+    q: 一本英文書幾塊錢？
+    a: [六十元, 六十塊, 六十]
+  - type: tf
+    q: Pada akhir pekan, dua buku harganya sembilan puluh dolar.
+    a: true
+---
+id: L03-11
+lesson: 3
+title: 中明買禮物
+titleId: Zhongming membeli hadiah
+genre: cerita
+level: 2
+series: zhongming
+grammar: [g3-2, g3-3, g3-4]
+note: Cerita bersambung, episode 3.
+lines:
+  - speaker: 中明
+    zh: 家樂，宜文喜歡什麼？
+    id: Jiale, Yiwen suka apa?
+  - speaker: 家樂
+    zh: 她喜歡花，喜歡看書。
+    id: Dia suka bunga, suka membaca.
+  - speaker: 中明
+    zh: 我想送她一本書。這本怎麼樣？
+    id: Aku mau memberinya buku. Yang ini bagaimana?
+  - speaker: 家樂
+    zh: 這本很好看，很貴！
+    id: Yang ini bagus, tapi mahal!
+  - speaker: 中明
+    zh: 那本呢？那本很便宜。
+    id: Yang itu? Yang itu murah.
+  - speaker: 家樂
+    zh: 那本是中文書。宜文常常看英文書。
+    id: Itu buku bahasa Mandarin. Yiwen biasanya membaca buku bahasa Inggris.
+  - speaker: 中明
+    zh: 好，我買這本！宜文是我好朋友。
+    id: Oke, aku beli yang ini! Yiwen sahabatku.
+  - speaker: 家樂
+    zh: 你是她的好朋友！
+    id: Kamu benar-benar sahabatnya!
+questions:
+  - type: mc
+    q: Buku mana yang dibeli Zhongming?
+    options: [很貴的英文書, 很便宜的中文書]
+    a: 很貴的英文書
+  - type: tf
+    zh: true
+    q: 宜文喜歡花。
+    a: true
+---
+id: L03-12
+lesson: 3
+title: 星期六買東西
+titleId: Belanja hari Sabtu
+genre: ulangan
+level: 3
+grammar: [g3-1, g3-3, g3-4, g3-5]
+note: Teks ulangan Bab 0–3.
+lines:
+  - zh: 今天是星期六，我和友美一起去買東西。
+    id: Hari ini Sabtu, aku dan Tomomi pergi belanja bersama.
+  - zh: 我想買一件衣服。
+    id: Aku ingin membeli sebuah baju.
+  - zh: 紅色的、白色的，都很好看。
+    id: Yang merah dan yang putih sama-sama bagus.
+  - zh: 紅的很貴，白的很便宜，我買白的。
+    id: Yang merah mahal, yang putih murah, aku beli yang putih.
+  - zh: 友美想送媽媽一些花。她買十朵紅色的花。
+    id: Tomomi ingin memberi ibunya bunga. Dia membeli sepuluh tangkai bunga merah.
+  - zh: 中午我們吃點心，點心很甜。
+    id: Siang kami makan camilan, camilannya manis.
+  - zh: 下午我們去書店。我買兩本書：一本中文書、一本英文書。
+    id: Sore kami ke toko buku. Aku membeli dua buku, satu bahasa Mandarin dan satu bahasa Inggris.
+  - zh: 這些書都是舊書，很便宜。
+    id: Buku-buku ini semuanya bekas, murah.
+  - zh: 晚上我回家。我很累，很開心！
+    id: Malam aku pulang. Aku lelah tapi senang!
+questions:
+  - type: mc
+    q: Baju warna apa yang dibeli?
+    options: [白色, 紅色]
+    a: 白色
+  - type: short
+    zh: true
+    q: 友美買幾朵花？
+    a: [十朵, 十朵花]
+  - type: tf
+    zh: true
+    q: 這些書都很貴。
+    a: false
+  - type: order
+    q: "Urutkan kegiatan: 去書店 / 吃點心 / 買衣服"
+    a: [買衣服, 吃點心, 去書店]

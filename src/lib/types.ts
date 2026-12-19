@@ -39,6 +39,7 @@ export type Tok = {
   w?: string; // word id
   n?: 1; // name
   mo?: 1; // morpheme of a split word
+  nw?: 1; // new word declared by an expanded text
   alt?: string[];
 };
 

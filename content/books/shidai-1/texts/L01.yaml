@@ -1,0 +1,449 @@
+id: L01-01
+lesson: 1
+title: 新同學
+titleId: Teman sekelas baru
+genre: dialog
+level: 1
+grammar: [g1-1, g1-4, g1-5]
+lines:
+  - speaker: 老師
+    zh: 大家好！她是新同學。
+    id: Halo semuanya! Dia teman sekelas baru.
+  - speaker: 中明
+    zh: 妳好！我叫李中明。請問，妳叫什麼名字？
+    id: Halo! Nama saya Li Zhongming. Permisi, siapa namamu?
+  - speaker: 宜文
+    zh: 我姓王，叫王宜文。
+    id: Marga saya Wang, nama saya Wang Yiwen.
+  - speaker: 中明
+    zh: 妳是哪國人？
+    id: Kamu orang mana?
+  - speaker: 宜文
+    zh: 我是美國人。你呢？
+    id: Saya orang Amerika. Kalau kamu?
+  - speaker: 中明
+    zh: 我是印尼人。
+    id: Saya orang Indonesia.
+questions:
+  - type: tf
+    zh: true
+    q: 王宜文是英國人。
+    a: false
+  - type: short
+    zh: true
+    q: 李中明是哪國人？
+    a: [印尼人]
+    accept: [印尼, Indonesia, orang Indonesia]
+  - type: mc
+    q: Apa marga teman sekelas yang baru?
+    options: [王, 林, 李]
+    a: 王
+---
+id: L01-02
+lesson: 1
+title: 她是誰？
+titleId: Dia siapa?
+genre: dialog
+level: 1
+grammar: [g1-1, g1-2, g1-3]
+lines:
+  - speaker: 友美
+    zh: 中明，她是誰？
+    id: Zhongming, dia siapa?
+  - speaker: 中明
+    zh: 她是新同學。
+    id: Dia teman sekelas baru.
+  - speaker: 友美
+    zh: 她叫什麼名字？
+    id: Siapa namanya?
+  - speaker: 中明
+    zh: 她叫王宜文，是美國人。
+    id: Namanya Wang Yiwen, orang Amerika.
+  - speaker: 友美
+    zh: 她很漂亮！
+    id: Dia cantik!
+  - speaker: 中明
+    zh: 她很可愛。
+    id: Dia manis.
+  - speaker: 友美
+    zh: 你喜歡她嗎？
+    id: Kamu suka dia?
+  - speaker: 中明
+    zh: 我……我不知道。
+    id: Aku… aku tidak tahu.
+questions:
+  - type: mc
+    q: Siapa yang bertanya tentang teman baru?
+    options: [友美, 中明, 宜文]
+    a: 友美
+  - type: tf
+    zh: true
+    q: 王宜文是美國人。
+    a: true
+  - type: short
+    q: Apa jawaban Zhongming untuk pertanyaan terakhir? (hanzi)
+    a: [我不知道]
+---
+id: L01-03
+lesson: 1
+title: 妳喝什麼？
+titleId: Kamu minum apa?
+genre: dialog
+level: 1
+grammar: [g1-3, g1-4, g1-5]
+lines:
+  - speaker: 家樂
+    zh: 宜文，妳喝茶嗎？
+    id: Yiwen, kamu minum teh?
+  - speaker: 宜文
+    zh: 不喝，謝謝。
+    id: Tidak, terima kasih.
+  - speaker: 家樂
+    zh: 妳喝什麼？
+    id: Kamu minum apa?
+  - speaker: 宜文
+    zh: 我喜歡喝珍珠奶茶。你呢？
+    id: Aku suka minum bubble tea. Kalau kamu?
+  - speaker: 家樂
+    zh: 我不喜歡喝奶茶，我喜歡喝茶。
+    id: Aku tidak suka teh susu, aku suka teh.
+  - speaker: 宜文
+    zh: 你吃水果嗎？
+    id: Kamu makan buah?
+  - speaker: 家樂
+    zh: 吃！我很愛吃水果。謝謝！
+    id: Makan! Aku suka sekali makan buah. Terima kasih!
+  - speaker: 宜文
+    zh: 不客氣。
+    id: Sama-sama.
+questions:
+  - type: mc
+    q: 宜文喜歡喝什麼？
+    zh: true
+    options: [珍珠奶茶, 茶, 水]
+    a: 珍珠奶茶
+  - type: tf
+    zh: true
+    q: 家樂喜歡喝奶茶。
+    a: false
+  - type: tf
+    q: Gaole suka makan buah.
+    a: true
+---
+id: L01-04
+lesson: 1
+title: 自我介紹
+titleId: Perkenalan diri
+genre: narasi
+level: 1
+grammar: [g1-1, g1-2]
+lines:
+  - zh: 大家好！我叫李中明。
+    id: Halo semuanya! Nama saya Li Zhongming.
+  - zh: 我姓李，名字叫中明。
+    id: Marga saya Li, nama saya Zhongming.
+  - zh: 我是印尼人，我是學生。
+    id: Saya orang Indonesia, saya pelajar.
+  - zh: 我很喜歡臺灣，臺灣很漂亮。
+    id: Saya sangat suka Taiwan, Taiwan indah.
+  - zh: 我愛喝珍珠奶茶，不喜歡喝茶。
+    id: Saya suka sekali bubble tea, tidak suka teh.
+  - zh: 謝謝大家！
+    id: Terima kasih semuanya!
+questions:
+  - type: short
+    zh: true
+    q: 中明姓什麼？
+    a: [李, 姓李, 他姓李]
+  - type: tf
+    zh: true
+    q: 中明不喜歡臺灣。
+    a: false
+  - type: mc
+    q: Minuman apa yang tidak disukai Zhongming?
+    options: [茶, 珍珠奶茶, 水]
+    a: 茶
+---
+id: L01-05
+lesson: 1
+title: 我朋友
+titleId: Teman-temanku
+genre: narasi
+level: 1
+grammar: [g1-1, g1-2]
+lines:
+  - zh: 高家樂是英國人，他是我朋友。
+    id: Gao Jiale orang Inggris, dia temanku.
+  - zh: 他很可愛，很喜歡喝茶。
+    id: Dia lucu, sangat suka minum teh.
+  - zh: 小林友美是日本人，她是我同學。
+    id: Kobayashi Tomomi orang Jepang, dia teman sekelasku.
+  - zh: 她很漂亮，很愛吃水果。
+    id: Dia cantik, sangat suka makan buah.
+  - zh: 你知道誰是我好朋友嗎？
+    id: Kamu tahu siapa sahabatku?
+  - zh: 他們是我好朋友！
+    id: Merekalah sahabat-sahabatku!
+note: 我朋友 dan 我同學 tanpa 的 terdengar wajar untuk hubungan dekat (lihat pola g2-4 di Bab 2).
+questions:
+  - type: mc
+    q: 誰是日本人？
+    zh: true
+    options: [小林友美, 高家樂, 李中明]
+    a: 小林友美
+  - type: tf
+    q: Gao Jiale suka minum teh.
+    a: true
+---
+id: L01-06
+lesson: 1
+title: 哪國人？
+titleId: Orang mana?
+genre: deskripsi
+level: 1
+grammar: [g1-1, g1-5]
+lines:
+  - zh: 王宜文是美國人。
+    id: Wang Yiwen orang Amerika.
+  - zh: 小林友美是日本人。
+    id: Kobayashi Tomomi orang Jepang.
+  - zh: 高家樂是英國人。
+    id: Gao Jiale orang Inggris.
+  - zh: 李中明是印尼人。
+    id: Li Zhongming orang Indonesia.
+  - zh: 林老師是臺灣人。
+    id: Guru Lin orang Taiwan.
+  - zh: 他們不是中國人。
+    id: Mereka bukan orang Tiongkok.
+  - zh: 你呢？你是哪國人？
+    id: Kalau kamu? Kamu orang mana?
+questions:
+  - type: mc
+    q: 林老師是哪國人？
+    zh: true
+    options: [臺灣人, 中國人, 日本人]
+    a: 臺灣人
+  - type: mc
+    q: Siapa yang orang Inggris?
+    options: [高家樂, 王宜文, 李中明]
+    a: 高家樂
+  - type: short
+    q: Jawab pertanyaan terakhir tentang dirimu (hanzi).
+    a: [我是印尼人]
+---
+id: L01-07
+lesson: 1
+title: 誰喜歡吃蘋果？
+titleId: Siapa yang suka apel?
+genre: deskripsi
+level: 1
+mode: expanded
+baru:
+  蘋果: "píngguǒ | apel"
+  香蕉: "xiāngjiāo | pisang"
+grammar: [g1-2]
+lines:
+  - zh: 中明很愛吃水果。
+    id: Zhongming sangat suka makan buah.
+  - zh: 他喜歡吃蘋果，不喜歡吃香蕉。
+    id: Dia suka makan apel, tidak suka pisang.
+  - zh: 宜文喜歡吃香蕉，不喜歡吃蘋果。
+    id: Yiwen suka makan pisang, tidak suka apel.
+  - zh: 友美呢？友美喜歡吃蘋果，很喜歡吃香蕉！
+    id: Kalau Tomomi? Tomomi suka apel, dan sangat suka pisang!
+  - zh: 家樂不吃蘋果，不吃香蕉，他喜歡喝茶。
+    id: Jiale tidak makan apel, tidak makan pisang, dia suka minum teh.
+questions:
+  - type: mc
+    q: 誰不喜歡吃蘋果？
+    zh: true
+    options: [宜文, 中明, 友美]
+    a: 宜文
+  - type: tf
+    q: Jiale suka makan pisang.
+    a: false
+---
+id: L01-08
+lesson: 1
+title: 老師喜歡喝什麼？
+titleId: Guru suka minum apa?
+genre: pesan
+level: 1
+grammar: [g1-4, g1-5]
+lines:
+  - speaker: 宜文
+    zh: 中明，你好！我是宜文。
+    id: Zhongming, halo! Ini Yiwen.
+  - speaker: 中明
+    zh: 宜文好！
+    id: Halo Yiwen!
+  - speaker: 宜文
+    zh: 請問，王老師喜歡喝什麼？
+    id: Boleh tanya, Guru Wang suka minum apa?
+  - speaker: 中明
+    zh: 王老師喜歡喝茶。
+    id: Guru Wang suka minum teh.
+  - speaker: 宜文
+    zh: 好，謝謝！
+    id: Oke, terima kasih!
+  - speaker: 中明
+    zh: 不客氣。妳呢？妳喝什麼？
+    id: Sama-sama. Kalau kamu? Kamu minum apa?
+  - speaker: 宜文
+    zh: 我喝珍珠奶茶！
+    id: Aku minum bubble tea!
+note: Pesan LINE antara dua teman sekelas.
+questions:
+  - type: short
+    zh: true
+    q: 王老師喜歡喝什麼？
+    a: [茶, 喝茶, 王老師喜歡喝茶]
+  - type: mc
+    q: Siapa yang mengirim pesan pertama?
+    options: [宜文, 中明, 王老師]
+    a: 宜文
+---
+id: L01-09
+lesson: 1
+title: 我是友美
+titleId: Catatan harian Tomomi
+genre: catatan
+level: 1
+grammar: [g1-1, g1-2]
+lines:
+  - zh: 我是小林友美，我是日本人。
+    id: Aku Kobayashi Tomomi, orang Jepang.
+  - zh: 我是新同學，大家叫我友美。
+    id: Aku murid baru, semua orang memanggilku Tomomi.
+  - zh: 老師很好，同學很可愛。
+    id: Gurunya baik, teman-teman sekelasnya menyenangkan.
+  - zh: 我很喜歡臺灣。
+    id: Aku sangat suka Taiwan.
+  - zh: 我很愛喝珍珠奶茶！
+    id: Aku suka sekali bubble tea!
+questions:
+  - type: short
+    zh: true
+    q: 大家叫她什麼？
+    a: [友美, 叫她友美]
+  - type: tf
+    q: Tomomi tidak suka gurunya.
+    a: false
+---
+id: L01-10
+lesson: 1
+title: 自我介紹：高家樂
+titleId: Kartu perkenalan
+genre: realia
+level: 1
+grammar: [g1-1]
+lines:
+  - zh: 自我介紹
+    id: Perkenalan diri
+  - zh: 姓名：高家樂
+    id: "Nama: Gao Jiale"
+  - zh: 哪國人：英國人
+    id: "Orang mana: Inggris"
+  - zh: 喜歡吃：水果
+    id: "Suka makan: buah"
+  - zh: 喜歡喝：茶、水
+    id: "Suka minum: teh, air"
+  - zh: 不喜歡喝：珍珠奶茶
+    id: "Tidak suka minum: bubble tea"
+questions:
+  - type: tf
+    zh: true
+    q: 高家樂喜歡喝珍珠奶茶。
+    a: false
+  - type: short
+    zh: true
+    q: 高家樂是哪國人？
+    a: [英國人, 英國]
+---
+id: L01-11
+lesson: 1
+title: 新同學中明
+titleId: Teman baru Zhongming
+genre: cerita
+level: 2
+series: zhongming
+grammar: [g1-1, g1-3]
+note: Cerita bersambung tentang 中明 di Taiwan, episode 1.
+lines:
+  - speaker: 中明
+    zh: 大家好！我是新同學，我叫李中明。
+    id: Halo semuanya! Aku murid baru, namaku Li Zhongming.
+  - speaker: 老師
+    zh: 中明是印尼人。
+    id: Zhongming orang Indonesia.
+  - speaker: 友美
+    zh: 你好！我叫小林友美。
+    id: Halo! Namaku Kobayashi Tomomi.
+  - speaker: 中明
+    zh: 妳好！妳是日本人嗎？
+    id: Halo! Kamu orang Jepang?
+  - speaker: 友美
+    zh: 是。你知道日本嗎？
+    id: Ya. Kamu tahu Jepang?
+  - speaker: 中明
+    zh: 我知道！我很喜歡日本。
+    id: Tahu! Aku sangat suka Jepang.
+  - speaker: 家樂
+    zh: 中明，你喜歡喝茶嗎？
+    id: Zhongming, kamu suka minum teh?
+  - speaker: 中明
+    zh: 不喜歡。我喜歡喝水。
+    id: Tidak. Aku suka minum air putih.
+  - speaker: 家樂
+    zh: 水？好，我們喝水！
+    id: Air putih? Oke, kita minum air!
+questions:
+  - type: mc
+    q: 友美是哪國人？
+    zh: true
+    options: [日本人, 印尼人, 英國人]
+    a: 日本人
+  - type: tf
+    zh: true
+    q: 中明喜歡喝茶。
+    a: false
+  - type: short
+    q: Akhirnya mereka minum apa? (hanzi)
+    a: [水]
+---
+id: L01-12
+lesson: 1
+title: 我們是同學
+titleId: Kami teman sekelas
+genre: ulangan
+level: 2
+grammar: [g1-1, g1-2, g1-5]
+note: Teks ulangan Bab 0–1.
+lines:
+  - zh: 我們是學生，王老師是臺灣人。
+    id: Kami pelajar, Guru Wang orang Taiwan.
+  - zh: 李中明是印尼人，王宜文是美國人。
+    id: Li Zhongming orang Indonesia, Wang Yiwen orang Amerika.
+  - zh: 高家樂是英國人，小林友美是日本人。
+    id: Gao Jiale orang Inggris, Kobayashi Tomomi orang Jepang.
+  - zh: 他們是同學，大家很喜歡王老師。
+    id: Mereka teman sekelas, semua sangat suka Guru Wang.
+  - zh: 宜文很漂亮，友美很可愛。
+    id: Yiwen cantik, Tomomi lucu.
+  - zh: 中明喜歡喝珍珠奶茶，家樂喜歡喝茶。
+    id: Zhongming suka bubble tea, Jiale suka teh.
+  - zh: 請問，你喜歡喝什麼？
+    id: Boleh tanya, kamu suka minum apa?
+questions:
+  - type: mc
+    q: 誰是美國人？
+    zh: true
+    options: [王宜文, 高家樂, 小林友美]
+    a: 王宜文
+  - type: tf
+    zh: true
+    q: 王老師是日本人。
+    a: false
+  - type: short
+    q: Apa minuman favorit Jiale? (hanzi)
+    a: [茶]

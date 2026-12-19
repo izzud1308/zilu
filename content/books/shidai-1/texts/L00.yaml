@@ -1,0 +1,152 @@
+id: L00-01
+lesson: 0
+title: 我們是學生
+titleId: Kami pelajar
+genre: narasi
+level: 1
+lines:
+  - zh: 我是學生。
+    id: Saya pelajar.
+  - zh: 你是學生。
+    id: Kamu pelajar.
+  - zh: 他不是學生，他是老師。
+    id: Dia bukan pelajar, dia guru.
+  - zh: 我們是學生，他們是老師。
+    id: Kami pelajar, mereka guru.
+questions:
+  - type: tf
+    zh: true
+    q: 他是學生。
+    a: false
+  - type: mc
+    q: Siapa yang guru?
+    options: [我, 你, 他]
+    a: 他
+---
+id: L00-02
+lesson: 0
+title: 一二三
+titleId: Satu, dua, tiga
+genre: realia
+level: 1
+lines:
+  - zh: 一、二、三、四、五。
+    id: Satu, dua, tiga, empat, lima.
+  - zh: 六、七、八、九、十。
+    id: Enam, tujuh, delapan, sembilan, sepuluh.
+  - zh: 二、四、六、八、十。
+    id: Dua, empat, enam, delapan, sepuluh.
+  - zh: 一、三、五、七、九。
+    id: Satu, tiga, lima, tujuh, sembilan.
+note: Dengarkan nada setiap angka. 一 dibaca yī saat berhitung.
+questions:
+  - type: mc
+    q: Angka genap dalam bahasa Mandarin adalah…
+    options: [二、四、六, 一、三、五, 七、八、九]
+    a: 二、四、六
+  - type: short
+    q: Tulis angka "sembilan" dalam hanzi.
+    a: [九]
+    accept: [jiu3, jiǔ]
+---
+id: L00-03
+lesson: 0
+title: 老師、學生
+titleId: Guru dan murid
+genre: dialog
+level: 1
+lines:
+  - speaker: 老師
+    zh: 你們是學生。
+    id: Kalian murid.
+  - speaker: 學生
+    zh: 我們是學生。
+    id: Kami murid.
+  - speaker: 老師
+    zh: 他是學生，他不是老師。
+    id: Dia murid, dia bukan guru.
+  - speaker: 學生
+    zh: 老師，他不是學生，他是老師！
+    id: Bu Guru, dia bukan murid, dia guru!
+questions:
+  - type: tf
+    q: "Menurut murid di baris terakhir, orang itu adalah guru."
+    a: true
+---
+id: L00-04
+lesson: 0
+title: 先生、小姐、太太
+titleId: Tuan, nona, nyonya
+genre: deskripsi
+level: 1
+lines:
+  - zh: 他是先生。
+    id: Dia seorang tuan (bapak).
+  - zh: 你是小姐。
+    id: Kamu seorang nona.
+  - zh: 我不是小姐，我是太太。
+    id: Saya bukan nona, saya nyonya.
+  - zh: 先生、小姐、太太，你們不是學生。
+    id: Tuan, Nona, Nyonya, kalian bukan pelajar.
+note: 先生 dan 太太 juga berarti "suami" dan "istri".
+questions:
+  - type: mc
+    q: Kata untuk wanita yang sudah menikah adalah…
+    options: [小姐, 太太, 先生]
+    a: 太太
+---
+id: L00-05
+lesson: 0
+title: 一、二、三……十
+titleId: Satu sampai sepuluh
+genre: dialog
+level: 1
+lines:
+  - speaker: 老師
+    zh: 一、二、三……
+    id: Satu, dua, tiga…
+  - speaker: 學生
+    zh: 四、五、六、七！
+    id: Empat, lima, enam, tujuh!
+  - speaker: 老師
+    zh: 八、九……
+    id: Delapan, sembilan…
+  - speaker: 學生
+    zh: 十！
+    id: Sepuluh!
+note: Permainan berhitung di kelas. Perhatikan nada 七 qī (1), 八 bā (1), 九 jiǔ (3), 十 shí (2).
+questions:
+  - type: mc
+    q: Angka apa yang diucapkan murid terakhir?
+    options: [十, 九, 七]
+    a: 十
+  - type: short
+    q: Tulis angka "delapan" dalam hanzi.
+    a: [八]
+---
+id: L00-06
+lesson: 0
+title: 我、你、他
+titleId: Aku, kamu, dia
+genre: ulangan
+level: 1
+lines:
+  - zh: 我是我，你是你，他是他。
+    id: Aku adalah aku, kamu adalah kamu, dia adalah dia.
+  - zh: 我們是學生。
+    id: Kami pelajar.
+  - zh: 你們不是老師。
+    id: Kalian bukan guru.
+  - zh: 他們是老師，不是學生。
+    id: Mereka guru, bukan pelajar.
+  - zh: 你是先生，我是太太。
+    id: Kamu suami, aku istri.
+questions:
+  - type: mc
+    q: 他們 artinya…
+    options: [mereka, kami, kalian]
+    a: mereka
+  - type: tf
+    zh: true
+    q: 你們是老師。
+    a: false
