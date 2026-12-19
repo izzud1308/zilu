@@ -12,7 +12,7 @@ Last updated: 2026-12-19. This file is the hand-off point: read it first when re
 | 3 — Bab 5–8 + depth | 110 texts, full grammar module, exam mode, stroke writing, Dengar Saja, serial story | **Done** |
 | 4 — Extras | Only free features | Partly — see "Not done, by design" |
 | Audit | Content, function, UI/UX vs concept | **Done** (section "Audit") |
-| Deploy | GitHub Pages | **Blocked**: repository `izzud1308/zilu` does not exist yet and the connector cannot create it (HTTP 403). Workflow `.github/workflows/deploy.yml` is ready. |
+| Deploy | GitHub Pages | **Done** — https://izzud1308.github.io/zilu/ (GitHub Actions, deploys on every push to `main`) |
 
 ## What exists
 
@@ -47,6 +47,5 @@ Last updated: 2026-12-19. This file is the hand-off point: read it first when re
 - Third-tone sandhi is explained in Bab 0 but not marked in pinyin (same as the textbook).
 
 ## Next step
-1. Owner creates an empty public repository `izzud1308/zilu` (no README) and gives the Claude GitHub App access to it.
-2. Push: `git remote add origin https://github.com/izzud1308/zilu.git && git push -u origin main`.
-3. Repository Settings → Pages → Source: GitHub Actions. The workflow builds and deploys to `https://izzud1308.github.io/zilu/`.
+- Use the app for two weeks (concept gate for the MVP) and record problems; sentences flagged with "kalimat aneh" appear under Saya and in the exported JSON.
+- Future book (時代華語 2): add `content/books/shidai-2/` following `docs/CONTENT_GUIDE.md`.
