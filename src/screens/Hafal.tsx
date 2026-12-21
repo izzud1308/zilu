@@ -6,7 +6,7 @@ import { introduceWord, logError, progress, Rating, recordLookup, resolveErrors,
 import { speak, stopSpeech } from '../lib/speech';
 import { writingChars } from '../lib/session';
 import { useSettings, setSettings } from '../lib/settings';
-import { answerLabel, pinyinOptions, plainPy, soundAlikes, ALL_Q, applyPreset, Q_FOCUS, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
+import { ASK_LABEL, ASK_SHORT, type Ask, answerLabel, pinyinOptions, plainPy, soundAlikes, ALL_Q, applyPreset, Q_FOCUS, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
 import { answerDrill, currentId, drillDone, knowDrill, newDrill, reviewTooWeak, shuffleWith, skipDrill, stepIndex, wordsBefore, type DrillState } from '../lib/hafalCore';
 import type { Exercise } from '../lib/exercises';
 import type { SessionItem } from '../lib/session';
@@ -146,6 +146,7 @@ function DeckPage({ d }: { d: Deck }) {
         <p className="zl-eyebrow">{d.words.length} kata{d.zh ? ` · ` : ''}{d.zh && <span className="zl-zh">{d.zh}</span>}</p>
         <h1 className="display-m">{d.title}</h1>
       </header>
+      <AskToggle large />
       {d.ladder ? <Ladder d={d} /> : <FreeDeck d={d} />}
       <OptsPanel compact />
       <section className="zl-stack zl-gap-3">
@@ -271,6 +272,7 @@ function DrillView({ words: given, title, onDone, onExit }: { words: Word[]; tit
         await record(ex, r);
         setD(x => answerDrill(x, r.correct, Math.random, need));
       }} />
+      <AskToggle onChange={() => setTurn(t => t + 1)} />
       <Tools>
         <button className="zl-btn zl-btn--ghost zl-btn--sm" disabled={d.queue.length < 2} onClick={() => { setD(skipDrill); setTurn(t => t + 1); }} title="Kata pindah ke belakang, tidak dinilai"><SkipForward size={14} />Lewati</button>
         <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={async () => { const w = byId.get(id!)!; if (!progress().words.has(w.id)) await introduceWord(w, { writing: writingChars(w) }); await review(w.id, 'R', Rating.Good, { ex: 'hafal-known', correct: true }); setD(knowDrill); setTurn(t => t + 1); }} title="Kata ini dianggap hafal di putaran ini"><CheckCircle size={14} />Sudah tahu</button>
@@ -286,7 +288,8 @@ function SingleView({ words: given, title, retryWrong, onDone, onExit, skipAll }
   const [i, setI] = useState(0);
   const res = useRef<QuizResult>({ answered: 0, correct: 0, wrongIds: [], rightIds: [] });
   const cur = queue[i];
-  const ex = useMemo(() => (cur ? hafalExercise(cur.w, stageKind(cur.w, 'mix')) : null), [i, queue.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [turn, setTurn] = useState(0);
+  const ex = useMemo(() => (cur ? hafalExercise(cur.w, stageKind(cur.w, 'mix')) : null), [i, queue.length, turn]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!cur) onDone(res.current); }, [cur]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!ex || !cur) return null;
   const firstPass = words.length;
@@ -304,6 +307,7 @@ function SingleView({ words: given, title, retryWrong, onDone, onExit, skipAll }
         }
         setI(i + 1);
       }} />
+      <AskToggle onChange={() => setTurn(t => t + 1)} />
       <Tools>
         <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => setI(i + 1)} title="Tidak dinilai"><SkipForward size={14} />Lewati soal</button>
         {skipAll && <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => onDone(res.current)}>{skipAll}</button>}
@@ -539,7 +543,7 @@ function FlashRun({ d, words }: { d: Deck; words: Word[] }) {
   const c = content();
   const ex = c.sentences.find(s => s.tokens.some(t => t.w === w.id && !t.mo));
   const alike = lookalikes(w, 2).filter(x => [...x.f[0]].some(ch => w.f[0].includes(ch)) || c.phonetics.confusables.some(g => [...w.f[0]].some(ch => g.chars.includes(ch)) && [...x.f[0]].some(ch => g.chars.includes(ch))));
-  const front = st.cardDir === 'arti' ? <span className="display-m">{w.arti}</span>
+  const front = st.cardDir === 'arti' ? <><Py {...wordPy(w)} className="display-m" /><span className="title-l">{w.arti}</span></>
     : st.cardDir === 'audio' ? <button className="zl-playbig" onClick={(e) => { e.stopPropagation(); speak(w.f[0]); }} aria-label="Putar lagi"><Play size={36} weight="fill" /></button>
       : <Hz t={w.f[0]} s={w.fs[0]} className="zl-flash__zh" />;
   const onUp = () => {
@@ -556,7 +560,7 @@ function FlashRun({ d, words }: { d: Deck; words: Word[] }) {
       <Bar title={`${d.title} · kartu`} left={`${Math.min(i + 1, queue.length)} / ${queue.length}`} onExit={exit} />
       <div className="zl-progress zl-session__progress"><span style={{ width: `${(i / queue.length) * 100}%` }} /></div>
       <div className="zl-row-flex zl-gap-2 zl-wrap" style={{ justifyContent: 'space-between' }}>
-        <Seg label="Arah kartu" value={st.cardDir} onChange={(v) => { setHafal({ cardDir: v }); setFlipped(false); }} options={[{ value: 'kata', label: 'Kata → arti' }, { value: 'arti', label: 'Arti → kata' }, { value: 'audio', label: 'Suara → kata' }]} />
+        <Seg label="Arah kartu" value={st.cardDir} onChange={(v) => { setHafal({ cardDir: v }); setFlipped(false); }} options={[{ value: 'kata', label: 'Hanzi → arti & bunyi' }, { value: 'arti', label: 'Arti & bunyi → hanzi' }, { value: 'audio', label: 'Suara → hanzi' }]} />
         <button className={`zl-btn zl-btn--ghost zl-btn--sm zl-hf-star ${isStarred(w.id) ? 'is-on' : ''}`} onClick={() => toggleStar(w.id)} aria-pressed={isStarred(w.id)}><Star size={16} weight={isStarred(w.id) ? 'fill' : 'regular'} />{isStarred(w.id) ? 'Berbintang' : 'Bintangi'}</button>
       </div>
       <div
@@ -776,7 +780,7 @@ export function OptsPanel(_: { compact?: boolean }) {
     <section className="zl-panel zl-panel--pad zl-stack zl-gap-3 zl-hf-opts">
       <button className="zl-hf-opts__head" onClick={() => setOpen(x => !x)} aria-expanded={open}>
         <SlidersHorizontal size={18} /><span className="title-s">Atur cara belajar</span>
-        <span className="body-s zl-muted">{active ? active.label : 'Kustom'} · {st.size} kata/langkah · {o.focus === 'keduanya' ? 'arti + cara baca' : o.focus === 'arti' ? 'arti saja' : 'cara baca saja'} · {o.tones ? 'nada dinilai' : 'tanpa nada'}{set.noWriting ? ' · tanpa tulis' : ''} · benar {o.need}×</span>
+        <span className="body-s zl-muted">{ASK_SHORT[o.ask]}{o.ask === 'rinci' ? ` (${active ? active.label : 'kustom'})` : ''} · {st.size} kata/langkah · {o.focus === 'keduanya' ? 'arti + cara baca' : o.focus === 'arti' ? 'arti saja' : 'cara baca saja'} · {o.tones ? 'nada dinilai' : 'tanpa nada'}{set.noWriting ? ' · tanpa tulis' : ''} · benar {o.need}×</span>
         <span className="body-s zl-link zl-hf-opts__toggle">{open ? 'Tutup' : 'Ubah'}</span>
       </button>
       {open && (
@@ -818,4 +822,19 @@ export function OptsPanel(_: { compact?: boolean }) {
 
 function Opt({ label, children }: { label: string; children: ReactNode }) {
   return <div className="zl-hf-opt"><span className="body-s zl-muted">{label}</span>{children}</div>;
+}
+
+// ================================================================ question direction (Quizlet-style)
+const ASK_ORDER: Ask[] = ['campur', 'hanzi', 'def', 'rinci'];
+
+/** Switch between "hanzi → arti & bunyi", "arti & bunyi → hanzi", both, or the detailed settings. Usable mid-quiz. */
+function AskToggle({ large, onChange }: { large?: boolean; onChange?: () => void }) {
+  const st = useHafal();
+  return (
+    <div className={`zl-hf-ask ${large ? 'is-large' : ''}`}>
+      <span className="body-s zl-muted">Arah soal</span>
+      <Seg label="Arah soal" value={st.opts.ask} onChange={(v) => { setOpts({ ask: v }); onChange?.(); }} options={ASK_ORDER.map(a => ({ value: a, label: large ? ASK_LABEL[a] : ASK_SHORT[a] }))} />
+      {large && <span className="body-s zl-faint">{st.opts.ask === 'campur' ? 'Kenali dulu (hanzi → arti & bunyi), lalu ingat (arti & bunyi → hanzi).' : st.opts.ask === 'rinci' ? 'Memakai jenis soal di “Atur cara belajar”.' : 'Semua soal satu arah.'}</span>}
+    </div>
+  );
 }

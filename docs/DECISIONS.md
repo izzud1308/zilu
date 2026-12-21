@@ -76,3 +76,6 @@ The no-writing switch lives in Settings (shared with the Hafal panel) because ty
 
 ## D20 — Reading shown with meaning (2026-12-21)
 The user asked that memorisation not test meaning alone. Meaning options now show "pinyin — arti" by default, and a "Yang diuji" switch lets a round test meaning, reading, or both. "Cara baca → kata" records on the hanzi trace (P); toneless reading questions record on the sound trace (A).
+
+## D21 — Card direction like a Quizlet test (2026-12-21)
+The user wanted the two-sided card format they know: hanzi on one side, reading + meaning on the other, with the question direction switchable by a toggle. "Campur dua arah" is the default; the earlier fine-grained question types remain under "Rinci". Existing saved options are moved to "Campur" once.

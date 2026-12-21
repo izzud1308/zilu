@@ -39,15 +39,21 @@ export type HafalOpts = {
   reviewN: 5 | 10 | 15;
   order: 'buku' | 'acak';
   show: 'arti' | 'baca'; // answer options: meaning only, or pinyin + meaning
+  ask: Ask; // question direction, Quizlet-test style; 'rinci' = the detailed question-type settings
 };
-export const DEFAULT_OPTS: HafalOpts = { tones: true, focus: 'keduanya', kinds: ['meaning-choice', 'word-choice', 'pinyin-choice', 'sound-choice', 'pinyin-type', 'listen-choice'], need: 2, intro: 'baru', strokes: true, review: true, reviewN: 10, order: 'buku', show: 'baca' };
+
+/** Two sides of a card: the hanzi, and its definition (reading + meaning). */
+export type Ask = 'campur' | 'hanzi' | 'def' | 'rinci';
+export const ASK_LABEL: Record<Ask, string> = { campur: 'Campur dua arah', hanzi: 'Hanzi → arti & bunyi', def: 'Arti & bunyi → hanzi', rinci: 'Rinci (pilih jenis soal)' };
+export const ASK_SHORT: Record<Ask, string> = { campur: 'Campur', hanzi: 'Hanzi → arti & bunyi', def: 'Arti & bunyi → hanzi', rinci: 'Rinci' };
+export const DEFAULT_OPTS: HafalOpts = { tones: true, focus: 'keduanya', kinds: ['meaning-choice', 'word-choice', 'pinyin-choice', 'sound-choice', 'pinyin-type', 'listen-choice'], need: 2, intro: 'baru', strokes: true, review: true, reviewN: 10, order: 'buku', show: 'baca', ask: 'campur' };
 
 export const PRESETS: { id: string; label: string; what: string; opts: Partial<HafalOpts>; noWriting?: boolean }[] = [
-  { id: 'lengkap', label: 'Lengkap', what: 'Semua soal, nada dinilai, benar 2×', opts: { ...DEFAULT_OPTS }, noWriting: false },
+  { id: 'lengkap', label: 'Semua jenis soal', what: 'Pinyin, dengar, ketik, nada dinilai, benar 2×', opts: { ...DEFAULT_OPTS, ask: 'rinci' }, noWriting: false },
   { id: 'tanpa-tulis', label: 'Tanpa tulis', what: 'Tanpa mengetik atau menulis; cukup pilih', opts: { strokes: false }, noWriting: true },
-  { id: 'tanpa-nada', label: 'Tanpa nada', what: 'Arti + cara baca, nada tidak dinilai', opts: { ...DEFAULT_OPTS, tones: false } },
-  { id: 'arti', label: 'Arti saja', what: 'Hanzi ↔ arti', opts: { ...DEFAULT_OPTS, focus: 'arti', show: 'arti', kinds: [...DEFAULT_OPTS.kinds, 'meaning-type'] } },
-  { id: 'bunyi', label: 'Cara baca saja', what: 'Hanzi ↔ pinyin dan suara', opts: { ...DEFAULT_OPTS, focus: 'bunyi' } },
+  { id: 'tanpa-nada', label: 'Tanpa nada', what: 'Arti + cara baca, nada tidak dinilai', opts: { ...DEFAULT_OPTS, tones: false, ask: 'rinci' } },
+  { id: 'arti', label: 'Arti saja', what: 'Hanzi ↔ arti', opts: { ...DEFAULT_OPTS, ask: 'rinci', focus: 'arti', show: 'arti', kinds: [...DEFAULT_OPTS.kinds, 'meaning-type'] } },
+  { id: 'bunyi', label: 'Cara baca saja', what: 'Hanzi ↔ pinyin dan suara', opts: { ...DEFAULT_OPTS, ask: 'rinci', focus: 'bunyi' } },
   { id: 'cepat', label: 'Ulang cepat', what: 'Benar 1×, tanpa kenalan dan ulang acak', opts: { need: 1, intro: 'lewati', strokes: false, review: false } },
 ];
 export function presetActive(o: HafalOpts, p: Partial<HafalOpts>, noWriting?: boolean) {
@@ -75,6 +81,7 @@ export async function initHafal() {
     const row = await db.kv.get('hafal');
     const v = (row?.value as Partial<HafalState>) ?? {};
     const o = { ...DEFAULT_OPTS, ...(v.opts ?? {}) };
+    if (v.opts && !('ask' in v.opts)) o.ask = 'campur';
     // options saved before "cara baca" questions existed: switch the new question type on
     if (v.opts && !('focus' in v.opts) && !o.kinds.includes('sound-choice')) o.kinds = [...o.kinds, 'sound-choice', ...(o.kinds.includes('pinyin-choice') ? [] : ['pinyin-choice' as QKind])];
     state = { ...DEFAULT, ...v, opts: o };
@@ -263,8 +270,8 @@ export function hafalExercise(w: Word, kind: ExKind): Exercise {
   const base = { itemId: w.id, word: w, trace: TRACE_OF[kind] ?? 'R' } as const;
   switch (kind) {
     case 'meaning-type': return { ...base, key: k(`mt:${w.id}`), kind, answer: w.arti };
-    case 'meaning-choice': return { ...base, key: k(`mc:${w.id}`), kind, options: shuffleWith([answerLabel(w), ...lookalikes(w).map(x => answerLabel(x))]), answer: answerLabel(w) };
-    case 'word-choice': return { ...base, key: k(`wc:${w.id}`), kind, options: shuffleWith([w.f[0], ...lookalikes(w).map(x => x.f[0])]), answer: w.f[0] };
+    case 'meaning-choice': { const show = state.opts.ask === 'rinci' ? state.opts.show : 'baca'; return { ...base, key: k(`mc:${w.id}`), kind, options: shuffleWith([answerLabel(w, show), ...lookalikes(w).map(x => answerLabel(x, show))]), answer: answerLabel(w, show) }; }
+    case 'word-choice': return { ...base, key: k(`wc:${w.id}`), kind, options: shuffleWith([w.f[0], ...lookalikes(w).map(x => x.f[0])]), answer: w.f[0], prompt: state.opts.ask === 'rinci' ? undefined : 'def' };
     case 'listen-choice': return { ...base, key: k(`lc:${w.id}`), kind, options: shuffleWith([w.f[0], ...lookalikes(w).map(x => x.f[0])]), answer: w.f[0] };
     case 'pinyin-choice': return state.opts.tones
       ? { ...base, key: k(`pc:${w.id}`), kind, options: pinyinOptions(w), answer: w.ps[0].join('') }
@@ -284,6 +291,10 @@ export const TYPED_Q: QKind[] = ['pinyin-type', 'meaning-type'];
 
 export function stageKind(w: Word, stage: 0 | 1 | 'mix'): ExKind {
   const o = state.opts;
+  // card-direction modes: hanzi ↔ definition (reading + meaning), like a Quizlet test
+  if (o.ask === 'hanzi') return 'meaning-choice';
+  if (o.ask === 'def') return 'word-choice';
+  if (o.ask === 'campur') return stage === 0 ? 'meaning-choice' : stage === 1 ? 'word-choice' : Math.random() < 0.5 ? 'meaning-choice' : 'word-choice';
   const on = (q: QKind) => o.kinds.includes(q) && (o.focus === 'keduanya' || Q_FOCUS[q] === o.focus) && (q !== 'listen-choice' || audioOk()) && !(getSettings().noWriting && TYPED_Q.includes(q));
   const weights: Record<0 | 1 | 'mix', [QKind, number][]> = {
     0: [['meaning-choice', 5], ['pinyin-choice', 3], ['listen-choice', 2]],

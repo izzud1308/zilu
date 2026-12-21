@@ -122,3 +122,9 @@ a.zl-btn.is-disabled { pointer-events: none; background: var(--ink-100); color: 
 .zl-hf-sprint__label { display: inline-flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
 .zl-hf-tile__label { display: inline-flex; flex-direction: column; gap: 2px; align-items: center; }
 .zl-hf-tile__label .zl-choice__py { margin: 0; }
+
+/* question direction toggle */
+.zl-hf-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; justify-content: center; margin-top: var(--space-2); }
+.zl-hf-ask.is-large { justify-content: flex-start; margin-top: 0; }
+.zl-hf-ask .zl-seg { flex-wrap: wrap; max-width: 100%; }
+.zl-hf-ask.is-large > .zl-faint { flex-basis: 100%; }

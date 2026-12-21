@@ -50,7 +50,7 @@ export function ExerciseView({ item, onNext, overridesLeft }: { item: SessionIte
   };
   return (
     <div className={`zl-ex ${fb ? (fb.result.correct ? 'is-ok' : 'is-bad') : ''}`}>
-      <p className="zl-ex__kind zl-eyebrow">{ex.lenientTone && ex.kind === 'pinyin-type' ? 'Hanzi → pinyin (tanpa nada)' : ex.lenientTone && ex.kind === 'pinyin-choice' ? 'Hanzi → cara baca' : EX_LABEL[ex.kind]}{ex.word && ex.word.lesson !== 'W' ? ` · Bab ${ex.word.lesson}` : ex.grammar ? ` · Bab ${ex.grammar.lesson}` : ''}</p>
+      <p className="zl-ex__kind zl-eyebrow">{ex.prompt === 'def' ? 'Arti & bunyi → hanzi' : ex.kind === 'meaning-choice' && typeof ex.answer === 'string' && ex.answer.includes(' — ') ? 'Hanzi → arti & bunyi' : ex.lenientTone && ex.kind === 'pinyin-type' ? 'Hanzi → pinyin (tanpa nada)' : ex.lenientTone && ex.kind === 'pinyin-choice' ? 'Hanzi → cara baca' : EX_LABEL[ex.kind]}{ex.word && ex.word.lesson !== 'W' ? ` · Bab ${ex.word.lesson}` : ex.grammar ? ` · Bab ${ex.grammar.lesson}` : ''}</p>
       <Body ex={ex} done={!!fb} finish={finish} />
       {fb && <FeedbackPanel fb={fb} overridesLeft={TYPED.has(ex.kind) ? overridesLeft : 0} onNext={(override) => onNext(override ? { ...fb.result, correct: true, rating: Rating.Good, overridden: true, errorKind: undefined } : fb.result)} />}
     </div>
@@ -203,8 +203,10 @@ function WordChoice({ ex, done, finish }: P) {
   const [picked, setPicked] = useState<string | null>(null);
   return (
     <>
-      <div className="zl-ex__prompt zl-ex__prompt--text"><p className="display-m">{w.arti}</p></div>
-      <p className="zl-ex__q">Kata yang mana? Perhatikan hanzi yang mirip.</p>
+      {ex.prompt === 'def'
+        ? <div className="zl-ex__prompt zl-ex__prompt--text"><Py {...wordPy(w)} className="display-m" /><p className="title-l">{w.arti}</p></div>
+        : <div className="zl-ex__prompt zl-ex__prompt--text"><p className="display-m">{w.arti}</p></div>}
+      <p className="zl-ex__q">{ex.prompt === 'def' ? 'Hanzinya yang mana?' : 'Kata yang mana? Perhatikan hanzi yang mirip.'}</p>
       <Choices options={ex.options!} done={done} answer={w.f[0]} picked={picked} render={(o) => <Hz t={o} className="zl-choice__zh" />} onPick={(o) => {
         setPicked(o);
         const other = content().byForm.get(o)?.[0];
