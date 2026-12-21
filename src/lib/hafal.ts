@@ -17,6 +17,7 @@ export type BabState = {
   reviewDue: boolean; // a random review is waiting before the next step
   wrong: string[]; // word ids answered wrong recently in this deck (cleared when answered right)
   exam?: { last: number; best: number; at: number };
+  checks?: Record<string, { last: number; best: number; at: number }>; // group tests by steps key ("0-2")
 };
 export type QKind = 'meaning-choice' | 'word-choice' | 'pinyin-choice' | 'sound-choice' | 'pinyin-type' | 'meaning-type' | 'listen-choice';
 export type Focus = 'arti' | 'bunyi' | 'keduanya';
@@ -39,6 +40,7 @@ export type HafalOpts = {
   reviewN: 5 | 10 | 15;
   order: 'buku' | 'acak';
   show: 'arti' | 'baca'; // answer options: meaning only, or pinyin + meaning
+  checkEvery: 0 | 2 | 3 | 4; // combined test after every N steps (0 = off)
   ask: Ask; // question direction, Quizlet-test style; 'rinci' = the detailed question-type settings
 };
 
@@ -46,7 +48,7 @@ export type HafalOpts = {
 export type Ask = 'campur' | 'hanzi' | 'def' | 'rinci';
 export const ASK_LABEL: Record<Ask, string> = { campur: 'Campur dua arah', hanzi: 'Hanzi → arti & bunyi', def: 'Arti & bunyi → hanzi', rinci: 'Rinci (pilih jenis soal)' };
 export const ASK_SHORT: Record<Ask, string> = { campur: 'Campur', hanzi: 'Hanzi → arti & bunyi', def: 'Arti & bunyi → hanzi', rinci: 'Rinci' };
-export const DEFAULT_OPTS: HafalOpts = { tones: true, focus: 'keduanya', kinds: ['meaning-choice', 'word-choice', 'pinyin-choice', 'sound-choice', 'pinyin-type', 'listen-choice'], need: 2, intro: 'baru', strokes: true, review: true, reviewN: 10, order: 'buku', show: 'baca', ask: 'campur' };
+export const DEFAULT_OPTS: HafalOpts = { tones: true, focus: 'keduanya', kinds: ['meaning-choice', 'word-choice', 'pinyin-choice', 'sound-choice', 'pinyin-type', 'listen-choice'], need: 2, intro: 'baru', strokes: true, review: true, reviewN: 10, order: 'buku', show: 'baca', ask: 'campur', checkEvery: 3 };
 
 export const PRESETS: { id: string; label: string; what: string; opts: Partial<HafalOpts>; noWriting?: boolean }[] = [
   { id: 'lengkap', label: 'Semua jenis soal', what: 'Pinyin, dengar, ketik, nada dinilai, benar 2×', opts: { ...DEFAULT_OPTS, ask: 'rinci' }, noWriting: false },
@@ -105,6 +107,14 @@ export function setBab(deck: string, patch: Partial<BabState>) {
   save({ ...state, bab: { ...state.bab, [deck]: { ...babState(deck), ...patch } }, last: { deck, at: Date.now() } });
 }
 export const setHafal = (patch: Partial<HafalState>) => save({ ...state, ...patch });
+/** Save the score of a test over several steps; returns the stored record. */
+export function saveCheck(deck: string, key: string, score: number) {
+  const b = babState(deck);
+  const prev = b.checks?.[key];
+  const rec = { last: score, best: Math.max(score, prev?.best ?? 0), at: Date.now() };
+  setBab(deck, { checks: { ...(b.checks ?? {}), [key]: rec } });
+  return rec;
+}
 export const setOpts = (patch: Partial<HafalOpts>) => save({ ...state, opts: { ...state.opts, ...patch } });
 export const opts = () => state.opts;
 

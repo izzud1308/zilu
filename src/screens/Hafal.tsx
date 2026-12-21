@@ -6,8 +6,8 @@ import { introduceWord, logError, progress, Rating, recordLookup, resolveErrors,
 import { speak, stopSpeech } from '../lib/speech';
 import { writingChars } from '../lib/session';
 import { useSettings, setSettings } from '../lib/settings';
-import { ASK_LABEL, ASK_SHORT, type Ask, answerLabel, pinyinOptions, plainPy, soundAlikes, ALL_Q, applyPreset, Q_FOCUS, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
-import { answerDrill, currentId, drillDone, knowDrill, newDrill, reviewTooWeak, shuffleWith, skipDrill, stepIndex, wordsBefore, type DrillState } from '../lib/hafalCore';
+import { saveCheck, ASK_LABEL, ASK_SHORT, type Ask, answerLabel, pinyinOptions, plainPy, soundAlikes, ALL_Q, applyPreset, Q_FOCUS, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
+import { answerDrill, checkGroups, currentId, drillDone, groupEndingAt, knowDrill, newDrill, parseSteps, reviewTooWeak, shuffleWith, skipDrill, stepIndex, stepsKey, wordsBefore, type DrillState } from '../lib/hafalCore';
 import type { Exercise } from '../lib/exercises';
 import type { SessionItem } from '../lib/session';
 import type { Word } from '../lib/types';
@@ -22,12 +22,14 @@ export function Hafal({ deck, mode, query }: { deck?: string; mode?: string; que
   const d = getDeck(deck);
   if (!d.words.length) return <div className="zl-page zl-page--narrow"><BackLink to="/hafal" label="Hafal" /><Empty icon={<Cards size={20} />} title={d.id === 'bintang' ? 'Belum ada kata berbintang.' : d.id === 'lemah' ? 'Belum ada kata lemah.' : 'Dek ini kosong.'}>{d.id === 'bintang' ? 'Tandai bintang pada kartu kata atau di mode Kartu.' : d.id === 'lemah' ? 'Kata yang sering salah atau hampir lupa akan muncul di sini.' : null}</Empty></div>;
   const ids = query.get('ids')?.split(',').filter(Boolean);
-  const words = ids ? ids.map(id => content().wordById.get(id)!).filter(Boolean) : d.words;
+  const stepsQ = query.get('steps');
+  const stepSel = stepsQ && d.ladder ? parseSteps(stepsQ).filter(i => i < getSteps(d).length) : null;
+  const words = ids ? ids.map(id => content().wordById.get(id)!).filter(Boolean) : stepSel?.length ? stepSel.flatMap(i => getSteps(d)[i]) : d.words;
   switch (mode) {
     case 'belajar': return <StepRun key={deck} d={d} />;
     case 'langkah': return <RepeatStep key={query.toString()} d={d} step={Number(query.get('n') ?? 0)} />;
     case 'kuis': return <FreeDrill key={query.toString()} d={d} words={words} />;
-    case 'ujian': return <ExamRun key={query.toString()} d={d} words={words} />;
+    case 'ujian': return <ExamRun key={query.toString()} d={d} words={words} check={stepSel?.length ? stepsKey(stepSel) : undefined} />;
     case 'kartu': return <FlashRun key={query.toString()} d={d} words={words} />;
     case 'cocok': return <MatchRun key={query.toString()} d={d} words={words} />;
     case 'sprint': return <SprintRun key={query.toString()} d={d} words={words} />;
@@ -148,6 +150,7 @@ function DeckPage({ d }: { d: Deck }) {
       </header>
       <AskToggle large />
       {d.ladder ? <Ladder d={d} /> : <FreeDeck d={d} />}
+      {d.ladder && <StepPicker d={d} />}
       <OptsPanel compact />
       <section className="zl-stack zl-gap-3">
         <div className="zl-section-title"><h2>Mode lain</h2></div>
@@ -173,6 +176,7 @@ function Ladder({ d }: { d: Deck }) {
   const lens = st.map(s => s.length);
   const cur = stepIndex(lens, b.learned);
   const finished = cur >= st.length;
+  const groups = checkGroups(st.length, getOpts().checkEvery);
   const cta = finished ? { href: deckHref(d.id, 'ujian'), label: b.exam ? 'Ujian bab lagi' : 'Ujian bab' }
     : { href: deckHref(d.id, 'belajar'), label: b.reviewDue && getOpts().review ? `Ulang acak, lalu langkah ${cur + 1}` : b.learned === 0 ? 'Mulai langkah 1' : `Lanjut langkah ${cur + 1}` };
   return (
@@ -184,15 +188,25 @@ function Ladder({ d }: { d: Deck }) {
       <ol className="zl-hf-ladder">
         {st.map((words, i) => {
           const state = i < cur ? 'done' : i === cur ? 'now' : 'later';
+          const g = groupEndingAt(groups, i);
+          const gKey = g ? stepsKey(Array.from({ length: g[1] - g[0] + 1 }, (_, k) => g[0] + k)) : '';
+          const gRec = g ? b.checks?.[gKey] : undefined;
           return (
             <li key={i} className={`zl-hf-step is-${state}`}>
-              {i > 0 && <span className="zl-hf-step__review body-s">{i < cur || (i === cur && !b.reviewDue) ? <><Check size={12} />ulang acak</> : <><Shuffle size={12} />ulang acak</>}</span>}
+              {i > 0 && getOpts().review && !groupEndingAt(groups, i - 1) && <span className="zl-hf-step__review body-s">{i < cur || (i === cur && !b.reviewDue) ? <><Check size={12} />ulang acak</> : <><Shuffle size={12} />ulang acak</>}</span>}
               <div className="zl-hf-step__row">
                 <span className="zl-hf-step__num">{state === 'done' ? <Check size={14} weight="bold" /> : i + 1}</span>
                 <span className="zl-hf-step__words"><Hz t={words.map(w => w.f[0]).join('・')} /></span>
                 {state === 'done' && <a className="zl-btn zl-btn--ghost zl-btn--sm" href={deckHref(d.id, 'langkah', `n=${i}`)}>Ulangi</a>}
                 {state === 'later' && <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => { setBab(d.id, { learned: wordsBefore(lens, i), reviewDue: false }); go(`/hafal/${d.id}/belajar`); }}>Lompat ke sini</button>}
               </div>
+              {g && (
+                <div className={`zl-hf-check ${i < cur ? 'is-open' : ''}`}>
+                  <Exam size={14} /><span className="body-s">Tes langkah {stepsLabel(gKey)} · {g ? st.slice(g[0], g[1] + 1).flat().length : 0} kata</span>
+                  {gRec && <span className={`zl-badge zl-num ${gRec.last >= 0.9 ? 'zl-badge--ok' : ''}`}>terakhir {pct(gRec.last)}</span>}
+                  {i < cur && <a className="zl-btn zl-btn--ghost zl-btn--sm" href={deckHref(d.id, 'ujian', `steps=${gKey}`)}>{gRec ? 'Tes lagi' : 'Tes'}</a>}
+                </div>
+              )}
             </li>
           );
         })}
@@ -335,7 +349,7 @@ function IntroView({ words, title, onDone, onExit }: { words: Word[]; title: Rea
 }
 
 // ================================================================ Hafal Bertahap
-type Phase = { kind: 'review'; words: Word[] } | { kind: 'weak'; r: QuizResult } | { kind: 'intro'; step: number } | { kind: 'drill'; step: number } | { kind: 'stepdone'; step: number; r: QuizResult } | { kind: 'fix'; words: Word[] };
+type Phase = { kind: 'review'; words: Word[] } | { kind: 'weak'; r: QuizResult } | { kind: 'intro'; step: number } | { kind: 'drill'; step: number } | { kind: 'stepdone'; step: number; r: QuizResult; check?: { key: string; r: QuizResult } } | { kind: 'fix'; words: Word[] } | { kind: 'check'; step: number; from: number; r: QuizResult };
 
 function StepRun({ d }: { d: Deck }) {
   const st = getSteps(d);
@@ -385,8 +399,18 @@ function StepRun({ d }: { d: Deck }) {
     const last = ph.step + 1 >= st.length;
     setBab(d.id, { learned: Math.max(babState(d.id).learned, learned), reviewDue: !last && getOpts().review });
     noteWrong(d.id, r.wrongIds, r.rightIds);
-    setPh({ kind: 'stepdone', step: ph.step, r });
+    const g = getOpts().checkEvery ? groupEndingAt(checkGroups(st.length, getOpts().checkEvery), ph.step) : undefined;
+    setPh(g ? { kind: 'check', step: ph.step, from: g[0], r } : { kind: 'stepdone', step: ph.step, r });
   }} />;
+  if (ph.kind === 'check') {
+    const key = stepsKey(Array.from({ length: ph.step - ph.from + 1 }, (_, i) => ph.from + i));
+    return <CheckRun key={key} words={st.slice(ph.from, ph.step + 1).flat()} title={`${d.title} · tes langkah ${stepsLabel(key)}`} onExit={exit} onDone={(x) => {
+      saveCheck(d.id, key, x.answered ? x.correct / x.answered : 0);
+      noteWrong(d.id, x.wrongIds, x.rightIds);
+      setBab(d.id, { reviewDue: false }); // the group test already covered the review
+      setPh({ kind: 'stepdone', step: ph.step, r: ph.r, check: { key, r: x } });
+    }} />;
+  }
 
   // stepdone
   const last = ph.step + 1 >= st.length;
@@ -399,19 +423,25 @@ function StepRun({ d }: { d: Deck }) {
       <ul className="zl-summary__lines">
         <li><span className="zl-eyebrow">Hafal di langkah ini</span><span className="zl-hf-wordline">{words.map(w => <Hz key={w.id} t={w.f[0]} className="zl-summary__ink" />)}</span></li>
         {ph.r.wrongIds.length > 0 && <li><span className="zl-eyebrow">Sempat salah</span><span className="zl-hf-wordline">{ph.r.wrongIds.map(id => content().wordById.get(id)!).filter(Boolean).map(w => <StarWord key={w.id} w={w} />)}</span></li>}
+        {ph.check && <li><span className="zl-eyebrow">Tes langkah {stepsLabel(ph.check.key)}</span><span className="zl-num">{ph.check.r.correct}/{ph.check.r.answered} benar ({pct(ph.check.r.answered ? ph.check.r.correct / ph.check.r.answered : 0)}){ph.check.r.wrongIds.length ? ' · kata yang salah masuk Kata lemahku' : ' · semua benar'}</span></li>}
         <li><span className="zl-eyebrow">Progres bab</span><span className="zl-num">{learnedNow}/{d.words.length} kata · <Dots d={d} /></span></li>
       </ul>
       <div className="zl-row-flex zl-gap-2 zl-wrap">
         {last
           ? <a className="zl-btn zl-btn--primary zl-btn--lg" href={deckHref(d.id, 'ujian')} autoFocus>Ujian bab ({d.words.length} kata)<ArrowRight size={16} /></a>
-          : getOpts().review
+          : getOpts().review && !ph.check
             ? <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh({ kind: 'review', words: reviewSet(d, d.words.slice(0, babState(d.id).learned), getOpts().reviewN) })}>Ulang acak, lalu langkah {ph.step + 2}<ArrowRight size={16} /></button>
             : <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh(introOrDrill(ph.step + 1))}>Lanjut langkah {ph.step + 2}<ArrowRight size={16} /></button>}
         <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id)}>Selesai dulu</a>
       </div>
-      {!last && getOpts().review && <p className="body-s zl-faint">Kalau berhenti sekarang, ulang acak menunggu saat kamu kembali.</p>}
+      {!last && getOpts().review && !ph.check && <p className="body-s zl-faint">Kalau berhenti sekarang, ulang acak menunggu saat kamu kembali.</p>}
     </div>
   );
+}
+
+function CheckRun({ words, title, onDone, onExit }: { words: Word[]; title: string; onDone: (r: QuizResult) => void; onExit: () => void }) {
+  const [order] = useState(() => shuffleWith(words));
+  return <SingleView words={order} retryWrong title={title} onExit={onExit} onDone={onDone} skipAll="Lewati tes ini" />;
 }
 
 function StarWord({ w }: { w: Word }) {
@@ -440,18 +470,25 @@ function FreeDrill({ d, words }: { d: Deck; words: Word[] }) {
   return <QuizSummary title="Kuis selesai" r={r} d={d} extra={more ? <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => { setR(null); setRound(round + 1); }}>10 kata berikutnya<ArrowRight size={16} /></button> : undefined} />;
 }
 
-function ExamRun({ d, words }: { d: Deck; words: Word[] }) {
+function ExamRun({ d, words, check }: { d: Deck; words: Word[]; check?: string }) {
   const [order] = useState(() => shuffleWith(words)); // frozen: the deck list is rebuilt on every progress update
   const [r, setR] = useState<QuizResult | null>(null);
   const exit = () => { stopSpeech(); go(`/hafal/${d.id}`); };
-  if (!r) return <SingleView words={order} retryWrong={false} title={`${d.title} · ujian`} onExit={exit} onDone={(x) => {
+  const title = check ? `${d.title} · tes langkah ${stepsLabel(check)}` : `${d.title} · ujian`;
+  if (!r) return <SingleView words={order} retryWrong={false} title={title} onExit={exit} onDone={(x) => {
     const score = x.answered ? x.correct / x.answered : 0;
-    if (x.answered === words.length) { const b = babState(d.id); setBab(d.id, { exam: { last: score, best: Math.max(score, b.exam?.best ?? 0), at: Date.now() } }); }
+    if (x.answered === words.length) {
+      if (check) saveCheck(d.id, check, score);
+      else { const b = babState(d.id); setBab(d.id, { exam: { last: score, best: Math.max(score, b.exam?.best ?? 0), at: Date.now() } }); }
+    }
     noteWrong(d.id, x.wrongIds, x.rightIds);
     setR(x);
   }} />;
-  return <QuizSummary title="Hasil ujian" r={r} d={d} exam />;
+  return <QuizSummary title={check ? `Hasil tes langkah ${stepsLabel(check)}` : 'Hasil ujian'} r={r} d={d} exam />;
 }
+
+/** "0-2" → "1–3", "0,3" → "1, 4" (steps are shown 1-based). */
+const stepsLabel = (key: string) => (/^\d+-\d+$/.test(key) ? key.split('-').map(n => Number(n) + 1).join('–') : parseSteps(key).map(n => n + 1).join(', '));
 
 function QuizSummary({ title, r, d, exam, extra }: { title: string; r: QuizResult; d: Deck; exam?: boolean; extra?: ReactNode }) {
   const c = content();
@@ -802,6 +839,7 @@ export function OptsPanel(_: { compact?: boolean }) {
             <Opt label="Kenalan kata"><Seg label="Kenalan kata" value={o.intro} onChange={(v) => setOpts({ intro: v })} options={[{ value: 'selalu', label: 'Selalu' }, { value: 'baru', label: 'Kata baru' }, { value: 'lewati', label: 'Lewati' }]} /></Opt>
             <Opt label="Cara tulis di kenalan"><Seg label="Cara tulis" value={o.strokes ? 'on' : 'off'} onChange={(v) => setOpts({ strokes: v === 'on' })} options={[{ value: 'on', label: 'Tampil' }, { value: 'off', label: 'Sembunyi' }]} /></Opt>
             <Opt label="Ulang acak antarlangkah"><Seg label="Ulang acak" value={o.review ? o.reviewN : 0} onChange={(v) => setOpts(v === 0 ? { review: false } : { review: true, reviewN: v as 5 | 10 | 15 })} options={[{ value: 0, label: 'Tidak' }, { value: 5, label: '5' }, { value: 10, label: '10' }, { value: 15, label: '15' }]} /></Opt>
+            <Opt label="Tes gabungan tiap"><Seg label="Tes gabungan tiap" value={o.checkEvery} onChange={(v) => setOpts({ checkEvery: v })} options={[{ value: 0, label: 'Tidak' }, { value: 2, label: '2 langkah' }, { value: 3, label: '3 langkah' }, { value: 4, label: '4 langkah' }]} /></Opt>
             <Opt label="Urutan kata"><Seg label="Urutan kata" value={o.order} onChange={(v) => { setOpts({ order: v }); toast(v === 'acak' ? 'Kata diacak (urutan acaknya tetap sama setiap kali).' : 'Kata mengikuti urutan buku.'); }} options={[{ value: 'buku', label: 'Urutan buku' }, { value: 'acak', label: 'Acak' }]} /></Opt>
           </div>
           <div className="zl-stack zl-gap-2">
@@ -836,5 +874,27 @@ function AskToggle({ large, onChange }: { large?: boolean; onChange?: () => void
       <Seg label="Arah soal" value={st.opts.ask} onChange={(v) => { setOpts({ ask: v }); onChange?.(); }} options={ASK_ORDER.map(a => ({ value: a, label: large ? ASK_LABEL[a] : ASK_SHORT[a] }))} />
       {large && <span className="body-s zl-faint">{st.opts.ask === 'campur' ? 'Kenali dulu (hanzi → arti & bunyi), lalu ingat (arti & bunyi → hanzi).' : st.opts.ask === 'rinci' ? 'Memakai jenis soal di “Atur cara belajar”.' : 'Semua soal satu arah.'}</span>}
     </div>
+  );
+}
+
+// ================================================================ test any steps
+function StepPicker({ d }: { d: Deck }) {
+  const st = getSteps(d);
+  const cur = stepIndex(st.map(x => x.length), babState(d.id).learned);
+  const [sel, setSel] = useState<number[]>(() => (cur > 0 ? Array.from({ length: Math.min(cur, 3) }, (_, i) => cur - Math.min(cur, 3) + i) : []));
+  const n = sel.reduce((a, i) => a + (st[i]?.length ?? 0), 0);
+  const toggle = (i: number) => setSel(x => (x.includes(i) ? x.filter(y => y !== i) : [...x, i]));
+  return (
+    <section className="zl-panel zl-panel--pad zl-stack zl-gap-3">
+      <div className="zl-section-title" style={{ margin: 0 }}><h2>Tes beberapa langkah</h2><span className="body-s zl-faint">pilih langkah yang mau dites bersama</span></div>
+      <div className="zl-row-flex zl-gap-1 zl-wrap">
+        {st.map((ws, i) => <button key={i} className={`zl-chip ${sel.includes(i) ? 'is-active' : ''}`} aria-pressed={sel.includes(i)} onClick={() => toggle(i)} title={ws.map(w => w.f[0]).join('・')}>{sel.includes(i) && <Check size={12} weight="bold" />}Langkah {i + 1}{i < cur ? '' : ' (belum)'}</button>)}
+      </div>
+      <div className="zl-row-flex zl-gap-2 zl-wrap">
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => setSel(Array.from({ length: cur }, (_, i) => i))} disabled={!cur}>Semua yang sudah</button>
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => setSel([])} disabled={!sel.length}>Kosongkan</button>
+        <a className={`zl-btn zl-btn--primary ${sel.length ? '' : 'is-disabled'}`} aria-disabled={!sel.length} href={sel.length ? deckHref(d.id, 'ujian', `steps=${stepsKey(sel)}`) : undefined}>Tes {n} kata<ArrowRight size={16} /></a>
+      </div>
+    </section>
   );
 }

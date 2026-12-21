@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { chunk, stepIndex, wordsBefore, newDrill, answerDrill, drillDone, currentId, pickReview, reviewTooWeak, toneVariants, seeded, skipDrill, knowDrill } from '../src/lib/hafalCore';
+import { chunk, stepIndex, wordsBefore, newDrill, answerDrill, drillDone, currentId, pickReview, reviewTooWeak, toneVariants, seeded, skipDrill, knowDrill, checkGroups, groupEndingAt, stepsKey, parseSteps } from '../src/lib/hafalCore';
 import { comparePinyin } from '../src/lib/pinyin';
 
 describe('chunk', () => {
@@ -115,5 +115,31 @@ describe('flexible drill', () => {
     expect(c.tones).toBe(false);
     expect(comparePinyin('mai', ['mǎi']).letters).toBe(true);
     expect(comparePinyin('mei', ['mǎi']).letters).toBe(false);
+  });
+});
+
+describe('group tests every N steps', () => {
+  it('groups steps and merges a single leftover step', () => {
+    expect(checkGroups(6, 3)).toEqual([[0, 2], [3, 5]]);
+    expect(checkGroups(7, 3)).toEqual([[0, 2], [3, 6]]);
+    expect(checkGroups(5, 3)).toEqual([[0, 2], [3, 4]]);
+    expect(checkGroups(9, 2)).toEqual([[0, 1], [2, 3], [4, 5], [6, 8]]);
+    expect(checkGroups(3, 3)).toEqual([[0, 2]]);
+    expect(checkGroups(1, 3)).toEqual([]);
+    expect(checkGroups(6, 0)).toEqual([]);
+  });
+  it('finds the group a step closes', () => {
+    const g = checkGroups(7, 3);
+    expect(groupEndingAt(g, 2)).toEqual([0, 2]);
+    expect(groupEndingAt(g, 5)).toBeUndefined();
+    expect(groupEndingAt(g, 6)).toEqual([3, 6]);
+  });
+  it('writes and reads step selections', () => {
+    expect(stepsKey([2, 0, 1])).toBe('0-2');
+    expect(stepsKey([0, 3])).toBe('0,3');
+    expect(stepsKey([4])).toBe('4');
+    expect(parseSteps('0-2')).toEqual([0, 1, 2]);
+    expect(parseSteps('0,3')).toEqual([0, 3]);
+    expect(parseSteps('4')).toEqual([4]);
   });
 });

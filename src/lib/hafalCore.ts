@@ -29,6 +29,31 @@ export function wordsBefore(stepLengths: number[], step: number) {
   return stepLengths.slice(0, step).reduce((a, b) => a + b, 0);
 }
 
+// ---------------------------------------------------------------- group tests ("tes per beberapa langkah")
+/**
+ * Steps grouped for a combined test every `every` steps: [first, last] step indices, inclusive.
+ * A single leftover step joins the previous group (a test of one step adds nothing to its own drill).
+ */
+export function checkGroups(nSteps: number, every: number): [number, number][] {
+  if (every < 2 || nSteps < 2) return [];
+  const out: [number, number][] = [];
+  for (let a = 0; a < nSteps; a += every) out.push([a, Math.min(nSteps - 1, a + every - 1)]);
+  if (out.length > 1 && out[out.length - 1][0] === out[out.length - 1][1]) { const [, b] = out.pop()!; out[out.length - 1][1] = b; }
+  if (out.length === 1 && out[0][0] === out[0][1]) return [];
+  return out;
+}
+export const groupEndingAt = (groups: [number, number][], step: number) => groups.find(g => g[1] === step);
+/** Query value for a set of steps: "a-b" when contiguous, else "a,b,c". */
+export function stepsKey(steps: number[]): string {
+  const s = [...new Set(steps)].sort((x, y) => x - y);
+  if (!s.length) return '';
+  return s.every((v, i) => i === 0 || v === s[i - 1] + 1) && s.length > 1 ? `${s[0]}-${s[s.length - 1]}` : s.join(',');
+}
+export function parseSteps(key: string): number[] {
+  if (/^\d+-\d+$/.test(key)) { const [a, b] = key.split('-').map(Number); return Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i); }
+  return key.split(',').map(Number).filter(n => Number.isInteger(n) && n >= 0);
+}
+
 // ---------------------------------------------------------------- drill queue
 // Each word must be answered correctly twice: stage 0 (recognise) then stage 1 (recall).
 // A wrong answer resets the word to stage 0 and brings it back a few questions later.

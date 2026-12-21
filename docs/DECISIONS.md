@@ -79,3 +79,6 @@ The user asked that memorisation not test meaning alone. Meaning options now sho
 
 ## D21 — Card direction like a Quizlet test (2026-12-21)
 The user wanted the two-sided card format they know: hanzi on one side, reading + meaning on the other, with the question direction switchable by a toggle. "Campur dua arah" is the default; the earlier fine-grained question types remain under "Rinci". Existing saved options are moved to "Campur" once.
+
+## D22 — Group tests every N steps (2026-12-21)
+Asked for "tes per berapa sesi" inside a lesson: after every 3 steps (configurable, or off) all words of those steps are tested together before moving on, and any set of steps can be tested by hand. A leftover single step joins the previous group. The group test stands in for that step's random review.
