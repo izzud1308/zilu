@@ -114,6 +114,8 @@ function Body({ ex, done, finish }: { ex: Exercise; done: boolean; finish: (f: F
   switch (ex.kind) {
     case 'meaning-choice': return <MeaningChoice ex={ex} done={done} finish={finish} />;
     case 'meaning-type': return <MeaningType ex={ex} done={done} finish={finish} />;
+    case 'word-choice': return <WordChoice ex={ex} done={done} finish={finish} />;
+    case 'pinyin-choice': return <PinyinChoice ex={ex} done={done} finish={finish} />;
     case 'hanzi-tiles': case 'hanzi-type': return <HanziProduce ex={ex} done={done} finish={finish} />;
     case 'homophone': return <Homophone ex={ex} done={done} finish={finish} />;
     case 'pinyin-type': return <PinyinType ex={ex} done={done} finish={finish} />;
@@ -183,6 +185,41 @@ function MeaningChoice({ ex, done, finish }: P) {
       <div className="zl-ex__prompt"><Hz t={w.f[0]} s={w.fs[0]} className="zl-ex__hanzi" /><AudioBtn text={w.f[0]} size="md" /></div>
       <p className="zl-ex__q">Apa artinya?</p>
       <Choices options={ex.options!} done={done} answer={w.arti} picked={picked} onPick={(o) => { setPicked(o); finish({ result: R(o === w.arti, o === w.arti ? {} : { errorKind: 'arti' }), answer: wordAnswer(ex), audio: w.f[0], links: wordLinks(ex) }); }} />
+    </>
+  );
+}
+
+function WordChoice({ ex, done, finish }: P) {
+  const w = ex.word!;
+  const [picked, setPicked] = useState<string | null>(null);
+  return (
+    <>
+      <div className="zl-ex__prompt zl-ex__prompt--text"><p className="display-m">{w.arti}</p></div>
+      <p className="zl-ex__q">Kata yang mana? Perhatikan hanzi yang mirip.</p>
+      <Choices options={ex.options!} done={done} answer={w.f[0]} picked={picked} render={(o) => <Hz t={o} className="zl-choice__zh" />} onPick={(o) => {
+        setPicked(o);
+        const other = content().byForm.get(o)?.[0];
+        const ok = o === w.f[0];
+        finish({ result: R(ok, ok ? {} : { errorKind: hanziErrorKind(w.f[0], o) }), yours: other ? <><Hz t={o} className="zl-fb__zh" /><span>— {other.arti}</span></> : <Hz t={o} />, answer: wordAnswer(ex), audio: w.f[0], links: wordLinks(ex) });
+      }} />
+    </>
+  );
+}
+
+function PinyinChoice({ ex, done, finish }: P) {
+  const w = ex.word!;
+  const [picked, setPicked] = useState<string | null>(null);
+  const ans = ex.answer as string;
+  return (
+    <>
+      <div className="zl-ex__prompt"><Hz t={w.f[0]} s={w.fs[0]} className="zl-ex__hanzi" /></div>
+      <p className="zl-ex__q">Bagaimana pinyinnya? Perhatikan nadanya.</p>
+      <Choices options={ex.options!} done={done} answer={ans} picked={picked} render={(o) => <span className="zl-py title-m">{o}</span>} onPick={(o) => {
+        setPicked(o);
+        const ok = o === ans;
+        const sameLetters = o.normalize('NFD').replace(/[\u0300-\u036f]/g, '') === ans.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        finish({ result: R(ok, ok ? { toneOk: true } : { toneOk: false, errorKind: sameLetters ? 'nada' : 'homofon' }), yours: <span className="zl-py">{o}</span>, answer: wordAnswer(ex), audio: w.f[0], links: wordLinks(ex) });
+      }} />
     </>
   );
 }

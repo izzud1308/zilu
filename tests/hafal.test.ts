@@ -1,0 +1,87 @@
+import { describe, it, expect } from 'vitest';
+import { chunk, stepIndex, wordsBefore, newDrill, answerDrill, drillDone, currentId, pickReview, reviewTooWeak, toneVariants, seeded } from '../src/lib/hafalCore';
+
+describe('chunk', () => {
+  it('splits into steps of the given size', () => {
+    expect(chunk([...Array(24).keys()], 10).map(s => s.length)).toEqual([10, 10, 4]);
+    expect(chunk([...Array(22).keys()], 10).map(s => s.length)).toEqual([10, 12]);
+    expect(chunk([...Array(44).keys()], 10).map(s => s.length)).toEqual([10, 10, 10, 10, 4]);
+    expect(chunk([...Array(59).keys()], 10).map(s => s.length)).toEqual([10, 10, 10, 10, 10, 9]);
+    expect(chunk([...Array(24).keys()], 5).map(s => s.length)).toEqual([5, 5, 5, 5, 4]);
+  });
+  it('keeps every item exactly once and in order', () => {
+    const xs = [...Array(77).keys()];
+    expect(chunk(xs, 10).flat()).toEqual(xs);
+    expect(chunk([], 10)).toEqual([]);
+    expect(chunk([1, 2], 10)).toEqual([[1, 2]]);
+  });
+  it('finds the current step', () => {
+    const lens = [10, 10, 14];
+    expect(stepIndex(lens, 0)).toBe(0);
+    expect(stepIndex(lens, 10)).toBe(1);
+    expect(stepIndex(lens, 20)).toBe(2);
+    expect(stepIndex(lens, 34)).toBe(3);
+    expect(wordsBefore(lens, 2)).toBe(20);
+  });
+});
+
+describe('drill', () => {
+  it('needs two correct answers per word', () => {
+    let d = newDrill(['a', 'b', 'c'], seeded(1));
+    let n = 0;
+    while (!drillDone(d) && n < 50) { d = answerDrill(d, true, seeded(n)); n++; }
+    expect(drillDone(d)).toBe(true);
+    expect(n).toBe(6);
+    expect(Object.values(d.stage).every(s => s === 2)).toBe(true);
+  });
+  it('a wrong answer resets the word and brings it back later, not immediately', () => {
+    let d = newDrill(['a', 'b', 'c', 'd', 'e'], seeded(2));
+    const first = currentId(d);
+    d = answerDrill(d, false, () => 0);
+    expect(d.stage[first]).toBe(0);
+    expect(d.misses[first]).toBe(1);
+    expect(currentId(d)).not.toBe(first);
+    expect(d.queue.indexOf(first)).toBe(2);
+    expect(d.queue.length).toBe(5);
+  });
+  it('finishes even with mistakes', () => {
+    const rnd = seeded(3);
+    let d = newDrill([...'abcdefghij'], rnd);
+    let n = 0;
+    while (!drillDone(d) && n < 200) { d = answerDrill(d, rnd() > 0.3, rnd); n++; }
+    expect(drillDone(d)).toBe(true);
+    expect(d.correct).toBeGreaterThanOrEqual(20);
+  });
+});
+
+describe('pickReview', () => {
+  const cands = [...Array(30).keys()].map(i => ({ id: `w${i}`, wrong: i === 25 || i === 26, recall: i / 30 }));
+  it('takes at most n, with wrong words first and weak words included', () => {
+    const r = pickReview(cands, 10, seeded(4));
+    expect(r.length).toBe(10);
+    expect(new Set(r).size).toBe(10);
+    expect(r).toContain('w25');
+    expect(r).toContain('w26');
+    for (const w of ['w0', 'w1', 'w2', 'w3', 'w4']) expect(r).toContain(w);
+  });
+  it('returns everything (shuffled) when the pool is small', () => {
+    expect(pickReview(cands.slice(0, 6), 10, seeded(5)).sort()).toEqual(['w0', 'w1', 'w2', 'w3', 'w4', 'w5']);
+  });
+  it('flags a weak review', () => {
+    expect(reviewTooWeak(10, 4)).toBe(true);
+    expect(reviewTooWeak(10, 3)).toBe(false);
+    expect(reviewTooWeak(2, 2)).toBe(false);
+  });
+});
+
+describe('toneVariants', () => {
+  it('changes tones only and never returns the original', () => {
+    const v = toneVariants([['xi', 3], ['huan', 1]], 3, seeded(6));
+    expect(v.length).toBe(3);
+    for (const x of v) {
+      expect(x.map(s => s[0])).toEqual(['xi', 'huan']);
+      expect(x).not.toEqual([['xi', 3], ['huan', 1]]);
+    }
+    expect(new Set(v.map(x => JSON.stringify(x))).size).toBe(3);
+  });
+});

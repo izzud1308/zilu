@@ -11,6 +11,7 @@ import { Session } from './screens/Session';
 import { Library, Reader } from './screens/Reader';
 import { Dictionary, WordCard, GrammarCard } from './screens/Dictionary';
 import { Practice } from './screens/Practice';
+import { Hafal } from './screens/Hafal';
 import { LessonPath } from './screens/Lesson';
 import { Me } from './screens/Me';
 import { Settings } from './screens/Settings';
@@ -19,7 +20,7 @@ import { Onboarding } from './screens/Onboarding';
 const NAV = [
   { path: '/', match: (r: Route) => r.path === '/' || r.parts[0] === 'session' || r.parts[0] === 'lesson', label: 'Hari ini', icon: House },
   { path: '/read', match: (r: Route) => r.parts[0] === 'read', label: 'Baca', icon: BookOpenText },
-  { path: '/practice', match: (r: Route) => r.parts[0] === 'practice', label: 'Latihan', icon: Barbell },
+  { path: '/practice', match: (r: Route) => r.parts[0] === 'practice' || r.parts[0] === 'hafal', label: 'Latihan', icon: Barbell },
   { path: '/dict', match: (r: Route) => r.parts[0] === 'dict', label: 'Kamus', icon: Books },
   { path: '/me', match: (r: Route) => r.parts[0] === 'me' || r.parts[0] === 'settings', label: 'Saya', icon: ChartLineUp },
 ];
@@ -35,6 +36,7 @@ function screen(r: Route): ReactNode {
       if (b === 'grammar' && c) return <GrammarCard key={c} id={c} />;
       return <Dictionary tab={b === 'grammar' ? 'grammar' : b === 'hanzi' ? 'hanzi' : 'words'} />;
     case 'practice': return <Practice mode={b} sub={c} query={r.query} />;
+    case 'hafal': return <Hafal key={r.path} deck={b} mode={c} query={r.query} />;
     case 'lesson': return <LessonPath key={b} n={Number(b ?? 0)} step={c} />;
     case 'me': return <Me />;
     case 'settings': return <Settings />;
@@ -64,7 +66,7 @@ export function App() {
   if (st.status === 'error') return <div className="zl-boot"><span className="zl-seal zl-seal--lg">字</span><p>Materi gagal dimuat.</p><p className="zl-faint body-s">{st.error}</p><button className="zl-btn zl-btn--secondary" onClick={() => location.reload()}>Muat ulang</button></div>;
 
   const due = dueRows().length;
-  const focus = route.parts[0] === 'session' || (route.parts[0] === 'practice' && !!route.parts[1] && route.parts[1] !== 'exam-report');
+  const focus = route.parts[0] === 'session' || (route.parts[0] === 'hafal' && !!route.parts[2]) || (route.parts[0] === 'practice' && !!route.parts[1] && route.parts[1] !== 'exam-report');
   const needsOnboarding = !settings.onboarded && route.parts[0] !== 'start' && route.parts[0] !== 'settings';
 
   return (

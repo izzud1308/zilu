@@ -1,0 +1,722 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeft, ArrowRight, Cards, Check, Exam, Lightning, Lock, PencilLine, Play, Shuffle, SquaresFour, Star, Target, Timer, Trophy, ArrowCounterClockwise } from '@phosphor-icons/react';
+import { content } from '../lib/content';
+import { go } from '../lib/router';
+import { introduceWord, logError, progress, recordLookup, resolveErrors, review, useProgress } from '../lib/srs';
+import { speak, stopSpeech } from '../lib/speech';
+import { writingChars } from '../lib/session';
+import { babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, reviewSet, setBab, setHafal, setRecord, stageKind, steps as getSteps, toggleStar, TRACE_OF, useHafal, weakWords, type Deck } from '../lib/hafal';
+import { answerDrill, currentId, drillDone, newDrill, reviewTooWeak, shuffleWith, stepIndex, wordsBefore, type DrillState } from '../lib/hafalCore';
+import type { Exercise } from '../lib/exercises';
+import type { SessionItem } from '../lib/session';
+import type { Word } from '../lib/types';
+import { ExerciseView, type ExResult } from '../components/ExerciseView';
+import { AudioBtn, Empty, Hz, Py, Seg, wordPy, pct, toast } from '../components/ui';
+
+// ================================================================ routing
+export function Hafal({ deck, mode, query }: { deck?: string; mode?: string; query: URLSearchParams }) {
+  useHafal();
+  useProgress();
+  if (!deck) return <HafalHome />;
+  const d = getDeck(deck);
+  if (!d.words.length) return <div className="zl-page zl-page--narrow"><BackLink to="/hafal" label="Hafal" /><Empty icon={<Cards size={20} />} title={d.id === 'bintang' ? 'Belum ada kata berbintang.' : d.id === 'lemah' ? 'Belum ada kata lemah.' : 'Dek ini kosong.'}>{d.id === 'bintang' ? 'Tandai bintang pada kartu kata atau di mode Kartu.' : d.id === 'lemah' ? 'Kata yang sering salah atau hampir lupa akan muncul di sini.' : null}</Empty></div>;
+  const ids = query.get('ids')?.split(',').filter(Boolean);
+  const words = ids ? ids.map(id => content().wordById.get(id)!).filter(Boolean) : d.words;
+  switch (mode) {
+    case 'belajar': return <StepRun key={deck} d={d} />;
+    case 'langkah': return <RepeatStep key={query.toString()} d={d} step={Number(query.get('n') ?? 0)} />;
+    case 'kuis': return <FreeDrill key={query.toString()} d={d} words={words} />;
+    case 'ujian': return <ExamRun key={query.toString()} d={d} words={words} />;
+    case 'kartu': return <FlashRun key={query.toString()} d={d} words={words} />;
+    case 'cocok': return <MatchRun key={query.toString()} d={d} words={words} />;
+    case 'sprint': return <SprintRun key={query.toString()} d={d} words={words} />;
+    default: return <DeckPage d={d} />;
+  }
+}
+
+function BackLink({ to, label }: { to: string; label: string }) {
+  return <a href={'#' + to} className="zl-btn zl-btn--ghost zl-btn--sm" style={{ alignSelf: 'flex-start' }}><ArrowLeft size={14} />{label}</a>;
+}
+
+const deckHref = (id: string, mode?: string, q = '') => `#/hafal/${id}${mode ? '/' + mode : ''}${q ? '?' + q : ''}`;
+
+// ================================================================ home
+export function HafalHome() {
+  const c = content();
+  const st = useHafal();
+  const weak = useMemo(() => weakWords(20).length, []);
+  const lessons = c.book.lessons;
+  const last = st.last && st.last.deck !== 'lemah' && st.last.deck !== 'bintang' ? getDeck(st.last.deck) : null;
+  return (
+    <div className="zl-page">
+      <header className="zl-pagehead">
+        <p className="zl-eyebrow">Latihan · Hafal Hanzi</p>
+        <h1 className="display-l">記漢字</h1>
+        <p className="body-l zl-muted">Hafalkan kosakata per bab sedikit demi sedikit: {st.size} kata baru, kuis sampai hafal, ulang acak, lalu tambah lagi. Di akhir bab ada ujian.</p>
+      </header>
+      <div className="zl-hf-top">
+        {last && last.ladder && <ContinueCard d={last} />}
+        <a className="zl-modecard" href={deckHref('lemah')}><span className="zl-modecard__icon"><Target size={20} /></span><span className="title-m">Kata lemahku</span><span className="body-s zl-muted">{weak ? `${weak} kata sering salah atau hampir lupa` : 'Belum ada — bagus.'}</span></a>
+        <a className="zl-modecard" href={deckHref('bintang')}><span className="zl-modecard__icon"><Star size={20} /></span><span className="title-m">Berbintang</span><span className="body-s zl-muted">{st.stars.length} kata yang kamu tandai</span></a>
+      </div>
+      <div className="zl-row-flex zl-gap-3 zl-wrap">
+        <span className="body-s zl-muted">Kata per langkah</span>
+        <Seg label="Kata per langkah" value={st.size} onChange={(v) => { setHafal({ size: v }); toast(`Langkah sekarang berisi ${v} kata.`); }} options={[{ value: 5, label: '5' }, { value: 10, label: '10' }]} />
+      </div>
+      <div className="zl-hf-grid">
+        {lessons.map(l => <BabCard key={l.n} d={getDeck(String(l.n))} />)}
+        <BabCard d={getDeck('kelas')} />
+      </div>
+      <GabunganPicker />
+    </div>
+  );
+}
+
+function ContinueCard({ d }: { d: Deck }) {
+  const b = babState(d.id);
+  const st = getSteps(d);
+  const i = stepIndex(st.map(s => s.length), b.learned);
+  const label = i >= st.length ? 'Ujian bab' : b.reviewDue ? `Ulang acak, lalu langkah ${i + 1}` : `Langkah ${i + 1} dari ${st.length}`;
+  return (
+    <a className="zl-modecard zl-hf-continue" href={i >= st.length ? deckHref(d.id, 'ujian') : deckHref(d.id, 'belajar')}>
+      <span className="zl-modecard__icon"><Play size={20} weight="fill" /></span>
+      <span className="title-m">Lanjutkan {d.title}</span>
+      <span className="body-s zl-accent">{label}</span>
+      <span className="body-s zl-muted zl-num">{b.learned}/{d.words.length} kata</span>
+    </a>
+  );
+}
+
+function Dots({ d }: { d: Deck }) {
+  const b = babState(d.id);
+  const st = getSteps(d);
+  const done = stepIndex(st.map(s => s.length), b.learned);
+  return <span className="zl-hf-dots" aria-label={`${done} dari ${st.length} langkah selesai`}>{st.map((_, i) => <span key={i} className={i < done ? 'is-done' : i === done ? 'is-now' : ''} />)}</span>;
+}
+
+function BabCard({ d }: { d: Deck }) {
+  const b = babState(d.id);
+  const finished = b.learned >= d.words.length;
+  return (
+    <a className={`zl-hf-bab ${finished ? 'is-finished' : ''}`} href={deckHref(d.id)}>
+      <span className="zl-row-flex zl-gap-2" style={{ justifyContent: 'space-between' }}>
+        <span className="title-m">{d.title}</span>
+        {b.exam && <span className="zl-badge zl-badge--ok zl-num" title="Skor ujian terbaik"><Trophy size={12} />{pct(b.exam.best)}</span>}
+      </span>
+      {d.zh && <span className="zl-zh zl-muted body-s">{d.zh}</span>}
+      <span className="zl-hf-bab__preview"><Hz t={d.words.slice(0, 6).map(w => w.f[0]).join('　')} /></span>
+      <span className="zl-row-flex zl-gap-2" style={{ justifyContent: 'space-between' }}>
+        <Dots d={d} />
+        <span className="body-s zl-muted zl-num">{Math.min(b.learned, d.words.length)}/{d.words.length}</span>
+      </span>
+    </a>
+  );
+}
+
+function GabunganPicker() {
+  const c = content();
+  const [sel, setSel] = useState<number[]>([]);
+  const total = c.words.filter(w => w.lesson !== 'W' && sel.includes(w.lesson as number)).length;
+  const id = 'g' + [...sel].sort((a, b) => a - b).join('-');
+  return (
+    <section className="zl-panel zl-panel--pad zl-stack zl-gap-3">
+      <div className="zl-section-title" style={{ margin: 0 }}><h2>Gabungan bab</h2><span className="body-s zl-faint">untuk persiapan kuis atau ujian</span></div>
+      <div className="zl-row-flex zl-gap-1 zl-wrap">{c.book.lessons.map(l => <button key={l.n} className={`zl-chip ${sel.includes(l.n) ? 'is-active' : ''}`} aria-pressed={sel.includes(l.n)} onClick={() => setSel(s => s.includes(l.n) ? s.filter(x => x !== l.n) : [...s, l.n])}>Bab {l.n}</button>)}</div>
+      <div className="zl-row-flex zl-gap-2 zl-wrap">
+        <a className={`zl-btn zl-btn--primary ${sel.length ? '' : 'is-disabled'}`} aria-disabled={!sel.length} href={sel.length ? deckHref(id) : undefined}>Buka dek ({total} kata)<ArrowRight size={16} /></a>
+      </div>
+    </section>
+  );
+}
+
+// ================================================================ deck page
+const MODE_TABS = (d: Deck) => [
+  { id: 'kartu', label: 'Kartu', icon: <Cards size={18} />, what: 'Bolak-balik, nilai sendiri' },
+  { id: 'cocok', label: 'Cocokkan', icon: <SquaresFour size={18} />, what: '6 pasangan, lawan waktu' },
+  { id: 'sprint', label: 'Sprint 60 detik', icon: <Lightning size={18} />, what: 'Secepat mungkin' },
+  { id: 'ujian', label: 'Ujian', icon: <Exam size={18} />, what: `${d.words.length} soal acak, tanpa bantuan` },
+];
+
+function DeckPage({ d }: { d: Deck }) {
+  const st = useHafal();
+  const b = babState(d.id);
+  const rec = st.records[d.id] ?? {};
+  return (
+    <div className="zl-page zl-page--narrow">
+      <BackLink to="/hafal" label="Hafal" />
+      <header className="zl-pagehead">
+        <p className="zl-eyebrow">{d.words.length} kata{d.zh ? ` · ` : ''}{d.zh && <span className="zl-zh">{d.zh}</span>}</p>
+        <h1 className="display-m">{d.title}</h1>
+      </header>
+      {d.ladder ? <Ladder d={d} /> : <FreeDeck d={d} />}
+      <section className="zl-stack zl-gap-3">
+        <div className="zl-section-title"><h2>Mode lain</h2></div>
+        <div className="zl-hf-modes">
+          {MODE_TABS(d).map(m => (
+            <a key={m.id} className="zl-hf-mode" href={deckHref(d.id, m.id)}>
+              {m.icon}<span className="title-s">{m.label}</span><span className="body-s zl-muted">{m.what}</span>
+              {m.id === 'cocok' && rec.match !== undefined && <span className="body-s zl-accent zl-num">Rekor {(rec.match / 1000).toFixed(1)} dtk</span>}
+              {m.id === 'sprint' && rec.sprint !== undefined && <span className="body-s zl-accent zl-num">Rekor {rec.sprint}</span>}
+              {m.id === 'ujian' && b.exam && <span className="body-s zl-accent zl-num">Terbaik {pct(b.exam.best)}</span>}
+            </a>
+          ))}
+          {/^\d+$/.test(d.id) && <a className="zl-hf-mode" href={`#/practice/write?l=${d.id}`}><PencilLine size={18} /><span className="title-s">Tulis</span><span className="body-s zl-muted">Hanzi buku tulis 漢字習寫本</span></a>}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function Ladder({ d }: { d: Deck }) {
+  const b = babState(d.id);
+  const st = getSteps(d);
+  const lens = st.map(s => s.length);
+  const cur = stepIndex(lens, b.learned);
+  const finished = cur >= st.length;
+  const cta = finished ? { href: deckHref(d.id, 'ujian'), label: b.exam ? 'Ujian bab lagi' : 'Ujian bab' }
+    : { href: deckHref(d.id, 'belajar'), label: b.reviewDue ? `Ulang acak, lalu langkah ${cur + 1}` : b.learned === 0 ? 'Mulai langkah 1' : `Lanjut langkah ${cur + 1}` };
+  return (
+    <section className="zl-stack zl-gap-4">
+      <div className="zl-row-flex zl-gap-3 zl-wrap">
+        <a className="zl-btn zl-btn--primary zl-btn--xl" href={cta.href} autoFocus>{cta.label}<ArrowRight size={18} /></a>
+        {b.learned > 0 && <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => { if (confirm(`Mulai ${d.title} dari langkah 1 lagi? Jadwal ulang kata tetap tersimpan.`)) setBab(d.id, { learned: 0, reviewDue: false }); }}><ArrowCounterClockwise size={14} />Ulang dari awal</button>}
+      </div>
+      <ol className="zl-hf-ladder">
+        {st.map((words, i) => {
+          const state = i < cur ? 'done' : i === cur ? 'now' : 'later';
+          return (
+            <li key={i} className={`zl-hf-step is-${state}`}>
+              {i > 0 && <span className="zl-hf-step__review body-s">{i < cur || (i === cur && !b.reviewDue) ? <><Check size={12} />ulang acak</> : <><Shuffle size={12} />ulang acak</>}</span>}
+              <div className="zl-hf-step__row">
+                <span className="zl-hf-step__num">{state === 'done' ? <Check size={14} weight="bold" /> : state === 'later' ? <Lock size={12} /> : i + 1}</span>
+                <span className="zl-hf-step__words"><Hz t={words.map(w => w.f[0]).join('・')} /></span>
+                {state === 'done' && <a className="zl-btn zl-btn--ghost zl-btn--sm" href={deckHref(d.id, 'langkah', `n=${i}`)}>Ulangi</a>}
+              </div>
+            </li>
+          );
+        })}
+        <li className={`zl-hf-step is-exam ${finished ? 'is-now' : 'is-later'}`}>
+          <div className="zl-hf-step__row"><span className="zl-hf-step__num"><Exam size={14} /></span><span className="title-s">Ujian bab · {d.words.length} kata acak</span>{b.exam && <span className="zl-badge zl-num">terakhir {pct(b.exam.last)}</span>}</div>
+        </li>
+      </ol>
+    </section>
+  );
+}
+
+function FreeDeck({ d }: { d: Deck }) {
+  return (
+    <section className="zl-stack zl-gap-4">
+      <div className="zl-row-flex zl-gap-3 zl-wrap">
+        <a className="zl-btn zl-btn--primary zl-btn--xl" href={deckHref(d.id, 'kuis')}>Kuis sampai hafal<ArrowRight size={18} /></a>
+      </div>
+      <p className="body-s zl-muted">Kuis mengambil 10 kata sekaligus. Setiap kata harus dijawab benar dua kali.</p>
+      <div className="zl-hf-wordlist">{d.words.map(w => <a key={w.id} href={`#/dict/word/${encodeURIComponent(w.id)}`} className="zl-hf-wordchip" title={w.arti}><Hz t={w.f[0]} s={w.fs[0]} /><span className="body-s zl-muted">{w.arti}</span></a>)}</div>
+    </section>
+  );
+}
+
+// ================================================================ quiz engine
+type QuizResult = { answered: number; correct: number; wrongIds: string[]; rightIds: string[] };
+
+async function record(ex: Exercise, r: ExResult) {
+  const w = ex.word!;
+  if (!progress().words.has(w.id)) await introduceWord(w, { writing: writingChars(w) });
+  const trace = TRACE_OF[ex.kind] ?? 'R';
+  await review(w.id, trace, r.rating, { ex: ex.kind, correct: r.correct, toneOk: r.toneOk });
+  if (r.errorKind) await logError(r.errorKind, w.id, ex.kind);
+  else if (r.correct && r.rating >= 3) await resolveErrors(w.id);
+}
+
+function Bar({ title, left, onExit, children }: { title: ReactNode; left?: ReactNode; onExit: () => void; children?: ReactNode }) {
+  return (
+    <>
+      <div className="zl-session__bar">
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={onExit}><ArrowLeft size={14} />Keluar</button>
+        <span className="zl-session__mode body-s zl-muted">{title}</span>
+        <span className="body-s zl-muted zl-num">{left}</span>
+      </div>
+      {children}
+    </>
+  );
+}
+
+/** Words must each be answered right twice (recognise, then recall). Wrong answers return. */
+function DrillView({ words, title, onDone, onExit }: { words: Word[]; title: ReactNode; onDone: (r: QuizResult) => void; onExit: () => void }) {
+  const byId = useMemo(() => new Map(words.map(w => [w.id, w])), [words]);
+  const [d, setD] = useState<DrillState>(() => newDrill(words.map(w => w.id)));
+  const id = currentId(d);
+  const ex = useMemo(() => (id ? hafalExercise(byId.get(id)!, stageKind(byId.get(id)!, d.stage[id] === 1 ? 1 : 0)) : null), [id, d.answered]); // eslint-disable-line react-hooks/exhaustive-deps
+  const done = drillDone(d);
+  useEffect(() => {
+    if (done) onDone({ answered: d.answered, correct: d.correct, wrongIds: Object.entries(d.misses).filter(([, m]) => m > 0).map(([k]) => k), rightIds: Object.entries(d.misses).filter(([, m]) => m === 0).map(([k]) => k) });
+  }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!ex) return null;
+  const segs = words.map(w => d.stage[w.id]);
+  return (
+    <div className="zl-session">
+      <Bar title={title} left={`${segs.filter(s => s === 2).length} / ${words.length} hafal`} onExit={onExit} />
+      <div className="zl-hf-segs" role="progressbar" aria-valuenow={segs.filter(s => s === 2).length} aria-valuemin={0} aria-valuemax={words.length}>
+        {segs.map((s, i) => <span key={i} className={`s${s}`} />)}
+      </div>
+      <ExerciseView key={ex.key} item={ex} overridesLeft={2} onNext={async (r) => {
+        if (!r) return;
+        await record(ex, r);
+        setD(x => answerDrill(x, r.correct));
+      }} />
+    </div>
+  );
+}
+
+/** One question per word; wrong ones are asked once more at the end (that second try is not graded for SRS). */
+function SingleView({ words, title, retryWrong, onDone, onExit }: { words: Word[]; title: ReactNode; retryWrong: boolean; onDone: (r: QuizResult) => void; onExit: () => void }) {
+  const [queue, setQueue] = useState(() => words.map(w => ({ w, retry: false })));
+  const [i, setI] = useState(0);
+  const res = useRef<QuizResult>({ answered: 0, correct: 0, wrongIds: [], rightIds: [] });
+  const cur = queue[i];
+  const ex = useMemo(() => (cur ? hafalExercise(cur.w, stageKind(cur.w, 'mix')) : null), [i, queue.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!cur) onDone(res.current); }, [cur]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!ex || !cur) return null;
+  const firstPass = words.length;
+  return (
+    <div className="zl-session">
+      <Bar title={<>{title}{cur.retry ? ' · coba lagi' : ''}</>} left={`${Math.min(i + 1, firstPass)} / ${firstPass}`} onExit={onExit} />
+      <div className="zl-progress zl-session__progress"><span style={{ width: `${(Math.min(i, firstPass) / firstPass) * 100}%` }} /></div>
+      <ExerciseView key={ex.key} item={ex} overridesLeft={2} onNext={async (r) => {
+        if (!r) return;
+        if (!cur.retry) {
+          await record(ex, r);
+          res.current.answered++;
+          if (r.correct) { res.current.correct++; res.current.rightIds.push(cur.w.id); } else res.current.wrongIds.push(cur.w.id);
+          if (!r.correct && retryWrong) setQueue(q => [...q, { w: cur.w, retry: true }]);
+        }
+        setI(i + 1);
+      }} />
+    </div>
+  );
+}
+
+function IntroView({ words, title, onDone, onExit }: { words: Word[]; title: ReactNode; onDone: () => void; onExit: () => void }) {
+  const [i, setI] = useState(0);
+  const item: SessionItem = { key: `intro:${words[i].id}`, kind: 'intro', itemId: words[i].id, word: words[i], trace: 'X', answer: '' };
+  return (
+    <div className="zl-session">
+      <Bar title={<>{title} · kenalan</>} left={`${i + 1} / ${words.length}`} onExit={onExit} />
+      <div className="zl-progress zl-session__progress"><span style={{ width: `${(i / words.length) * 100}%` }} /></div>
+      <ExerciseView key={item.key} item={item} overridesLeft={0} onNext={async () => {
+        const w = words[i];
+        if (!progress().words.has(w.id)) await introduceWord(w, { writing: writingChars(w) });
+        if (i + 1 >= words.length) onDone(); else setI(i + 1);
+      }} />
+    </div>
+  );
+}
+
+// ================================================================ Hafal Bertahap
+type Phase = { kind: 'review'; words: Word[] } | { kind: 'weak'; r: QuizResult } | { kind: 'intro'; step: number } | { kind: 'drill'; step: number } | { kind: 'stepdone'; step: number; r: QuizResult } | { kind: 'fix'; words: Word[] };
+
+function StepRun({ d }: { d: Deck }) {
+  const st = getSteps(d);
+  const lens = st.map(s => s.length);
+  const exit = () => { stopSpeech(); go(`/hafal/${d.id}`); };
+  const start = (): Phase => {
+    const b = babState(d.id);
+    const cur = stepIndex(lens, b.learned);
+    if (cur >= st.length) return { kind: 'stepdone', step: st.length - 1, r: { answered: 0, correct: 0, wrongIds: [], rightIds: [] } };
+    if (b.reviewDue && b.learned > 0) return { kind: 'review', words: reviewSet(d, d.words.slice(0, b.learned)) };
+    return { kind: 'intro', step: cur };
+  };
+  const [ph, setPh] = useState<Phase>(start);
+  const curStep = () => stepIndex(lens, babState(d.id).learned);
+
+  if (ph.kind === 'review') return <SingleView key="review" words={ph.words} retryWrong title={`${d.title} · ulang acak`} onExit={exit} onDone={(r) => {
+    noteWrong(d.id, r.wrongIds, r.rightIds);
+    setBab(d.id, { reviewDue: false });
+    setPh(reviewTooWeak(r.answered, r.wrongIds.length) ? { kind: 'weak', r } : { kind: 'intro', step: curStep() });
+  }} />;
+  if (ph.kind === 'weak') {
+    const ws = ph.r.wrongIds.map(id => content().wordById.get(id)!).filter(Boolean);
+    return (
+      <div className="zl-page zl-page--narrow zl-summary">
+        <p className="zl-eyebrow">Ulang acak · {ph.r.correct}/{ph.r.answered} benar</p>
+        <h1 className="display-m">Beberapa kata lama masih goyah</h1>
+        <p className="body-l">Sebelum menambah kata baru, kuatkan dulu {ws.length} kata ini:</p>
+        <p className="zl-hf-wordline"><Hz t={ws.map(w => w.f[0]).join('　')} /></p>
+        <div className="zl-row-flex zl-gap-2 zl-wrap">
+          <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh({ kind: 'fix', words: ws })}>Kuatkan dulu<ArrowRight size={16} /></button>
+          <button className="zl-btn zl-btn--secondary zl-btn--lg" onClick={() => setPh({ kind: 'intro', step: curStep() })}>Tetap lanjut</button>
+        </div>
+      </div>
+    );
+  }
+  if (ph.kind === 'fix') return <DrillView key="fix" words={ph.words} title={`${d.title} · kuatkan`} onExit={exit} onDone={(r) => { noteWrong(d.id, [], r.rightIds.concat(r.wrongIds)); setPh({ kind: 'intro', step: curStep() }); }} />;
+  if (ph.kind === 'intro') return <IntroView key={`i${ph.step}`} words={st[ph.step]} title={`${d.title} · langkah ${ph.step + 1}/${st.length}`} onExit={exit} onDone={() => setPh({ kind: 'drill', step: ph.step })} />;
+  if (ph.kind === 'drill') return <DrillView key={`d${ph.step}`} words={st[ph.step]} title={`${d.title} · langkah ${ph.step + 1}/${st.length}`} onExit={exit} onDone={(r) => {
+    const learned = wordsBefore(lens, ph.step + 1);
+    const last = ph.step + 1 >= st.length;
+    setBab(d.id, { learned: Math.max(babState(d.id).learned, learned), reviewDue: !last });
+    noteWrong(d.id, r.wrongIds, r.rightIds);
+    setPh({ kind: 'stepdone', step: ph.step, r });
+  }} />;
+
+  // stepdone
+  const last = ph.step + 1 >= st.length;
+  const words = st[ph.step];
+  const learnedNow = babState(d.id).learned;
+  return (
+    <div className="zl-page zl-page--narrow zl-summary">
+      <p className="zl-eyebrow">{d.title} · langkah {ph.step + 1} dari {st.length}{ph.r.answered ? ` · ${ph.r.answered} soal` : ''}</p>
+      <h1 className="display-l">{last ? '全部學完了！' : '記住了！'}</h1>
+      <ul className="zl-summary__lines">
+        <li><span className="zl-eyebrow">Hafal di langkah ini</span><span className="zl-hf-wordline">{words.map(w => <Hz key={w.id} t={w.f[0]} className="zl-summary__ink" />)}</span></li>
+        {ph.r.wrongIds.length > 0 && <li><span className="zl-eyebrow">Sempat salah</span><span className="zl-hf-wordline">{ph.r.wrongIds.map(id => content().wordById.get(id)!).filter(Boolean).map(w => <StarWord key={w.id} w={w} />)}</span></li>}
+        <li><span className="zl-eyebrow">Progres bab</span><span className="zl-num">{learnedNow}/{d.words.length} kata · <Dots d={d} /></span></li>
+      </ul>
+      <div className="zl-row-flex zl-gap-2 zl-wrap">
+        {last
+          ? <a className="zl-btn zl-btn--primary zl-btn--lg" href={deckHref(d.id, 'ujian')} autoFocus>Ujian bab ({d.words.length} kata)<ArrowRight size={16} /></a>
+          : <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh({ kind: 'review', words: reviewSet(d, d.words.slice(0, babState(d.id).learned)) })}>Ulang acak, lalu langkah {ph.step + 2}<ArrowRight size={16} /></button>}
+        <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id)}>Selesai dulu</a>
+      </div>
+      {!last && <p className="body-s zl-faint">Kalau berhenti sekarang, ulang acak menunggu saat kamu kembali.</p>}
+    </div>
+  );
+}
+
+function StarWord({ w }: { w: Word }) {
+  const st = useHafal();
+  const on = st.stars.includes(w.id);
+  return <button className={`zl-hf-starword ${on ? 'is-on' : ''}`} onClick={() => toggleStar(w.id)} aria-pressed={on} title={on ? 'Hapus bintang' : 'Tandai bintang'}><Hz t={w.f[0]} /><Star size={12} weight={on ? 'fill' : 'regular'} /></button>;
+}
+
+function RepeatStep({ d, step }: { d: Deck; step: number }) {
+  const st = getSteps(d);
+  const words = st[Math.max(0, Math.min(st.length - 1, step))];
+  const [r, setR] = useState<QuizResult | null>(null);
+  const exit = () => { stopSpeech(); go(`/hafal/${d.id}`); };
+  if (!r) return <DrillView words={words} title={`${d.title} · ulangi langkah ${step + 1}`} onExit={exit} onDone={(x) => { noteWrong(d.id, x.wrongIds, x.rightIds); setR(x); }} />;
+  return <QuizSummary title="Langkah diulang" r={r} d={d} />;
+}
+
+function FreeDrill({ d, words }: { d: Deck; words: Word[] }) {
+  const [round, setRound] = useState(0);
+  const order = useMemo(() => shuffleWith(words), [words]);
+  const batch = order.slice(round * 10, round * 10 + 10);
+  const [r, setR] = useState<QuizResult | null>(null);
+  const exit = () => { stopSpeech(); go(`/hafal/${d.id}`); };
+  if (!r) return <DrillView key={round} words={batch} title={`${d.title} · kuis`} onExit={exit} onDone={(x) => { noteWrong(d.id, x.wrongIds, x.rightIds); setR(x); }} />;
+  const more = (round + 1) * 10 < order.length;
+  return <QuizSummary title="Kuis selesai" r={r} d={d} extra={more ? <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => { setR(null); setRound(round + 1); }}>10 kata berikutnya<ArrowRight size={16} /></button> : undefined} />;
+}
+
+function ExamRun({ d, words }: { d: Deck; words: Word[] }) {
+  const order = useMemo(() => shuffleWith(words), [words]);
+  const [r, setR] = useState<QuizResult | null>(null);
+  const exit = () => { stopSpeech(); go(`/hafal/${d.id}`); };
+  if (!r) return <SingleView words={order} retryWrong={false} title={`${d.title} · ujian`} onExit={exit} onDone={(x) => {
+    const score = x.answered ? x.correct / x.answered : 0;
+    if (x.answered === words.length) { const b = babState(d.id); setBab(d.id, { exam: { last: score, best: Math.max(score, b.exam?.best ?? 0), at: Date.now() } }); }
+    noteWrong(d.id, x.wrongIds, x.rightIds);
+    setR(x);
+  }} />;
+  return <QuizSummary title="Hasil ujian" r={r} d={d} exam />;
+}
+
+function QuizSummary({ title, r, d, exam, extra }: { title: string; r: QuizResult; d: Deck; exam?: boolean; extra?: ReactNode }) {
+  const c = content();
+  const wrong = r.wrongIds.map(id => c.wordById.get(id)!).filter(Boolean);
+  const score = r.answered ? r.correct / r.answered : 0;
+  return (
+    <div className="zl-page zl-page--narrow zl-summary">
+      <p className="zl-eyebrow">{d.title} · {title}</p>
+      {exam ? <h1 className="display-l zl-num">{pct(score)}</h1> : <h1 className="display-l">做得好！</h1>}
+      <p className="body-l">{exam ? `${r.correct} dari ${r.answered} benar.` : `${r.answered} jawaban, ${r.correct} benar.`}{exam && score >= 0.9 ? ' Bab ini sudah kuat.' : exam && score < 0.7 ? ' Kata yang salah sudah masuk dek Kata lemahku.' : ''}</p>
+      {wrong.length > 0 && (
+        <ul className="zl-summary__lines">
+          <li><span className="zl-eyebrow">{exam ? 'Salah' : 'Sempat salah'} · ketuk untuk bintang</span><span className="zl-hf-wordline">{wrong.map(w => <StarWord key={w.id} w={w} />)}</span></li>
+        </ul>
+      )}
+      <div className="zl-row-flex zl-gap-2 zl-wrap">
+        {extra}
+        {wrong.length > 0 && <a className="zl-btn zl-btn--primary zl-btn--lg" href={deckHref(d.id, 'kuis', `ids=${wrong.map(w => encodeURIComponent(w.id)).join(',')}&r=${Date.now()}`)}>Latih yang salah<ArrowRight size={16} /></a>}
+        {wrong.length > 0 && <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id, 'kartu', `ids=${wrong.map(w => encodeURIComponent(w.id)).join(',')}`)}>Kartu yang salah</a>}
+        <a className="zl-btn zl-btn--ghost zl-btn--lg" href={deckHref(d.id)}>Kembali ke dek</a>
+      </div>
+    </div>
+  );
+}
+
+// ================================================================ Kartu
+type Rate = 'lupa' | 'ragu' | 'ingat';
+
+function FlashRun({ d, words }: { d: Deck; words: Word[] }) {
+  const st = useHafal();
+  const [queue, setQueue] = useState<{ w: Word; again: boolean }[]>(() => words.map(w => ({ w, again: false })));
+  const [i, setI] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [drag, setDrag] = useState({ x: 0, y: 0 });
+  const startPt = useRef<{ x: number; y: number } | null>(null);
+  const tally = useRef({ lupa: new Set<string>(), ragu: new Set<string>(), ingat: new Set<string>() });
+  const [, force] = useState(0);
+  const cur = queue[i];
+  const exit = () => { stopSpeech(); go(`/hafal/${d.id}`); };
+
+  useEffect(() => { if (cur && !flipped && st.cardDir === 'audio') speak(cur.w.f[0]); }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const rate = async (r: Rate) => {
+    if (!cur || !flipped) return;
+    const w = cur.w;
+    (['lupa', 'ragu', 'ingat'] as Rate[]).forEach(k => tally.current[k].delete(w.id));
+    tally.current[r].add(w.id);
+    let q = queue;
+    if (r === 'lupa') {
+      q = [...queue.slice(0, i + 1), ...queue.slice(i + 1, i + 4), { w, again: true }, ...queue.slice(i + 4)];
+      if (progress().words.has(w.id)) await recordLookup(w.id);
+      noteWrong(d.id, [w.id]);
+    } else if (r === 'ragu' && !cur.again) q = [...queue, { w, again: true }];
+    setQueue(q);
+    setFlipped(false); setDrag({ x: 0, y: 0 });
+    setI(i + 1);
+    force(n => n + 1);
+  };
+
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!flipped && cur) { setFlipped(true); speak(cur.w.f[0]); } }
+      if (e.key === '1' || e.key === 'ArrowLeft') rate('lupa');
+      if (e.key === '2' || e.key === 'ArrowUp') rate('ragu');
+      if (e.key === '3' || e.key === 'ArrowRight') rate('ingat');
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  });
+
+  if (!cur) {
+    const lupa = [...tally.current.lupa];
+    return (
+      <div className="zl-page zl-page--narrow zl-summary">
+        <p className="zl-eyebrow">{d.title} · kartu</p>
+        <h1 className="display-l">完成！</h1>
+        <p className="body-l">{tally.current.ingat.size} ingat · {tally.current.ragu.size} ragu · {lupa.length} lupa dari {words.length} kartu.</p>
+        <div className="zl-row-flex zl-gap-2 zl-wrap">
+          {lupa.length > 0 && <a className="zl-btn zl-btn--primary zl-btn--lg" href={deckHref(d.id, 'kuis', `ids=${lupa.map(encodeURIComponent).join(',')}`)}>Kuis yang lupa<ArrowRight size={16} /></a>}
+          <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id, 'kartu', `r=${Date.now()}`)}>Ulangi kartu</a>
+          <a className="zl-btn zl-btn--ghost zl-btn--lg" href={deckHref(d.id)}>Kembali ke dek</a>
+        </div>
+      </div>
+    );
+  }
+
+  const w = cur.w;
+  const c = content();
+  const ex = c.sentences.find(s => s.tokens.some(t => t.w === w.id && !t.mo));
+  const alike = lookalikes(w, 2).filter(x => [...x.f[0]].some(ch => w.f[0].includes(ch)) || c.phonetics.confusables.some(g => [...w.f[0]].some(ch => g.chars.includes(ch)) && [...x.f[0]].some(ch => g.chars.includes(ch))));
+  const front = st.cardDir === 'arti' ? <span className="display-m">{w.arti}</span>
+    : st.cardDir === 'audio' ? <button className="zl-playbig" onClick={(e) => { e.stopPropagation(); speak(w.f[0]); }} aria-label="Putar lagi"><Play size={36} weight="fill" /></button>
+      : <Hz t={w.f[0]} s={w.fs[0]} className="zl-flash__zh" />;
+  const onUp = () => {
+    const { x, y } = drag;
+    startPt.current = null;
+    if (flipped && x > 90) return rate('ingat');
+    if (flipped && x < -90) return rate('lupa');
+    if (flipped && y < -80) return rate('ragu');
+    setDrag({ x: 0, y: 0 });
+    if (Math.abs(x) < 8 && Math.abs(y) < 8 && !flipped) { setFlipped(true); speak(w.f[0]); }
+  };
+  return (
+    <div className="zl-session">
+      <Bar title={`${d.title} · kartu`} left={`${Math.min(i + 1, queue.length)} / ${queue.length}`} onExit={exit} />
+      <div className="zl-progress zl-session__progress"><span style={{ width: `${(i / queue.length) * 100}%` }} /></div>
+      <div className="zl-row-flex zl-gap-2 zl-wrap" style={{ justifyContent: 'space-between' }}>
+        <Seg label="Arah kartu" value={st.cardDir} onChange={(v) => { setHafal({ cardDir: v }); setFlipped(false); }} options={[{ value: 'kata', label: 'Kata → arti' }, { value: 'arti', label: 'Arti → kata' }, { value: 'audio', label: 'Suara → kata' }]} />
+        <button className={`zl-btn zl-btn--ghost zl-btn--sm zl-hf-star ${isStarred(w.id) ? 'is-on' : ''}`} onClick={() => toggleStar(w.id)} aria-pressed={isStarred(w.id)}><Star size={16} weight={isStarred(w.id) ? 'fill' : 'regular'} />{isStarred(w.id) ? 'Berbintang' : 'Bintangi'}</button>
+      </div>
+      <div
+        className={`zl-flash zl-hf-flash ${flipped ? 'is-flipped' : ''}`}
+        style={{ translate: `${drag.x}px ${Math.min(0, drag.y)}px`, rotate: `${drag.x / 30}deg` }}
+        onPointerDown={(e) => { startPt.current = { x: e.clientX, y: e.clientY }; }}
+        onPointerMove={(e) => { if (startPt.current && flipped) setDrag({ x: e.clientX - startPt.current.x, y: e.clientY - startPt.current.y }); }}
+        onPointerUp={onUp}
+        role="button" tabIndex={0} aria-label={flipped ? 'Kartu terbuka' : 'Ketuk atau tekan Spasi untuk membalik'}
+      >
+        {!flipped ? <div className="zl-flash__face">{front}{cur.again && <span className="zl-badge zl-badge--pencil">muncul lagi</span>}<span className="body-s zl-faint">Ketuk untuk membalik</span></div> : (
+          <div className="zl-flash__face">
+            <Hz t={w.f.join(' / ')} s={w.fs.join(' / ')} className="zl-flash__zh" />
+            <span className="zl-row-flex zl-gap-2"><Py {...wordPy(w)} className="title-l" /><AudioBtn text={w.f[0]} /></span>
+            <span className="title-m">{w.arti}</span>
+            {ex && <span className="body-s zl-muted"><Hz t={ex.zh} s={ex.zhs} /> — {ex.tr}</span>}
+            {alike.length > 0 && <span className="body-s zl-faint">Jangan tertukar: {alike.map(a => <span key={a.id} className="zl-hf-alike"><Hz t={a.f[0]} /> {a.arti}</span>)}</span>}
+          </div>
+        )}
+      </div>
+      <div className="zl-hf-rate">
+        <button className="zl-btn zl-btn--secondary zl-btn--xl" disabled={!flipped} onClick={() => rate('lupa')}><span className="zl-kbd">1</span>Lupa</button>
+        <button className="zl-btn zl-btn--secondary zl-btn--xl" disabled={!flipped} onClick={() => rate('ragu')}><span className="zl-kbd">2</span>Ragu</button>
+        <button className="zl-btn zl-btn--primary zl-btn--xl" disabled={!flipped} onClick={() => rate('ingat')}><span className="zl-kbd">3</span>Ingat</button>
+      </div>
+      <p className="body-s zl-faint" style={{ textAlign: 'center' }}>Geser: kanan = ingat, kiri = lupa, atas = ragu. Kartu lupa muncul lagi sebentar lagi.</p>
+    </div>
+  );
+}
+
+// ================================================================ Cocokkan
+type Tile = { id: string; wid: string; side: 'zh' | 'id'; label: string };
+
+function pickSix(words: Word[]): Word[] {
+  const out: Word[] = [];
+  for (const w of shuffleWith(words)) {
+    if (out.length >= 6) break;
+    if (!out.some(o => o.arti === w.arti || o.f[0] === w.f[0])) out.push(w);
+  }
+  return out;
+}
+
+function MatchRun({ d, words }: { d: Deck; words: Word[] }) {
+  const [round, setRound] = useState(0);
+  const [side, setSide] = useState<'arti' | 'pinyin'>('arti');
+  const six = useMemo(() => pickSix(words.length >= 4 ? words : [...words, ...lookalikes(words[0], 5)]), [round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const tiles = useMemo<Tile[]>(() => shuffleWith(six.flatMap(w => [
+    { id: `z:${w.id}`, wid: w.id, side: 'zh' as const, label: w.f[0] },
+    { id: `i:${w.id}`, wid: w.id, side: 'id' as const, label: side === 'arti' ? w.arti : w.ps[0].join('') },
+  ])), [six, side]);
+  const [sel, setSel] = useState<Tile | null>(null);
+  const [gone, setGone] = useState<Set<string>>(new Set());
+  const [bad, setBad] = useState<string[]>([]);
+  const [penalty, setPenalty] = useState(0);
+  const [t0, setT0] = useState<number | null>(null);
+  const [now, setNow] = useState(Date.now());
+  const [final, setFinal] = useState<{ ms: number; best: boolean } | null>(null);
+  const misses = useRef<string[]>([]);
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 100); return () => clearInterval(t); }, []);
+  const elapsed = t0 ? (final ? final.ms : now - t0 + penalty) : 0;
+
+  const tap = (t: Tile) => {
+    if (gone.has(t.wid) || final) return;
+    if (!t0) setT0(Date.now());
+    if (t.side === 'zh') speak(t.label);
+    if (!sel || sel.side === t.side) { setSel(t); return; }
+    if (sel.wid === t.wid) {
+      const g = new Set(gone); g.add(t.wid); setGone(g); setSel(null);
+      if (g.size === six.length) {
+        const ms = Date.now() - (t0 ?? Date.now()) + penalty;
+        const best = setRecord(d.id, 'match', ms);
+        if (misses.current.length) noteWrong(d.id, [...new Set(misses.current)]);
+        setFinal({ ms, best });
+      }
+    } else {
+      setBad([sel.id, t.id]); setPenalty(p => p + 2000); misses.current.push(sel.wid, t.wid);
+      setTimeout(() => setBad([]), 400); setSel(null);
+    }
+  };
+  const restart = () => { setRound(r => r + 1); setGone(new Set()); setSel(null); setPenalty(0); setT0(null); setFinal(null); misses.current = []; };
+  const rec = hafal().records[d.id]?.match;
+  return (
+    <div className="zl-session">
+      <Bar title={`${d.title} · cocokkan`} left={<span className="zl-row-flex zl-gap-1"><Timer size={14} />{(elapsed / 1000).toFixed(1)} dtk</span>} onExit={() => go(`/hafal/${d.id}`)} />
+      <div className="zl-row-flex zl-gap-2 zl-wrap" style={{ justifyContent: 'space-between' }}>
+        <Seg label="Pasangan" value={side} onChange={(v) => { setSide(v); restart(); }} options={[{ value: 'arti', label: 'Kata ↔ arti' }, { value: 'pinyin', label: 'Kata ↔ pinyin' }]} />
+        <span className="body-s zl-muted zl-num">{rec !== undefined ? `Rekor ${(rec / 1000).toFixed(1)} dtk` : 'Belum ada rekor'} · salah +2 dtk</span>
+      </div>
+      {final ? (
+        <div className="zl-summary zl-stack zl-gap-4" style={{ alignItems: 'flex-start' }}>
+          <h1 className="display-l zl-num">{(final.ms / 1000).toFixed(1)} dtk</h1>
+          <p className="body-l">{final.best ? 'Rekor baru untuk dek ini!' : `Rekormu ${((rec ?? final.ms) / 1000).toFixed(1)} dtk.`}{misses.current.length ? ` ${new Set(misses.current).size / 2 >= 1 ? 'Ada pasangan yang tertukar.' : ''}` : ' Tanpa salah.'}</p>
+          <div className="zl-row-flex zl-gap-2 zl-wrap"><button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={restart}>Main lagi<ArrowRight size={16} /></button><a className="zl-btn zl-btn--ghost zl-btn--lg" href={deckHref(d.id)}>Kembali ke dek</a></div>
+        </div>
+      ) : (
+        <div className="zl-hf-match">
+          {tiles.map(t => (
+            <button key={t.id} className={`zl-hf-tile ${t.side === 'zh' ? 'is-zh' : side === 'pinyin' ? 'is-py' : ''} ${sel?.id === t.id ? 'is-sel' : ''} ${gone.has(t.wid) ? 'is-gone' : ''} ${bad.includes(t.id) ? 'is-bad' : ''}`} disabled={gone.has(t.wid)} onClick={() => tap(t)}>
+              {t.side === 'zh' ? <Hz t={t.label} /> : t.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {!t0 && !final && <p className="body-s zl-faint" style={{ textAlign: 'center' }}>Waktu mulai saat kamu mengetuk kotak pertama.</p>}
+    </div>
+  );
+}
+
+// ================================================================ Sprint
+function SprintRun({ d, words }: { d: Deck; words: Word[] }) {
+  const LIMIT = 60_000;
+  const [started, setStarted] = useState<number | null>(null);
+  const [now, setNow] = useState(Date.now());
+  const [score, setScore] = useState(0);
+  const [streakBad, setStreakBad] = useState(0);
+  const [wrong, setWrong] = useState<string[]>([]);
+  const [over, setOver] = useState<{ best: boolean; reason: 'time' | 'miss' } | null>(null);
+  const [flash, setFlash] = useState<'ok' | 'bad' | null>(null);
+  const bag = useRef<Word[]>([]);
+  const nextQ = () => {
+    if (!bag.current.length) bag.current = shuffleWith(words);
+    const w = bag.current.pop()!;
+    const other = lookalikes(w, 1)[0];
+    const opts = shuffleWith([w.arti, other?.arti ?? '—']);
+    return { w, opts };
+  };
+  const [q, setQ] = useState(nextQ);
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 100); return () => clearInterval(t); }, []);
+  const left = started ? Math.max(0, LIMIT - (now - started)) : LIMIT;
+  const end = (reason: 'time' | 'miss', finalScore = score, finalWrong = wrong) => {
+    if (over) return;
+    const best = setRecord(d.id, 'sprint', finalScore);
+    if (finalWrong.length) noteWrong(d.id, finalWrong);
+    finalWrong.forEach(id => logError('arti', id, 'sprint'));
+    setOver({ best, reason });
+  };
+  useEffect(() => { if (started && left <= 0 && !over) end('time'); }); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const choose = (k: number) => {
+    if (over) return;
+    if (!started) setStarted(Date.now());
+    const ok = q.opts[k] === q.w.arti;
+    setFlash(ok ? 'ok' : 'bad'); setTimeout(() => setFlash(null), 180);
+    if (ok) { setScore(s => s + 1); setStreakBad(0); }
+    else {
+      const nw = [...new Set([...wrong, q.w.id])];
+      setWrong(nw);
+      const sb = streakBad + 1; setStreakBad(sb);
+      if (sb >= 3) { end('miss', score, nw); return; }
+    }
+    setQ(nextQ());
+  };
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { if (e.key === 'ArrowLeft' || e.key === '1') choose(0); if (e.key === 'ArrowRight' || e.key === '2') choose(1); };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  });
+  const rec = hafal().records[d.id]?.sprint;
+  if (over) {
+    const ws = wrong.map(id => content().wordById.get(id)!).filter(Boolean);
+    return (
+      <div className="zl-page zl-page--narrow zl-summary">
+        <p className="zl-eyebrow">{d.title} · sprint · {over.reason === 'time' ? 'waktu habis' : '3 salah berturut-turut'}</p>
+        <h1 className="display-l zl-num">{score}</h1>
+        <p className="body-l">{over.best ? 'Rekor baru!' : `Rekormu ${rec ?? score}.`}</p>
+        {ws.length > 0 && <ul className="zl-summary__lines"><li><span className="zl-eyebrow">Salah</span><span className="zl-hf-wordline">{ws.map(w => <StarWord key={w.id} w={w} />)}</span></li></ul>}
+        <div className="zl-row-flex zl-gap-2 zl-wrap">
+          <a className="zl-btn zl-btn--primary zl-btn--lg" href={deckHref(d.id, 'sprint', `r=${Date.now()}`)} autoFocus>Sprint lagi<ArrowRight size={16} /></a>
+          {ws.length > 0 && <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id, 'kuis', `ids=${ws.map(w => encodeURIComponent(w.id)).join(',')}`)}>Kuis yang salah</a>}
+          <a className="zl-btn zl-btn--ghost zl-btn--lg" href={deckHref(d.id)}>Kembali ke dek</a>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="zl-session">
+      <Bar title={`${d.title} · sprint`} left={<span className="zl-row-flex zl-gap-1"><Timer size={14} />{Math.ceil(left / 1000)} dtk</span>} onExit={() => go(`/hafal/${d.id}`)} />
+      <div className="zl-hf-timebar"><span style={{ width: `${(left / LIMIT) * 100}%` }} /></div>
+      <div className="zl-row-flex zl-gap-3" style={{ justifyContent: 'space-between' }}>
+        <span className="title-m zl-num">Skor {score}</span>
+        <span className="body-s zl-muted zl-num">{rec !== undefined ? `Rekor ${rec}` : 'Belum ada rekor'} · {streakBad > 0 ? `${streakBad}/3 salah beruntun` : 'jawab secepat mungkin'}</span>
+      </div>
+      <div className={`zl-hf-sprint ${flash ? 'is-' + flash : ''}`}><Hz t={q.w.f[0]} s={q.w.fs[0]} className="zl-flash__zh" /></div>
+      <div className="zl-hf-sprint__opts">
+        {q.opts.map((o, k) => <button key={k} className="zl-btn zl-btn--secondary zl-btn--xl" onClick={() => choose(k)}><span className="zl-kbd">{k === 0 ? '←' : '→'}</span>{o}</button>)}
+      </div>
+      {!started && <p className="body-s zl-faint" style={{ textAlign: 'center' }}>Waktu 60 detik mulai saat jawaban pertama. Tiga salah berturut-turut mengakhiri sprint.</p>}
+    </div>
+  );
+}
+

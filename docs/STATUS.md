@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-19. This file is the hand-off point: read it first when resuming work.
+Last updated: 2026-12-21. This file is the hand-off point: read it first when resuming work.
 
 ## Roadmap (from the concept document, `docs/CONCEPT.md`)
 
@@ -12,6 +12,7 @@ Last updated: 2026-12-19. This file is the hand-off point: read it first when re
 | 3 — Bab 5–8 + depth | 110 texts, full grammar module, exam mode, stroke writing, Dengar Saja, serial story | **Done** |
 | 4 — Extras | Only free features | Partly — see "Not done, by design" |
 | Audit | Content, function, UI/UX vs concept | **Done** (section "Audit") |
+| Hafal Hanzi | Step-by-step vocabulary memorisation per lesson (H1–H4) | **Done** (2026-12-21) — see section "Hafal Hanzi" |
 | Deploy | GitHub Pages | **Done** — https://izzud1308.github.io/zilu/ (GitHub Actions, deploys on every push to `main`) |
 
 ## What exists
@@ -30,7 +31,17 @@ Last updated: 2026-12-19. This file is the hand-off point: read it first when re
 - SRS: ts-fsrs per word per trace (R arti, P hanzi, A bunyi, T nada, W tulis per character); mastery Baru / Sedang (pencil) / Dikuasai (ink: R, P, T stability ≥ 21 days and 3 correct tones in a row). Reader lookups pull the meaning review closer.
 - Session composer: due / weak / new / reading / grammar shares for 5, 10, 15 minutes; no new words above 80 due; interleaving; time-up handling; 3-line summary; "minggu ini x/7 hari".
 - PWA: all content precached (≈2.7 MB), offline verified; IndexedDB with persistent-storage request; export/import JSON; weekly backup reminder.
-- Tests: `npm test` → 18 passing.
+- Tests: `npm test` → 28 passing.
+
+## Hafal Hanzi 記漢字 (2026-12-21)
+Concept: tab "Mode Hafal Hanzi" in the concept doc. Route `#/hafal`.
+- Unit = word (as in the Quizlet sets); each word belongs to one lesson. Decks: Bab 0–8, workbook instructions, Kata lemahku, Berbintang, Gabungan (any lessons, `#/hafal/g1-2-3`).
+- **Hafal Bertahap** (`#/hafal/<n>/belajar`): steps of 10 words (5 selectable; a last step of ≤2 words merges into the previous one). Kenalan cards → drill where every word must be right twice (recognise, then recall), wrong answers return 2–3 questions later → after each step a random review of up to 10 earlier words of the lesson (wrong and weakest first, wrong ones asked again once) → next step. If the review is >30 % wrong, a "Kuatkan dulu" drill is offered first. Ujian bab: every word once, shuffled, score saved (last/best).
+- Support modes: Kartu (3 directions, Lupa/Ragu/Ingat, swipe, keys 1–3/arrows, stars), Cocokkan (6 pairs, arti or pinyin, +2 s per mistake, record), Sprint 60 s (2 options, ends after 3 wrong in a row, record), Tulis (link to the stroke practice of that lesson).
+- Exercises reuse the session components plus two new kinds, `word-choice` (arti → kata) and `pinyin-choice` (tone variants). Distractors prefer look-alike hanzi, shared hanzi, homophones, then same class/lesson.
+- SRS: Hafal Bertahap, review and exam update the existing word traces (R, P, T, A) with full weight; Kartu "Lupa" only pulls the meaning review closer; Cocokkan and Sprint only log mistakes. Progress, stars and records live in `kv['hafal']` and are part of export/import.
+- Entry points: Latihan (2nd card), lesson page button "Hafal kata Bab n", Hari ini chip + "x kata hampir lupa" link, star toggle on word cards.
+- Code: `src/lib/hafalCore.ts` (pure, unit-tested), `src/lib/hafal.ts`, `src/screens/Hafal.tsx`, `src/styles/hafal.css`. E2E: full step → review → exam → kartu → cocokkan → sprint, desktop 1280 px and mobile 390 px, no runtime errors.
 
 ## Audit (2026-12-19)
 - Content: every lexicon word appears in at least one text except a few sense duplicates (e.g. 點 "memesan", 找 "memberi kembalian", 吧 dugaan) that share their form with an earlier sense, and components such as 氣 and 兒. All Chinese text was re-read for naturalness; Taiwan usage (捷運, 計程車, 機車, 週年慶) throughout.

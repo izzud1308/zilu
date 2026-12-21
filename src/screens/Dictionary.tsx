@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Barbell, MagnifyingGlass, Warning, CheckCircle } from '@phosphor-icons/react';
+import { ArrowLeft, Barbell, MagnifyingGlass, Warning, CheckCircle, Star } from '@phosphor-icons/react';
+import { isStarred, toggleStar, useHafal } from '../lib/hafal';
 import { content } from '../lib/content';
 import { searchAll } from '../components/Palette';
 import { mastery, useProgress, introduceWord, traceKey } from '../lib/srs';
@@ -97,7 +98,7 @@ export function WordCard({ id }: { id: string }) {
       <a href="#/dict" className="zl-btn zl-btn--ghost zl-btn--sm" style={{ marginBottom: 12 }}><ArrowLeft size={14} />Kamus</a>
       <div className="zl-wordcard">
         <section className="zl-wordcard__main">
-          <div className="zl-row-flex zl-gap-1 zl-wrap"><span className="zl-badge zl-badge--outline">{w.lesson === 'W' ? 'Instruksi workbook' : `Bab ${w.lesson}`}</span><span className="zl-badge zl-badge--outline">{CLS[w.cls] ?? w.cls}</span><SourceBadges src={w.src} /><MasteryBadge id={w.id} /></div>
+          <div className="zl-row-flex zl-gap-1 zl-wrap"><span className="zl-badge zl-badge--outline">{w.lesson === 'W' ? 'Instruksi workbook' : `Bab ${w.lesson}`}</span><span className="zl-badge zl-badge--outline">{CLS[w.cls] ?? w.cls}</span><SourceBadges src={w.src} /><MasteryBadge id={w.id} /><StarToggle id={w.id} /></div>
           <Hz t={w.f.join(' / ')} s={w.fs.join(' / ')} className="zl-wordcard__zh" />
           {s.script === 'trad' && w.fs[0] !== w.f[0] && <span className="body-s zl-faint">Sederhana: <span className="zl-zh">{w.fs.join(' / ')}</span></span>}
           {s.script === 'simp' && w.fs[0] !== w.f[0] && <span className="body-s zl-faint">Tradisional: <span className="zl-zh">{w.f.join(' / ')}</span></span>}
@@ -282,4 +283,10 @@ function HanziMap() {
       </section>
     </div>
   );
+}
+
+function StarToggle({ id }: { id: string }) {
+  useHafal();
+  const on = isStarred(id);
+  return <button className={`zl-badge zl-badge--outline zl-hf-star ${on ? 'is-on' : ''}`} style={{ cursor: 'pointer' }} onClick={() => { toggleStar(id); toast(on ? 'Bintang dihapus.' : 'Masuk dek Berbintang di Hafal Hanzi.'); }} aria-pressed={on}><Star size={12} weight={on ? 'fill' : 'regular'} />{on ? 'Berbintang' : 'Bintangi'}</button>;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, CheckCircle } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, Cards, Check, CheckCircle } from '@phosphor-icons/react';
 import { content } from '../lib/content';
 import { db } from '../lib/db';
 import { go } from '../lib/router';
@@ -93,7 +93,10 @@ function LessonOverview({ n, state }: { n: number; state: LessonState }) {
         <Stat label="Pola" value={`${c.grammar.filter(g => g.lesson === n).length}`} sub="kartu grammar" />
         <Stat label="Bacaan" value={`${c.texts.filter(t => t.lesson === n).length}`} sub="teks orisinal" />
       </div>
-      <button className="zl-btn zl-btn--primary zl-btn--xl" style={{ alignSelf: 'flex-start' }} onClick={() => go(`/lesson/${n}/${next.id}`)}>Lanjut ke {next.title}<ArrowRight size={18} /></button>
+      <div className="zl-row-flex zl-gap-3 zl-wrap">
+        <button className="zl-btn zl-btn--primary zl-btn--xl" onClick={() => go(`/lesson/${n}/${next.id}`)}>Lanjut ke {next.title}<ArrowRight size={18} /></button>
+        <a className="zl-btn zl-btn--secondary zl-btn--xl" href={`#/hafal/${n}`}><Cards size={18} />Hafal kata Bab {n}</a>
+      </div>
       <div>
         <p className="title-s" style={{ marginBottom: 8 }}>Kosakata bab ini</p>
         <div className="zl-lesson__words">{words.map(w => <a key={w.id} href={`#/dict/word/${encodeURIComponent(w.id)}`} className={`zl-zh ${mastery(w.id) === 'sedang' ? 'zl-m-sedang' : mastery(w.id) === 'baru' ? 'zl-faint' : ''}`} title={w.arti}><Hz t={w.f[0]} s={w.fs[0]} /></a>)}</div>

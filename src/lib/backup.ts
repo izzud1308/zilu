@@ -2,6 +2,7 @@
 import { db, TABLES } from './db';
 import { initProgress } from './srs';
 import { initSettings, setSettings } from './settings';
+import { initHafal } from './hafal';
 
 export const BACKUP_FORMAT = 'zilu-progress';
 export const BACKUP_VERSION = 1;
@@ -49,6 +50,7 @@ export async function importProgress(file: File, mode: 'replace' | 'merge' = 're
   });
   await initSettings();
   await initProgress();
+  await initHafal();
   return { ok: true, counts };
 }
 
@@ -58,4 +60,5 @@ export async function resetProgress() {
   });
   await initSettings();
   await initProgress();
+  await initHafal();
 }

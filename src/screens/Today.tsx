@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, BookOpenText, ChalkboardTeacher, DownloadSimple, Lightning, WarningCircle } from '@phosphor-icons/react';
+import { ArrowRight, BookOpenText, Cards, ChalkboardTeacher, DownloadSimple, Lightning, Target, WarningCircle } from '@phosphor-icons/react';
+import { weakWords } from '../lib/hafal';
 import { content } from '../lib/content';
 import { useSettings, setSettings } from '../lib/settings';
 import { dueRows, mastery, retrievability, traceKey, useProgress, introducedToday } from '../lib/srs';
@@ -40,6 +41,7 @@ export function Today() {
   const classActive = set.classLesson !== undefined && (set.classUntil ?? 0) > Date.now();
   const backupDue = known > 20 && (!set.lastBackup || Date.now() - set.lastBackup > 7 * 86400e3);
   void prog.version;
+  const weakCount = weakWords(20).length;
 
   return (
     <div className="zl-page zl-today">
@@ -55,8 +57,10 @@ export function Today() {
           <div className="zl-row-flex zl-gap-2 zl-wrap">
             <a className="zl-chip" href="#/session?mode=quick&len=5"><Lightning size={14} />Ulang cepat</a>
             <a className="zl-chip" href={`#/lesson/${Math.min(8, Math.max(0, set.classLesson ?? set.currentLesson))}`}><ChalkboardTeacher size={14} />Belajar per Bab</a>
+            <a className="zl-chip" href="#/hafal"><Cards size={14} />Hafal Hanzi</a>
             <a className="zl-chip" href="#/read"><BookOpenText size={14} />Imersi bacaan</a>
           </div>
+          {weakCount > 0 && <p className="body-s zl-muted"><Target size={14} style={{ verticalAlign: '-2px' }} /> {weakCount} kata hampir lupa atau sering salah — <a className="zl-link" href="#/hafal/lemah/kartu">ulang 3 menit</a></p>}
           <ClassToday active={classActive} />
           {(voiceWarn || backupDue) && (
             <div className="zl-stack zl-gap-2">

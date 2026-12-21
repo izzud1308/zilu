@@ -58,3 +58,12 @@ Only "sedang dipelajari" words are marked (dashed pencil underline) and expanded
 
 ## D14 — Typo override only for typed answers (2026-12-19)
 "Aku sebenarnya benar" appears only on typed exercises (max 3 per session), never on multiple choice.
+
+## D15 — Hafal Hanzi uses words, not single characters (2026-12-21)
+The user chose word-level cards, matching their Quizlet sets. Single characters stay covered by the stroke practice and the hanzi families in the dictionary.
+
+## D16 — Default step size 10 (2026-12-21)
+The user chose 10 words per step (5 selectable). Steps follow book order; a remainder of 1–2 words joins the previous step so no step is trivially short.
+
+## D17 — Games do not move the schedule (2026-12-21)
+Cocokkan and Sprint only log mistakes and records; fast guessing must not make words look learned. Kartu is self-rated, so "Lupa" only pulls the meaning review closer.

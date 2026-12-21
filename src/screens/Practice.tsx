@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, Books, BookOpenText, Brain, ChalkboardTeacher, Exam, Headphones, Lightning, PencilLine, Shuffle, Sparkle, Target, Pause, Play, SkipBack, SkipForward, ArrowRight } from '@phosphor-icons/react';
+import { ArrowLeft, Cards, Books, BookOpenText, Brain, ChalkboardTeacher, Exam, Headphones, Lightning, PencilLine, Shuffle, Sparkle, Target, Pause, Play, SkipBack, SkipForward, ArrowRight } from '@phosphor-icons/react';
 import { content, loadText } from '../lib/content';
 import { useSettings, setSettings } from '../lib/settings';
 import { dueRows, review, Rating, useProgress, traceKey, logError, introduceWord, progress } from '../lib/srs';
@@ -8,12 +8,14 @@ import { go } from '../lib/router';
 import { db } from '../lib/db';
 import { shuffle, wordExercise, strokeExercise, reorderEx, dialogEx, listeningEx, readingEx, classifierEx, dictationEx, shadowEx, fillEx, grammarExercise, translateZhEx, translateIdEx, EX_LABEL, type Exercise, type ExKind } from '../lib/exercises';
 import { writingChars } from '../lib/session';
+import { hafalExercise } from '../lib/hafal';
 import type { Sentence, Word } from '../lib/types';
 import { ExerciseView, type ExResult } from '../components/ExerciseView';
 import { Empty, Hz, Py, Seg, wordPy, pct } from '../components/ui';
 
 const MODES: { id: string; title: string; when: string; what: string; icon: ReactNode; href: string }[] = [
   { id: 'today', title: 'Sesi Hari Ini', when: 'Setiap hari, tanpa berpikir', what: 'Campuran otomatis: ulangan, titik lemah, kata baru, bacaan pendek.', icon: <Sparkle size={20} />, href: '#/session' },
+  { id: 'hafal', title: 'Hafal Hanzi', when: 'Menjelang kuis kosakata', what: 'Per bab, 10 kata sekali: kuis sampai hafal, ulang acak, tambah lagi. Plus kartu, cocokkan, sprint.', icon: <Cards size={20} />, href: '#/hafal' },
   { id: 'lesson', title: 'Belajar per Bab', when: 'Saat dosen membuka bab baru', what: 'Kenali → Pahami → Baca → Gunakan → Cek.', icon: <ChalkboardTeacher size={20} />, href: '#/lesson/1' },
   { id: 'quick', title: 'Ulang Cepat', when: '3–5 menit, misalnya di MRT', what: 'Kartu jatuh tempo, satu tangan: geser kanan ingat, kiri lupa.', icon: <Lightning size={20} />, href: '#/practice/quick' },
   { id: 'weak', title: 'Fokus Kelemahan', when: 'Setelah minggu yang berat', what: 'Kata dan pola dengan kesalahan terbanyak, per jenis kesalahan.', icon: <Target size={20} />, href: '#/session?mode=weak&len=10' },
@@ -96,6 +98,7 @@ async function makeKind(kind: ExKind, pool: Word[], maxL: number): Promise<Exerc
   switch (kind) {
     case 'meaning-choice': return byTrace('R', 0, kind);
     case 'meaning-type': return { ...wordExercise(w, 'R', 0), kind, options: undefined };
+    case 'word-choice': case 'pinyin-choice': return hafalExercise(w, kind);
     case 'hanzi-tiles': return byTrace('P', 0, kind);
     case 'hanzi-type': return { ...wordExercise(w, 'P', 3), kind, answer: w.f, options: undefined };
     case 'homophone': return byTrace('P', 0, kind);
