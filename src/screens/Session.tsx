@@ -10,6 +10,7 @@ import { go } from '../lib/router';
 import { stopSpeech } from '../lib/speech';
 import { ERROR_LABEL, type ErrorKind, type Trace } from '../lib/types';
 import { ExerciseView, type ExResult } from '../components/ExerciseView';
+import { adaptList, adaptNoWriting } from '../lib/hafal';
 import { Empty, Hz } from '../components/ui';
 
 const MODE_LABEL: Record<string, string> = { today: 'Sesi hari ini', quick: 'Ulang cepat', weak: 'Fokus kelemahan', vocab: 'Penguasaan kosakata', grammar: 'Latihan grammar', mix: 'Campuran', 'lesson-check': 'Cek bab', words: 'Latihan kata pilihan' };
@@ -59,7 +60,7 @@ export function Session({ query }: { query: URLSearchParams }) {
         list = (await composeSession(minutes, mode as Mode, { lessons })).items;
       }
       for (const it of list) if (it.kind !== 'intro' && (it as Exercise).word) before.current.set((it as Exercise).word!.id, mastery((it as Exercise).word!.id));
-      setItems(list);
+      setItems(adaptList(list));
       started.current = Date.now();
     })();
     return () => stopSpeech();
@@ -98,7 +99,8 @@ export function Session({ query }: { query: URLSearchParams }) {
       // wrong answers come back once later in the session
       if (!r.correct && items!.length - i > 3) {
         const again: Exercise | null = ex.word && ex.trace !== 'X' && ex.trace !== 'G' && ex.trace !== 'W' ? wordExercise(ex.word, ex.trace as Trace, 0) : null;
-        if (again) setItems(list => { const l = list!.slice(); l.splice(Math.min(l.length, i + 4), 0, again); return l; });
+        const again2 = again ? adaptNoWriting(again) : null;
+        if (again2) setItems(list => { const l = list!.slice(); l.splice(Math.min(l.length, i + 4), 0, again2); return l; });
       }
     }
     if (i + 1 >= items!.length || (timeUp && item.kind !== 'intro')) finishSession();

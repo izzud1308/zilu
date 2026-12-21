@@ -5,6 +5,8 @@ import { content } from './content';
 import { markSyl, parseMarked } from './pinyin';
 import { progress, retrievability, traceKey } from './srs';
 import { speechAvailable } from './speech';
+import { getSettings, setSettings } from './settings';
+import type { SessionItem } from './session';
 import { chunk, pickReview, seeded, shuffleWith, toneVariants, type StepSize } from './hafalCore';
 import type { Exercise, ExKind } from './exercises';
 import type { Trace, Word } from './types';
@@ -35,13 +37,15 @@ export type HafalOpts = {
 };
 export const DEFAULT_OPTS: HafalOpts = { tones: true, kinds: ['meaning-choice', 'word-choice', 'pinyin-choice', 'pinyin-type', 'listen-choice'], need: 2, intro: 'baru', strokes: true, review: true, reviewN: 10, order: 'buku' };
 
-export const PRESETS: { id: string; label: string; what: string; opts: Partial<HafalOpts> }[] = [
-  { id: 'lengkap', label: 'Lengkap', what: 'Semua soal, nada dinilai, benar 2×', opts: { ...DEFAULT_OPTS } },
+export const PRESETS: { id: string; label: string; what: string; opts: Partial<HafalOpts>; noWriting?: boolean }[] = [
+  { id: 'lengkap', label: 'Lengkap', what: 'Semua soal, nada dinilai, benar 2×', opts: { ...DEFAULT_OPTS }, noWriting: false },
+  { id: 'tanpa-tulis', label: 'Tanpa tulis', what: 'Tanpa mengetik atau menulis; cukup pilih', opts: { strokes: false }, noWriting: true },
   { id: 'tanpa-nada', label: 'Tanpa nada', what: 'Pinyin cukup hurufnya', opts: { ...DEFAULT_OPTS, tones: false, kinds: ['meaning-choice', 'word-choice', 'pinyin-type', 'listen-choice'] } },
   { id: 'arti', label: 'Arti saja', what: 'Hanzi ↔ arti, tanpa pinyin', opts: { ...DEFAULT_OPTS, tones: false, kinds: ['meaning-choice', 'word-choice', 'meaning-type'] } },
   { id: 'cepat', label: 'Ulang cepat', what: 'Benar 1×, tanpa kenalan dan ulang acak', opts: { need: 1, intro: 'lewati', strokes: false, review: false } },
 ];
-export function presetActive(o: HafalOpts, p: Partial<HafalOpts>) {
+export function presetActive(o: HafalOpts, p: Partial<HafalOpts>, noWriting?: boolean) {
+  if (noWriting !== undefined && noWriting !== getSettings().noWriting) return false;
   return (Object.keys(p) as (keyof HafalOpts)[]).every(k => JSON.stringify(k === 'kinds' ? [...(p.kinds ?? [])].sort() : p[k]) === JSON.stringify(k === 'kinds' ? [...o.kinds].sort() : o[k]));
 }
 
@@ -229,9 +233,11 @@ const audioOk = () => speechAvailable();
 const typable = (w: Word) => w.ps[0].length <= 3;
 
 /** Stage 0 = recognise, stage 1 = recall, 'mix' = one question in a review or exam. Only the kinds enabled in the options are used. */
+export const TYPED_Q: QKind[] = ['pinyin-type', 'meaning-type'];
+
 export function stageKind(w: Word, stage: 0 | 1 | 'mix'): ExKind {
   const o = state.opts;
-  const on = (q: QKind) => o.kinds.includes(q) && (q !== 'pinyin-choice' || o.tones) && (q !== 'listen-choice' || audioOk());
+  const on = (q: QKind) => o.kinds.includes(q) && (q !== 'pinyin-choice' || o.tones) && (q !== 'listen-choice' || audioOk()) && !(getSettings().noWriting && TYPED_Q.includes(q));
   const weights: Record<0 | 1 | 'mix', [QKind, number][]> = {
     0: [['meaning-choice', 6], ['pinyin-choice', 2], ['listen-choice', 2]],
     1: [['word-choice', 5], ['pinyin-type', typable(w) ? 4 : 0], ['meaning-type', 3], ['pinyin-choice', typable(w) ? 0 : 3]],
@@ -240,6 +246,31 @@ export function stageKind(w: Word, stage: 0 | 1 | 'mix'): ExKind {
   const use = (list: [QKind, number][]) => list.filter(([q, wt]) => wt > 0 && on(q));
   let list = use(weights[stage]);
   if (!list.length) list = use([...weights[0], ...weights[1]].map(([q]) => [q, 1] as [QKind, number]));
-  if (!list.length) return 'meaning-choice';
+  if (!list.length) return getSettings().noWriting ? 'word-choice' : 'meaning-choice';
   return pick<ExKind>(list);
 }
+
+export function applyPreset(p: (typeof PRESETS)[number]) {
+  setOpts(p.opts);
+  if (p.noWriting !== undefined) setSettings({ noWriting: p.noWriting });
+}
+
+// ---------------------------------------------------------------- "tanpa tulis" for every session
+const WRITING: Partial<Record<ExKind, true>> = { 'meaning-type': true, 'hanzi-type': true, 'pinyin-type': true, classifier: true, stroke: true, dictation: true, fill: true, 'translate-id': true, correct: true, transform: true };
+
+/**
+ * With "tanpa tulis" on, an exercise that needs typing or stroke writing becomes a choice exercise on the same
+ * word and memory trace, or is dropped when there is no fair equivalent (grammar rewrites, ID translation).
+ */
+export function adaptNoWriting<T extends SessionItem>(item: T): SessionItem | null {
+  if (!getSettings().noWriting || item.kind === 'intro' || !WRITING[item.kind as ExKind]) return item;
+  const ex = item as unknown as Exercise;
+  const w = ex.word;
+  if (!w || w.lesson === undefined) return null;
+  const to: Partial<Record<ExKind, ExKind>> = { 'meaning-type': 'meaning-choice', 'hanzi-type': 'word-choice', 'pinyin-type': state.opts.tones ? 'pinyin-choice' : 'word-choice', dictation: 'listen-choice', fill: 'word-choice' };
+  const kind = to[ex.kind];
+  if (!kind) return null;
+  const e = hafalExercise(w, kind);
+  return { ...e, trace: ex.trace === 'G' || ex.trace === 'X' ? e.trace : ex.trace };
+}
+export const adaptList = (items: SessionItem[]) => items.map(adaptNoWriting).filter((x): x is SessionItem => !!x);

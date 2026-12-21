@@ -70,3 +70,6 @@ Cocokkan and Sprint only log mistakes and records; fast guessing must not make w
 
 ## D18 — Flexible Hafal options (2026-12-21)
 At the user's request every part of the drill can be switched off or skipped (tones, intro, stroke animation, random review, question types, 2× rule). With tones ignored, typed pinyin is recorded on the sound trace (A) so the tone trace is not credited for unchecked tones. Random order is seeded by the deck id so steps stay stable between visits.
+
+## D19 — "Tanpa tulis" is global (2026-12-21)
+The no-writing switch lives in Settings (shared with the Hafal panel) because typing and stroke writing also appear in daily sessions and lesson steps. Converted exercises keep the original memory trace; exercises with no fair choice equivalent are dropped. The exam simulation keeps its writing sections because it mirrors the real test.

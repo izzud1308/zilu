@@ -19,6 +19,7 @@ export type Settings = {
   onboarded: boolean;
   motion: 'system' | 'reduce';
   lastBackup?: number;
+  noWriting: boolean; // "tanpa tulis": no typed answers or stroke writing; choices and taps only
 };
 
 export const DEFAULTS: Settings = {
@@ -35,6 +36,7 @@ export const DEFAULTS: Settings = {
   currentLesson: 0,
   onboarded: false,
   motion: 'system',
+  noWriting: false,
 };
 
 let current: Settings = { ...DEFAULTS, readerSize: typeof window !== 'undefined' && window.innerWidth < 768 ? 28 : 26 };

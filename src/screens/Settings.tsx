@@ -58,6 +58,7 @@ export function Settings() {
         </section>
         <section>
           <h2 className="title-m">Belajar</h2>
+          <Row label="Tanpa tulis" hint="Tidak ada soal yang harus mengetik atau menulis goresan; diganti soal pilihan pada kata yang sama. Berlaku di sesi, Belajar per Bab, dan Hafal Hanzi (bukan di simulasi ujian)."><Switch checked={s.noWriting} onChange={v => setSettings({ noWriting: v })} label={s.noWriting ? 'Menyala' : 'Mati'} /></Row>
           <Row label="Durasi sesi default"><Seg label="Durasi" value={s.sessionMinutes} onChange={v => setSettings({ sessionMinutes: v })} options={[{ value: 5, label: '5' }, { value: 10, label: '10' }, { value: 15, label: '15' }]} /></Row>
           <Row label={`Kata baru per hari: ${s.newPerDay}`} hint="Default 12. Kata baru tidak ditambahkan bila ulangan menumpuk lebih dari 80.">
             <input type="range" min={3} max={30} value={s.newPerDay} onChange={e => setSettings({ newPerDay: Number(e.target.value) })} aria-label="Kata baru per hari" />

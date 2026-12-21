@@ -11,6 +11,7 @@ import { speak } from '../lib/speech';
 import type { Trace } from '../lib/types';
 import { AudioBtn, Hz, Py, pct, wordPy, toast, useZh } from '../components/ui';
 import { ExerciseView, type ExResult } from '../components/ExerciseView';
+import { adaptList } from '../lib/hafal';
 import { GENRE } from './Reader';
 
 const STEPS = [
@@ -222,7 +223,8 @@ function Baca({ n, onDone }: { n: number; onDone: () => void }) {
 }
 
 // ---------------- Gunakan / Cek: in-page runner ----------------
-function Runner({ items, onFinish, label }: { items: SessionItem[]; onFinish: (ok: number, n: number) => void; label: string }) {
+function Runner({ items: raw, onFinish, label }: { items: SessionItem[]; onFinish: (ok: number, n: number) => void; label: string }) {
+  const items = useMemo(() => adaptList(raw), [raw]);
   const [i, setI] = useState(0);
   const [ok, setOk] = useState(0);
   if (!items.length) return <p className="body zl-faint">Belum cukup materi untuk latihan ini.</p>;

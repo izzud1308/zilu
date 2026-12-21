@@ -5,7 +5,8 @@ import { go } from '../lib/router';
 import { introduceWord, logError, progress, Rating, recordLookup, resolveErrors, review, useProgress } from '../lib/srs';
 import { speak, stopSpeech } from '../lib/speech';
 import { writingChars } from '../lib/session';
-import { ALL_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
+import { useSettings, setSettings } from '../lib/settings';
+import { ALL_Q, applyPreset, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
 import { answerDrill, currentId, drillDone, knowDrill, newDrill, reviewTooWeak, shuffleWith, skipDrill, stepIndex, wordsBefore, type DrillState } from '../lib/hafalCore';
 import type { Exercise } from '../lib/exercises';
 import type { SessionItem } from '../lib/session';
@@ -758,25 +759,27 @@ export function OptsPanel(_: { compact?: boolean }) {
     if (!kinds.length) { toast('Pilih minimal satu jenis soal.'); return; }
     setOpts({ kinds });
   };
-  const active = PRESETS.find(p => presetActive(o, p.opts));
+  const set = useSettings();
+  const active = PRESETS.find(p => presetActive(o, p.opts, p.noWriting));
   return (
     <section className="zl-panel zl-panel--pad zl-stack zl-gap-3 zl-hf-opts">
       <button className="zl-hf-opts__head" onClick={() => setOpen(x => !x)} aria-expanded={open}>
         <SlidersHorizontal size={18} /><span className="title-s">Atur cara belajar</span>
-        <span className="body-s zl-muted">{active ? active.label : 'Kustom'} · {st.size} kata/langkah · {o.tones ? 'nada dinilai' : 'tanpa nada'} · benar {o.need}×</span>
+        <span className="body-s zl-muted">{active ? active.label : 'Kustom'} · {st.size} kata/langkah · {o.tones ? 'nada dinilai' : 'tanpa nada'}{set.noWriting ? ' · tanpa tulis' : ''} · benar {o.need}×</span>
         <span className="body-s zl-link zl-hf-opts__toggle">{open ? 'Tutup' : 'Ubah'}</span>
       </button>
       {open && (
         <>
           <div className="zl-hf-presets">
             {PRESETS.map(p => (
-              <button key={p.id} className={`zl-hf-preset ${presetActive(o, p.opts) ? 'is-active' : ''}`} aria-pressed={presetActive(o, p.opts)} onClick={() => { setOpts(p.opts); toast(`Paket ${p.label} dipakai.`); }}>
+              <button key={p.id} className={`zl-hf-preset ${presetActive(o, p.opts, p.noWriting) ? 'is-active' : ''}`} aria-pressed={presetActive(o, p.opts, p.noWriting)} onClick={() => { applyPreset(p); toast(`Paket ${p.label} dipakai.`); }}>
                 <span className="title-s">{p.label}</span><span className="body-s zl-muted">{p.what}</span>
               </button>
             ))}
           </div>
           <div className="zl-hf-optgrid">
             <Opt label="Nada"><Seg label="Nada" value={o.tones ? 'on' : 'off'} onChange={(v) => setOpts({ tones: v === 'on' })} options={[{ value: 'on', label: 'Dinilai' }, { value: 'off', label: 'Diabaikan' }]} /></Opt>
+            <Opt label="Menjawab"><Seg label="Menjawab" value={set.noWriting ? 'pilih' : 'ketik'} onChange={(v) => setSettings({ noWriting: v === 'pilih' })} options={[{ value: 'ketik', label: 'Pilih & ketik' }, { value: 'pilih', label: 'Pilih saja (tanpa tulis)' }]} /></Opt>
             <Opt label="Benar berapa kali"><Seg label="Benar berapa kali" value={o.need} onChange={(v) => setOpts({ need: v })} options={[{ value: 1, label: '1×' }, { value: 2, label: '2×' }]} /></Opt>
             <Opt label="Kata per langkah"><Seg label="Kata per langkah" value={st.size} onChange={(v) => setHafal({ size: v })} options={SIZE_OPTS} /></Opt>
             <Opt label="Kenalan kata"><Seg label="Kenalan kata" value={o.intro} onChange={(v) => setOpts({ intro: v })} options={[{ value: 'selalu', label: 'Selalu' }, { value: 'baru', label: 'Kata baru' }, { value: 'lewati', label: 'Lewati' }]} /></Opt>
@@ -788,8 +791,8 @@ export function OptsPanel(_: { compact?: boolean }) {
             <span className="body-s zl-muted">Jenis soal</span>
             <div className="zl-row-flex zl-gap-1 zl-wrap">
               {ALL_Q.map(q => {
-                const off = q === 'pinyin-choice' && !o.tones;
-                return <button key={q} className={`zl-chip ${o.kinds.includes(q) && !off ? 'is-active' : ''}`} aria-pressed={o.kinds.includes(q) && !off} disabled={off} title={off ? 'Soal pilih nada mati saat nada diabaikan' : undefined} onClick={() => toggleKind(q)}>{o.kinds.includes(q) && !off && <Check size={12} weight="bold" />}{Q_LABEL[q]}</button>;
+                const off = (q === 'pinyin-choice' && !o.tones) || (set.noWriting && TYPED_Q.includes(q));
+                return <button key={q} className={`zl-chip ${o.kinds.includes(q) && !off ? 'is-active' : ''}`} aria-pressed={o.kinds.includes(q) && !off} disabled={off} title={off ? (q === 'pinyin-choice' ? 'Soal pilih nada mati saat nada diabaikan' : 'Soal ketik mati saat tanpa tulis') : undefined} onClick={() => toggleKind(q)}>{o.kinds.includes(q) && !off && <Check size={12} weight="bold" />}{Q_LABEL[q]}</button>;
               })}
             </div>
           </div>
