@@ -1,7 +1,7 @@
 // Pure logic for Hafal Bertahap (step-by-step memorisation). No content, DB or DOM access here,
 // so every rule can be unit-tested.
 
-export type StepSize = 5 | 10;
+export type StepSize = 5 | 10 | 15 | 20;
 
 /** Split a deck (in book order) into steps of `size` words. A last step of 1–2 words is merged into the previous one. */
 export function chunk<T>(items: T[], size: number): T[][] {
@@ -49,14 +49,14 @@ export const drillDone = (d: DrillState) => d.queue.length === 0;
 export const currentId = (d: DrillState) => d.queue[0];
 
 /** Apply an answer for the word at the head of the queue and return the new state. */
-export function answerDrill(d: DrillState, correct: boolean, rnd = Math.random): DrillState {
+export function answerDrill(d: DrillState, correct: boolean, rnd = Math.random, need: 1 | 2 = 2): DrillState {
   const [id, ...rest] = d.queue;
   if (id === undefined) return d;
   const stage = { ...d.stage };
   const misses = { ...d.misses };
   let queue = rest;
   if (correct) {
-    stage[id] = (stage[id] + 1) as 0 | 1 | 2;
+    stage[id] = (need === 1 ? 2 : stage[id] + 1) as 0 | 1 | 2;
     if (stage[id] < 2) queue = insertAt(rest, id, 2 + Math.floor(rnd() * 3)); // 2–4 questions later
   } else {
     stage[id] = 0;
@@ -64,6 +64,20 @@ export function answerDrill(d: DrillState, correct: boolean, rnd = Math.random):
     queue = insertAt(rest, id, 2 + Math.floor(rnd() * 2)); // 2–3 questions later
   }
   return { queue, stage, misses, answered: d.answered + 1, correct: d.correct + (correct ? 1 : 0) };
+}
+
+/** "Lewati": move the current word to the back without grading it. */
+export function skipDrill(d: DrillState): DrillState {
+  const [id, ...rest] = d.queue;
+  if (id === undefined || !rest.length) return d;
+  return { ...d, queue: [...rest, id] };
+}
+
+/** "Sudah tahu": the current word counts as learned in this round. */
+export function knowDrill(d: DrillState): DrillState {
+  const [id, ...rest] = d.queue;
+  if (id === undefined) return d;
+  return { ...d, queue: rest, stage: { ...d.stage, [id]: 2 } };
 }
 
 function insertAt<T>(list: T[], item: T, pos: number) {

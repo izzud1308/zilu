@@ -50,7 +50,7 @@ export function ExerciseView({ item, onNext, overridesLeft }: { item: SessionIte
   };
   return (
     <div className={`zl-ex ${fb ? (fb.result.correct ? 'is-ok' : 'is-bad') : ''}`}>
-      <p className="zl-ex__kind zl-eyebrow">{EX_LABEL[ex.kind]}{ex.word && ex.word.lesson !== 'W' ? ` · Bab ${ex.word.lesson}` : ex.grammar ? ` · Bab ${ex.grammar.lesson}` : ''}</p>
+      <p className="zl-ex__kind zl-eyebrow">{ex.lenientTone ? 'Hanzi → pinyin (tanpa nada)' : EX_LABEL[ex.kind]}{ex.word && ex.word.lesson !== 'W' ? ` · Bab ${ex.word.lesson}` : ex.grammar ? ` · Bab ${ex.grammar.lesson}` : ''}</p>
       <Body ex={ex} done={!!fb} finish={finish} />
       {fb && <FeedbackPanel fb={fb} overridesLeft={TYPED.has(ex.kind) ? overridesLeft : 0} onNext={(override) => onNext(override ? { ...fb.result, correct: true, rating: Rating.Good, overridden: true, errorKind: undefined } : fb.result)} />}
     </div>
@@ -101,7 +101,7 @@ function Intro({ item, onNext }: { item: Extract<SessionItem, { kind: 'intro' }>
           </div>
         )}
         <div className="zl-row-flex zl-gap-4 zl-wrap" style={{ justifyContent: 'center' }}>
-          {chars.filter(ch => c.chars[ch]?.stroke).slice(0, 3).map(ch => <StrokeAnim key={ch} ch={ch} size={120} />)}
+          {!item.noStrokes && chars.filter(ch => c.chars[ch]?.stroke).slice(0, 3).map(ch => <StrokeAnim key={ch} ch={ch} size={120} />)}
         </div>
       </div>
       <button className="zl-btn zl-btn--primary zl-btn--lg zl-ex__submit" autoFocus onClick={onNext}>Mengerti, lanjut<ArrowRight size={16} /></button>
@@ -321,20 +321,21 @@ function PinyinType({ ex, done, finish }: P) {
   const submit = () => {
     const ref_ = w.ps[0];
     const c = comparePinyin(v, ref_);
-    const correct = c.letters && c.tones;
+    const lenient = !!ex.lenientTone;
+    const correct = c.letters && (c.tones || lenient);
     finish({
-      result: correct ? R(true, { toneOk: true }) : R(false, { toneOk: false, errorKind: c.letters ? 'nada' : undefined }),
+      result: correct ? R(true, lenient ? {} : { toneOk: true }) : R(false, lenient ? {} : { toneOk: false, errorKind: c.letters ? 'nada' : undefined }),
       yours: <span className="zl-py">{v}</span>, answer: wordAnswer(ex), audio: w.f[0], links: wordLinks(ex),
-      explain: c.letters && !c.tones ? <>Bunyinya benar, nadanya belum: {c.toneErrors.map(i => <span key={i}>suku ke-{i + 1} bernada {w.tones[0][i] === 5 ? 'netral' : w.tones[0][i]} </span>)}</> : undefined,
+      explain: c.letters && !c.tones ? <>{lenient ? 'Nada tidak dinilai. Sebagai info, ' : 'Bunyinya benar, nadanya belum: '}{c.toneErrors.map(i => <span key={i}>suku ke-{i + 1} bernada {w.tones[0][i] === 5 ? 'netral' : w.tones[0][i]} </span>)}</> : undefined,
     });
   };
   return (
     <>
       <div className="zl-ex__prompt"><Hz t={w.f[0]} s={w.fs[0]} className="zl-ex__hanzi" /></div>
-      <p className="zl-ex__q">Tulis pinyin lengkap dengan nadanya. Boleh angka (mai3) atau tanda nada (mǎi).</p>
+      <p className="zl-ex__q">{ex.lenientTone ? 'Tulis pinyinnya. Nada boleh dilewati (contoh: mai).' : 'Tulis pinyin lengkap dengan nadanya. Boleh angka (mai3) atau tanda nada (mǎi).'}</p>
       <form className="zl-answer" onSubmit={(e) => { e.preventDefault(); if (!done && v.trim()) submit(); }}>
-        <input ref={ref} className="zl-input zl-input--big zl-py" value={v} onChange={e => setV(e.target.value)} disabled={done} placeholder="contoh: mai3" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label="Pinyin" />
-        <ToneKeys disabled={done} onKey={(k) => { setV(x => x + k); ref.current?.focus(); }} />
+        <input ref={ref} className="zl-input zl-input--big zl-py" value={v} onChange={e => setV(e.target.value)} disabled={done} placeholder={ex.lenientTone ? 'contoh: mai' : 'contoh: mai3'} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label="Pinyin" />
+        {!ex.lenientTone && <ToneKeys disabled={done} onKey={(k) => { setV(x => x + k); ref.current?.focus(); }} />}
         <button className="zl-btn zl-btn--primary zl-btn--lg" disabled={done || !v.trim()}>Periksa</button>
       </form>
     </>

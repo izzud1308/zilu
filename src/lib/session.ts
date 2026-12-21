@@ -8,7 +8,7 @@ import { dueRows, introducedToday, mastery, progress, retrievability, traceKey, 
 import { getSettings } from './settings';
 import type { ErrorKind, Text, TextMeta, Trace, Word } from './types';
 
-export type SessionItem = Exercise | { key: string; kind: 'intro'; itemId: string; word: Word; trace: 'X'; answer: '' };
+export type SessionItem = Exercise | { key: string; kind: 'intro'; itemId: string; word: Word; trace: 'X'; answer: ''; noStrokes?: boolean };
 export type Mode = 'today' | 'quick' | 'weak' | 'vocab' | 'grammar' | 'mix' | 'lesson-check';
 
 const SHARES: Record<number, { due: number; weak: number; neu: number; maxNew: number; read: number; gram: number }> = {

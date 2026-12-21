@@ -5,7 +5,7 @@ import { content } from './content';
 import { markSyl, parseMarked } from './pinyin';
 import { progress, retrievability, traceKey } from './srs';
 import { speechAvailable } from './speech';
-import { chunk, pickReview, shuffleWith, toneVariants, type StepSize } from './hafalCore';
+import { chunk, pickReview, seeded, shuffleWith, toneVariants, type StepSize } from './hafalCore';
 import type { Exercise, ExKind } from './exercises';
 import type { Trace, Word } from './types';
 
@@ -16,7 +16,37 @@ export type BabState = {
   wrong: string[]; // word ids answered wrong recently in this deck (cleared when answered right)
   exam?: { last: number; best: number; at: number };
 };
+export type QKind = 'meaning-choice' | 'word-choice' | 'pinyin-choice' | 'pinyin-type' | 'meaning-type' | 'listen-choice';
+export const Q_LABEL: Record<QKind, string> = {
+  'meaning-choice': 'Hanzi → arti', 'word-choice': 'Arti → kata', 'pinyin-choice': 'Hanzi → pinyin (pilih nada)',
+  'pinyin-type': 'Ketik pinyin', 'meaning-type': 'Ketik arti', 'listen-choice': 'Dengar → kata',
+};
+export const ALL_Q: QKind[] = ['meaning-choice', 'word-choice', 'pinyin-choice', 'pinyin-type', 'meaning-type', 'listen-choice'];
+
+export type HafalOpts = {
+  tones: boolean; // false = pinyin graded on letters only, no tone-choice questions
+  kinds: QKind[];
+  need: 1 | 2; // correct answers per word in a drill
+  intro: 'selalu' | 'baru' | 'lewati';
+  strokes: boolean; // stroke animation on the intro card
+  review: boolean; // random review between steps
+  reviewN: 5 | 10 | 15;
+  order: 'buku' | 'acak';
+};
+export const DEFAULT_OPTS: HafalOpts = { tones: true, kinds: ['meaning-choice', 'word-choice', 'pinyin-choice', 'pinyin-type', 'listen-choice'], need: 2, intro: 'baru', strokes: true, review: true, reviewN: 10, order: 'buku' };
+
+export const PRESETS: { id: string; label: string; what: string; opts: Partial<HafalOpts> }[] = [
+  { id: 'lengkap', label: 'Lengkap', what: 'Semua soal, nada dinilai, benar 2×', opts: { ...DEFAULT_OPTS } },
+  { id: 'tanpa-nada', label: 'Tanpa nada', what: 'Pinyin cukup hurufnya', opts: { ...DEFAULT_OPTS, tones: false, kinds: ['meaning-choice', 'word-choice', 'pinyin-type', 'listen-choice'] } },
+  { id: 'arti', label: 'Arti saja', what: 'Hanzi ↔ arti, tanpa pinyin', opts: { ...DEFAULT_OPTS, tones: false, kinds: ['meaning-choice', 'word-choice', 'meaning-type'] } },
+  { id: 'cepat', label: 'Ulang cepat', what: 'Benar 1×, tanpa kenalan dan ulang acak', opts: { need: 1, intro: 'lewati', strokes: false, review: false } },
+];
+export function presetActive(o: HafalOpts, p: Partial<HafalOpts>) {
+  return (Object.keys(p) as (keyof HafalOpts)[]).every(k => JSON.stringify(k === 'kinds' ? [...(p.kinds ?? [])].sort() : p[k]) === JSON.stringify(k === 'kinds' ? [...o.kinds].sort() : o[k]));
+}
+
 export type HafalState = {
+  opts: HafalOpts;
   size: StepSize;
   bab: Record<string, BabState>;
   stars: string[];
@@ -25,7 +55,7 @@ export type HafalState = {
   cardDir: 'kata' | 'arti' | 'audio';
 };
 
-const DEFAULT: HafalState = { size: 10, bab: {}, stars: [], records: {}, cardDir: 'kata' };
+const DEFAULT: HafalState = { opts: DEFAULT_OPTS, size: 10, bab: {}, stars: [], records: {}, cardDir: 'kata' };
 let state: HafalState = { ...DEFAULT };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach(l => l());
@@ -33,7 +63,8 @@ const emit = () => listeners.forEach(l => l());
 export async function initHafal() {
   try {
     const row = await db.kv.get('hafal');
-    state = { ...DEFAULT, ...((row?.value as Partial<HafalState>) ?? {}) };
+    const v = (row?.value as Partial<HafalState>) ?? {};
+    state = { ...DEFAULT, ...v, opts: { ...DEFAULT_OPTS, ...(v.opts ?? {}) } };
   } catch { state = { ...DEFAULT }; }
   emit();
 }
@@ -54,6 +85,8 @@ export function setBab(deck: string, patch: Partial<BabState>) {
   save({ ...state, bab: { ...state.bab, [deck]: { ...babState(deck), ...patch } }, last: { deck, at: Date.now() } });
 }
 export const setHafal = (patch: Partial<HafalState>) => save({ ...state, ...patch });
+export const setOpts = (patch: Partial<HafalOpts>) => save({ ...state, opts: { ...state.opts, ...patch } });
+export const opts = () => state.opts;
 
 export function toggleStar(id: string) {
   const stars = state.stars.includes(id) ? state.stars.filter(s => s !== id) : [...state.stars, id];
@@ -82,9 +115,9 @@ export function deck(id: string): Deck {
   if (/^\d+$/.test(id)) {
     const n = Number(id);
     const l = c.book.lessons.find(x => x.n === n);
-    return { id, title: n === 0 ? 'Bab 0 · Pelafalan' : `Bab ${n}`, zh: l?.zh, words: c.words.filter(w => w.lesson === n), ladder: true };
+    return { id, title: n === 0 ? 'Bab 0 · Pelafalan' : `Bab ${n}`, zh: l?.zh, words: ordered(id, c.words.filter(w => w.lesson === n)), ladder: true };
   }
-  if (id === 'kelas') return { id, title: 'Kata instruksi kelas', words: c.words.filter(w => w.lesson === 'W'), ladder: true };
+  if (id === 'kelas') return { id, title: 'Kata instruksi kelas', words: ordered(id, c.words.filter(w => w.lesson === 'W')), ladder: true };
   if (id === 'bintang') return { id, title: 'Berbintang', words: state.stars.map(s => c.wordById.get(s)!).filter(Boolean), ladder: false };
   if (id === 'lemah') return { id, title: 'Kata lemahku', words: weakWords(20), ladder: false };
   if (id.startsWith('g')) {
@@ -92,6 +125,14 @@ export function deck(id: string): Deck {
     return { id, title: `Gabungan Bab ${ls.join(', ')}`, words: c.words.filter(w => w.lesson !== 'W' && ls.includes(w.lesson as number)), ladder: false };
   }
   return { id, title: id, words: [], ladder: false };
+}
+
+/** Random order is seeded by the deck id, so the steps stay the same every visit. */
+function ordered(id: string, words: Word[]) {
+  if (state.opts.order !== 'acak') return words;
+  let h = 2166136261;
+  for (const ch of id + ':zilu') h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return shuffleWith(words, seeded(h));
 }
 
 export const steps = (d: Deck) => chunk(d.words, state.size);
@@ -166,16 +207,19 @@ export function pinyinOptions(w: Word): string[] {
 // ---------------------------------------------------------------- exercises
 let seq = 0;
 const k = (s: string) => `hf:${s}#${++seq}`;
-export const TRACE_OF: Partial<Record<ExKind, Trace>> = { 'meaning-choice': 'R', 'word-choice': 'P', 'pinyin-choice': 'T', 'pinyin-type': 'T', 'listen-choice': 'A' };
+export const TRACE_OF: Partial<Record<ExKind, Trace>> = { 'meaning-choice': 'R', 'meaning-type': 'R', 'word-choice': 'P', 'pinyin-choice': 'T', 'pinyin-type': 'T', 'listen-choice': 'A' };
+/** Trace an answer is recorded on. Without tones, typed pinyin trains the sound (A), not the tone trace. */
+export const traceFor = (ex: Exercise): Trace => (ex.kind === 'pinyin-type' && ex.lenientTone ? 'A' : TRACE_OF[ex.kind] ?? 'R');
 
 export function hafalExercise(w: Word, kind: ExKind): Exercise {
   const base = { itemId: w.id, word: w, trace: TRACE_OF[kind] ?? 'R' } as const;
   switch (kind) {
+    case 'meaning-type': return { ...base, key: k(`mt:${w.id}`), kind, answer: w.arti };
     case 'meaning-choice': return { ...base, key: k(`mc:${w.id}`), kind, options: shuffleWith([w.arti, ...lookalikes(w).map(x => x.arti)]), answer: w.arti };
     case 'word-choice': return { ...base, key: k(`wc:${w.id}`), kind, options: shuffleWith([w.f[0], ...lookalikes(w).map(x => x.f[0])]), answer: w.f[0] };
     case 'listen-choice': return { ...base, key: k(`lc:${w.id}`), kind, options: shuffleWith([w.f[0], ...lookalikes(w).map(x => x.f[0])]), answer: w.f[0] };
     case 'pinyin-choice': return { ...base, key: k(`pc:${w.id}`), kind, options: pinyinOptions(w), answer: w.ps[0].join('') };
-    default: return { ...base, key: k(`py:${w.id}`), kind: 'pinyin-type', trace: 'T', answer: w.py[0] };
+    default: return { ...base, key: k(`py:${w.id}`), kind: 'pinyin-type', trace: state.opts.tones ? 'T' : 'A', answer: w.py[0], lenientTone: !state.opts.tones };
   }
 }
 
@@ -184,9 +228,18 @@ const audioOk = () => speechAvailable();
 /** Pinyin typing is skipped for long phrases, which are hard to type and better tested by meaning. */
 const typable = (w: Word) => w.ps[0].length <= 3;
 
-/** Stage 0 = recognise, stage 1 = recall, 'mix' = one question in a review or exam. */
+/** Stage 0 = recognise, stage 1 = recall, 'mix' = one question in a review or exam. Only the kinds enabled in the options are used. */
 export function stageKind(w: Word, stage: 0 | 1 | 'mix'): ExKind {
-  if (stage === 0) return pick<ExKind>([['meaning-choice', 6], ['pinyin-choice', 2], ['listen-choice', audioOk() ? 2 : 0]]);
-  if (stage === 1) return pick<ExKind>([['word-choice', 5], ['pinyin-type', typable(w) ? 4 : 0], ['pinyin-choice', typable(w) ? 0 : 3]]);
-  return pick<ExKind>([['word-choice', 4], ['meaning-choice', 3], ['pinyin-type', typable(w) ? 2 : 0], ['listen-choice', audioOk() ? 1 : 0]]);
+  const o = state.opts;
+  const on = (q: QKind) => o.kinds.includes(q) && (q !== 'pinyin-choice' || o.tones) && (q !== 'listen-choice' || audioOk());
+  const weights: Record<0 | 1 | 'mix', [QKind, number][]> = {
+    0: [['meaning-choice', 6], ['pinyin-choice', 2], ['listen-choice', 2]],
+    1: [['word-choice', 5], ['pinyin-type', typable(w) ? 4 : 0], ['meaning-type', 3], ['pinyin-choice', typable(w) ? 0 : 3]],
+    mix: [['word-choice', 4], ['meaning-choice', 3], ['pinyin-type', typable(w) ? 2 : 0], ['meaning-type', 1], ['listen-choice', 1], ['pinyin-choice', 1]],
+  };
+  const use = (list: [QKind, number][]) => list.filter(([q, wt]) => wt > 0 && on(q));
+  let list = use(weights[stage]);
+  if (!list.length) list = use([...weights[0], ...weights[1]].map(([q]) => [q, 1] as [QKind, number]));
+  if (!list.length) return 'meaning-choice';
+  return pick<ExKind>(list);
 }

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Cards, Check, Exam, Lightning, Lock, PencilLine, Play, Shuffle, SquaresFour, Star, Target, Timer, Trophy, ArrowCounterClockwise } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, Cards, Check, Exam, Lightning, PencilLine, Play, Shuffle, SquaresFour, Star, Target, Timer, Trophy, ArrowCounterClockwise, SkipForward, SlidersHorizontal, CheckCircle } from '@phosphor-icons/react';
 import { content } from '../lib/content';
 import { go } from '../lib/router';
-import { introduceWord, logError, progress, recordLookup, resolveErrors, review, useProgress } from '../lib/srs';
+import { introduceWord, logError, progress, Rating, recordLookup, resolveErrors, review, useProgress } from '../lib/srs';
 import { speak, stopSpeech } from '../lib/speech';
 import { writingChars } from '../lib/session';
-import { babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, reviewSet, setBab, setHafal, setRecord, stageKind, steps as getSteps, toggleStar, TRACE_OF, useHafal, weakWords, type Deck } from '../lib/hafal';
-import { answerDrill, currentId, drillDone, newDrill, reviewTooWeak, shuffleWith, stepIndex, wordsBefore, type DrillState } from '../lib/hafalCore';
+import { ALL_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
+import { answerDrill, currentId, drillDone, knowDrill, newDrill, reviewTooWeak, shuffleWith, skipDrill, stepIndex, wordsBefore, type DrillState } from '../lib/hafalCore';
 import type { Exercise } from '../lib/exercises';
 import type { SessionItem } from '../lib/session';
 import type { Word } from '../lib/types';
@@ -52,17 +52,14 @@ export function HafalHome() {
       <header className="zl-pagehead">
         <p className="zl-eyebrow">Latihan · Hafal Hanzi</p>
         <h1 className="display-l">記漢字</h1>
-        <p className="body-l zl-muted">Hafalkan kosakata per bab sedikit demi sedikit: {st.size} kata baru, kuis sampai hafal, ulang acak, lalu tambah lagi. Di akhir bab ada ujian.</p>
+        <p className="body-l zl-muted">Hafalkan kosakata per bab sedikit demi sedikit: {st.size} kata baru, kuis sampai hafal{st.opts.review ? ', ulang acak' : ''}, lalu tambah lagi. Di akhir bab ada ujian.</p>
       </header>
       <div className="zl-hf-top">
         {last && last.ladder && <ContinueCard d={last} />}
         <a className="zl-modecard" href={deckHref('lemah')}><span className="zl-modecard__icon"><Target size={20} /></span><span className="title-m">Kata lemahku</span><span className="body-s zl-muted">{weak ? `${weak} kata sering salah atau hampir lupa` : 'Belum ada — bagus.'}</span></a>
         <a className="zl-modecard" href={deckHref('bintang')}><span className="zl-modecard__icon"><Star size={20} /></span><span className="title-m">Berbintang</span><span className="body-s zl-muted">{st.stars.length} kata yang kamu tandai</span></a>
       </div>
-      <div className="zl-row-flex zl-gap-3 zl-wrap">
-        <span className="body-s zl-muted">Kata per langkah</span>
-        <Seg label="Kata per langkah" value={st.size} onChange={(v) => { setHafal({ size: v }); toast(`Langkah sekarang berisi ${v} kata.`); }} options={[{ value: 5, label: '5' }, { value: 10, label: '10' }]} />
-      </div>
+      <OptsPanel />
       <div className="zl-hf-grid">
         {lessons.map(l => <BabCard key={l.n} d={getDeck(String(l.n))} />)}
         <BabCard d={getDeck('kelas')} />
@@ -76,7 +73,7 @@ function ContinueCard({ d }: { d: Deck }) {
   const b = babState(d.id);
   const st = getSteps(d);
   const i = stepIndex(st.map(s => s.length), b.learned);
-  const label = i >= st.length ? 'Ujian bab' : b.reviewDue ? `Ulang acak, lalu langkah ${i + 1}` : `Langkah ${i + 1} dari ${st.length}`;
+  const label = i >= st.length ? 'Ujian bab' : b.reviewDue && getOpts().review ? `Ulang acak, lalu langkah ${i + 1}` : `Langkah ${i + 1} dari ${st.length}`;
   return (
     <a className="zl-modecard zl-hf-continue" href={i >= st.length ? deckHref(d.id, 'ujian') : deckHref(d.id, 'belajar')}>
       <span className="zl-modecard__icon"><Play size={20} weight="fill" /></span>
@@ -149,6 +146,7 @@ function DeckPage({ d }: { d: Deck }) {
         <h1 className="display-m">{d.title}</h1>
       </header>
       {d.ladder ? <Ladder d={d} /> : <FreeDeck d={d} />}
+      <OptsPanel compact />
       <section className="zl-stack zl-gap-3">
         <div className="zl-section-title"><h2>Mode lain</h2></div>
         <div className="zl-hf-modes">
@@ -174,7 +172,7 @@ function Ladder({ d }: { d: Deck }) {
   const cur = stepIndex(lens, b.learned);
   const finished = cur >= st.length;
   const cta = finished ? { href: deckHref(d.id, 'ujian'), label: b.exam ? 'Ujian bab lagi' : 'Ujian bab' }
-    : { href: deckHref(d.id, 'belajar'), label: b.reviewDue ? `Ulang acak, lalu langkah ${cur + 1}` : b.learned === 0 ? 'Mulai langkah 1' : `Lanjut langkah ${cur + 1}` };
+    : { href: deckHref(d.id, 'belajar'), label: b.reviewDue && getOpts().review ? `Ulang acak, lalu langkah ${cur + 1}` : b.learned === 0 ? 'Mulai langkah 1' : `Lanjut langkah ${cur + 1}` };
   return (
     <section className="zl-stack zl-gap-4">
       <div className="zl-row-flex zl-gap-3 zl-wrap">
@@ -188,9 +186,10 @@ function Ladder({ d }: { d: Deck }) {
             <li key={i} className={`zl-hf-step is-${state}`}>
               {i > 0 && <span className="zl-hf-step__review body-s">{i < cur || (i === cur && !b.reviewDue) ? <><Check size={12} />ulang acak</> : <><Shuffle size={12} />ulang acak</>}</span>}
               <div className="zl-hf-step__row">
-                <span className="zl-hf-step__num">{state === 'done' ? <Check size={14} weight="bold" /> : state === 'later' ? <Lock size={12} /> : i + 1}</span>
+                <span className="zl-hf-step__num">{state === 'done' ? <Check size={14} weight="bold" /> : i + 1}</span>
                 <span className="zl-hf-step__words"><Hz t={words.map(w => w.f[0]).join('・')} /></span>
                 {state === 'done' && <a className="zl-btn zl-btn--ghost zl-btn--sm" href={deckHref(d.id, 'langkah', `n=${i}`)}>Ulangi</a>}
+                {state === 'later' && <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => { setBab(d.id, { learned: wordsBefore(lens, i), reviewDue: false }); go(`/hafal/${d.id}/belajar`); }}>Lompat ke sini</button>}
               </div>
             </li>
           );
@@ -221,7 +220,7 @@ type QuizResult = { answered: number; correct: number; wrongIds: string[]; right
 async function record(ex: Exercise, r: ExResult) {
   const w = ex.word!;
   if (!progress().words.has(w.id)) await introduceWord(w, { writing: writingChars(w) });
-  const trace = TRACE_OF[ex.kind] ?? 'R';
+  const trace = traceFor(ex);
   await review(w.id, trace, r.rating, { ex: ex.kind, correct: r.correct, toneOk: r.toneOk });
   if (r.errorKind) await logError(r.errorKind, w.id, ex.kind);
   else if (r.correct && r.rating >= 3) await resolveErrors(w.id);
@@ -240,12 +239,19 @@ function Bar({ title, left, onExit, children }: { title: ReactNode; left?: React
   );
 }
 
+/** Small skip buttons under the exercise. */
+function Tools({ children }: { children: ReactNode }) {
+  return <div className="zl-hf-tools">{children}</div>;
+}
+
 /** Words must each be answered right twice (recognise, then recall). Wrong answers return. */
 function DrillView({ words, title, onDone, onExit }: { words: Word[]; title: ReactNode; onDone: (r: QuizResult) => void; onExit: () => void }) {
   const byId = useMemo(() => new Map(words.map(w => [w.id, w])), [words]);
   const [d, setD] = useState<DrillState>(() => newDrill(words.map(w => w.id)));
   const id = currentId(d);
-  const ex = useMemo(() => (id ? hafalExercise(byId.get(id)!, stageKind(byId.get(id)!, d.stage[id] === 1 ? 1 : 0)) : null), [id, d.answered]); // eslint-disable-line react-hooks/exhaustive-deps
+  const need = getOpts().need;
+  const [turn, setTurn] = useState(0);
+  const ex = useMemo(() => (id ? hafalExercise(byId.get(id)!, stageKind(byId.get(id)!, need === 1 ? 'mix' : d.stage[id] === 1 ? 1 : 0)) : null), [id, d.answered, turn]); // eslint-disable-line react-hooks/exhaustive-deps
   const done = drillDone(d);
   useEffect(() => {
     if (done) onDone({ answered: d.answered, correct: d.correct, wrongIds: Object.entries(d.misses).filter(([, m]) => m > 0).map(([k]) => k), rightIds: Object.entries(d.misses).filter(([, m]) => m === 0).map(([k]) => k) });
@@ -261,14 +267,18 @@ function DrillView({ words, title, onDone, onExit }: { words: Word[]; title: Rea
       <ExerciseView key={ex.key} item={ex} overridesLeft={2} onNext={async (r) => {
         if (!r) return;
         await record(ex, r);
-        setD(x => answerDrill(x, r.correct));
+        setD(x => answerDrill(x, r.correct, Math.random, need));
       }} />
+      <Tools>
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" disabled={d.queue.length < 2} onClick={() => { setD(skipDrill); setTurn(t => t + 1); }} title="Kata pindah ke belakang, tidak dinilai"><SkipForward size={14} />Lewati</button>
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={async () => { const w = byId.get(id!)!; if (!progress().words.has(w.id)) await introduceWord(w, { writing: writingChars(w) }); await review(w.id, 'R', Rating.Good, { ex: 'hafal-known', correct: true }); setD(knowDrill); setTurn(t => t + 1); }} title="Kata ini dianggap hafal di putaran ini"><CheckCircle size={14} />Sudah tahu</button>
+      </Tools>
     </div>
   );
 }
 
 /** One question per word; wrong ones are asked once more at the end (that second try is not graded for SRS). */
-function SingleView({ words, title, retryWrong, onDone, onExit }: { words: Word[]; title: ReactNode; retryWrong: boolean; onDone: (r: QuizResult) => void; onExit: () => void }) {
+function SingleView({ words, title, retryWrong, onDone, onExit, skipAll }: { words: Word[]; title: ReactNode; retryWrong: boolean; onDone: (r: QuizResult) => void; onExit: () => void; skipAll?: string }) {
   const [queue, setQueue] = useState(() => words.map(w => ({ w, retry: false })));
   const [i, setI] = useState(0);
   const res = useRef<QuizResult>({ answered: 0, correct: 0, wrongIds: [], rightIds: [] });
@@ -291,13 +301,18 @@ function SingleView({ words, title, retryWrong, onDone, onExit }: { words: Word[
         }
         setI(i + 1);
       }} />
+      <Tools>
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => setI(i + 1)} title="Tidak dinilai"><SkipForward size={14} />Lewati soal</button>
+        {skipAll && <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => onDone(res.current)}>{skipAll}</button>}
+      </Tools>
     </div>
   );
 }
 
 function IntroView({ words, title, onDone, onExit }: { words: Word[]; title: ReactNode; onDone: () => void; onExit: () => void }) {
   const [i, setI] = useState(0);
-  const item: SessionItem = { key: `intro:${words[i].id}`, kind: 'intro', itemId: words[i].id, word: words[i], trace: 'X', answer: '' };
+  const item: SessionItem = { key: `intro:${words[i].id}`, kind: 'intro', itemId: words[i].id, word: words[i], trace: 'X', answer: '', noStrokes: !getOpts().strokes };
+  const skipRest = async () => { for (const w of words.slice(i)) if (!progress().words.has(w.id)) await introduceWord(w, { writing: writingChars(w) }); onDone(); };
   return (
     <div className="zl-session">
       <Bar title={<>{title} · kenalan</>} left={`${i + 1} / ${words.length}`} onExit={onExit} />
@@ -307,6 +322,7 @@ function IntroView({ words, title, onDone, onExit }: { words: Word[]; title: Rea
         if (!progress().words.has(w.id)) await introduceWord(w, { writing: writingChars(w) });
         if (i + 1 >= words.length) onDone(); else setI(i + 1);
       }} />
+      <Tools><button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={skipRest}><SkipForward size={14} />Lewati kenalan, langsung kuis</button></Tools>
     </div>
   );
 }
@@ -322,13 +338,20 @@ function StepRun({ d }: { d: Deck }) {
     const b = babState(d.id);
     const cur = stepIndex(lens, b.learned);
     if (cur >= st.length) return { kind: 'stepdone', step: st.length - 1, r: { answered: 0, correct: 0, wrongIds: [], rightIds: [] } };
-    if (b.reviewDue && b.learned > 0) return { kind: 'review', words: reviewSet(d, d.words.slice(0, b.learned)) };
-    return { kind: 'intro', step: cur };
+    if (b.reviewDue && b.learned > 0 && getOpts().review) return { kind: 'review', words: reviewSet(d, d.words.slice(0, b.learned), getOpts().reviewN) };
+    return introOrDrill(cur);
   };
+  /** Kenalan is skipped when switched off, or (mode "baru") when every word of the step was introduced before. */
+  function introOrDrill(step: number): Phase {
+    const o = getOpts();
+    if (o.intro === 'lewati') return { kind: 'drill', step };
+    if (o.intro === 'baru' && st[step].every(w => progress().words.has(w.id))) return { kind: 'drill', step };
+    return { kind: 'intro', step };
+  }
   const [ph, setPh] = useState<Phase>(start);
   const curStep = () => stepIndex(lens, babState(d.id).learned);
 
-  if (ph.kind === 'review') return <SingleView key="review" words={ph.words} retryWrong title={`${d.title} · ulang acak`} onExit={exit} onDone={(r) => {
+  if (ph.kind === 'review') return <SingleView key="review" words={ph.words} retryWrong skipAll="Lewati ulang acak" title={`${d.title} · ulang acak`} onExit={exit} onDone={(r) => {
     noteWrong(d.id, r.wrongIds, r.rightIds);
     setBab(d.id, { reviewDue: false });
     setPh(reviewTooWeak(r.answered, r.wrongIds.length) ? { kind: 'weak', r } : { kind: 'intro', step: curStep() });
@@ -343,17 +366,17 @@ function StepRun({ d }: { d: Deck }) {
         <p className="zl-hf-wordline"><Hz t={ws.map(w => w.f[0]).join('　')} /></p>
         <div className="zl-row-flex zl-gap-2 zl-wrap">
           <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh({ kind: 'fix', words: ws })}>Kuatkan dulu<ArrowRight size={16} /></button>
-          <button className="zl-btn zl-btn--secondary zl-btn--lg" onClick={() => setPh({ kind: 'intro', step: curStep() })}>Tetap lanjut</button>
+          <button className="zl-btn zl-btn--secondary zl-btn--lg" onClick={() => setPh(introOrDrill(curStep()))}>Tetap lanjut</button>
         </div>
       </div>
     );
   }
-  if (ph.kind === 'fix') return <DrillView key="fix" words={ph.words} title={`${d.title} · kuatkan`} onExit={exit} onDone={(r) => { noteWrong(d.id, [], r.rightIds.concat(r.wrongIds)); setPh({ kind: 'intro', step: curStep() }); }} />;
+  if (ph.kind === 'fix') return <DrillView key="fix" words={ph.words} title={`${d.title} · kuatkan`} onExit={exit} onDone={(r) => { noteWrong(d.id, [], r.rightIds.concat(r.wrongIds)); setPh(introOrDrill(curStep())); }} />;
   if (ph.kind === 'intro') return <IntroView key={`i${ph.step}`} words={st[ph.step]} title={`${d.title} · langkah ${ph.step + 1}/${st.length}`} onExit={exit} onDone={() => setPh({ kind: 'drill', step: ph.step })} />;
   if (ph.kind === 'drill') return <DrillView key={`d${ph.step}`} words={st[ph.step]} title={`${d.title} · langkah ${ph.step + 1}/${st.length}`} onExit={exit} onDone={(r) => {
     const learned = wordsBefore(lens, ph.step + 1);
     const last = ph.step + 1 >= st.length;
-    setBab(d.id, { learned: Math.max(babState(d.id).learned, learned), reviewDue: !last });
+    setBab(d.id, { learned: Math.max(babState(d.id).learned, learned), reviewDue: !last && getOpts().review });
     noteWrong(d.id, r.wrongIds, r.rightIds);
     setPh({ kind: 'stepdone', step: ph.step, r });
   }} />;
@@ -374,10 +397,12 @@ function StepRun({ d }: { d: Deck }) {
       <div className="zl-row-flex zl-gap-2 zl-wrap">
         {last
           ? <a className="zl-btn zl-btn--primary zl-btn--lg" href={deckHref(d.id, 'ujian')} autoFocus>Ujian bab ({d.words.length} kata)<ArrowRight size={16} /></a>
-          : <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh({ kind: 'review', words: reviewSet(d, d.words.slice(0, babState(d.id).learned)) })}>Ulang acak, lalu langkah {ph.step + 2}<ArrowRight size={16} /></button>}
+          : getOpts().review
+            ? <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh({ kind: 'review', words: reviewSet(d, d.words.slice(0, babState(d.id).learned), getOpts().reviewN) })}>Ulang acak, lalu langkah {ph.step + 2}<ArrowRight size={16} /></button>
+            : <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh(introOrDrill(ph.step + 1))}>Lanjut langkah {ph.step + 2}<ArrowRight size={16} /></button>}
         <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id)}>Selesai dulu</a>
       </div>
-      {!last && <p className="body-s zl-faint">Kalau berhenti sekarang, ulang acak menunggu saat kamu kembali.</p>}
+      {!last && getOpts().review && <p className="body-s zl-faint">Kalau berhenti sekarang, ulang acak menunggu saat kamu kembali.</p>}
     </div>
   );
 }
@@ -720,3 +745,61 @@ function SprintRun({ d, words }: { d: Deck; words: Word[] }) {
   );
 }
 
+
+// ================================================================ options
+const SIZE_OPTS = [5, 10, 15, 20].map(v => ({ value: v as 5 | 10 | 15 | 20, label: String(v) }));
+
+export function OptsPanel(_: { compact?: boolean }) {
+  const st = useHafal();
+  const o = st.opts;
+  const [open, setOpen] = useState(false);
+  const toggleKind = (q: QKind) => {
+    const kinds = o.kinds.includes(q) ? o.kinds.filter(k => k !== q) : [...o.kinds, q];
+    if (!kinds.length) { toast('Pilih minimal satu jenis soal.'); return; }
+    setOpts({ kinds });
+  };
+  const active = PRESETS.find(p => presetActive(o, p.opts));
+  return (
+    <section className="zl-panel zl-panel--pad zl-stack zl-gap-3 zl-hf-opts">
+      <button className="zl-hf-opts__head" onClick={() => setOpen(x => !x)} aria-expanded={open}>
+        <SlidersHorizontal size={18} /><span className="title-s">Atur cara belajar</span>
+        <span className="body-s zl-muted">{active ? active.label : 'Kustom'} · {st.size} kata/langkah · {o.tones ? 'nada dinilai' : 'tanpa nada'} · benar {o.need}×</span>
+        <span className="body-s zl-link zl-hf-opts__toggle">{open ? 'Tutup' : 'Ubah'}</span>
+      </button>
+      {open && (
+        <>
+          <div className="zl-hf-presets">
+            {PRESETS.map(p => (
+              <button key={p.id} className={`zl-hf-preset ${presetActive(o, p.opts) ? 'is-active' : ''}`} aria-pressed={presetActive(o, p.opts)} onClick={() => { setOpts(p.opts); toast(`Paket ${p.label} dipakai.`); }}>
+                <span className="title-s">{p.label}</span><span className="body-s zl-muted">{p.what}</span>
+              </button>
+            ))}
+          </div>
+          <div className="zl-hf-optgrid">
+            <Opt label="Nada"><Seg label="Nada" value={o.tones ? 'on' : 'off'} onChange={(v) => setOpts({ tones: v === 'on' })} options={[{ value: 'on', label: 'Dinilai' }, { value: 'off', label: 'Diabaikan' }]} /></Opt>
+            <Opt label="Benar berapa kali"><Seg label="Benar berapa kali" value={o.need} onChange={(v) => setOpts({ need: v })} options={[{ value: 1, label: '1×' }, { value: 2, label: '2×' }]} /></Opt>
+            <Opt label="Kata per langkah"><Seg label="Kata per langkah" value={st.size} onChange={(v) => setHafal({ size: v })} options={SIZE_OPTS} /></Opt>
+            <Opt label="Kenalan kata"><Seg label="Kenalan kata" value={o.intro} onChange={(v) => setOpts({ intro: v })} options={[{ value: 'selalu', label: 'Selalu' }, { value: 'baru', label: 'Kata baru' }, { value: 'lewati', label: 'Lewati' }]} /></Opt>
+            <Opt label="Cara tulis di kenalan"><Seg label="Cara tulis" value={o.strokes ? 'on' : 'off'} onChange={(v) => setOpts({ strokes: v === 'on' })} options={[{ value: 'on', label: 'Tampil' }, { value: 'off', label: 'Sembunyi' }]} /></Opt>
+            <Opt label="Ulang acak antarlangkah"><Seg label="Ulang acak" value={o.review ? o.reviewN : 0} onChange={(v) => setOpts(v === 0 ? { review: false } : { review: true, reviewN: v as 5 | 10 | 15 })} options={[{ value: 0, label: 'Tidak' }, { value: 5, label: '5' }, { value: 10, label: '10' }, { value: 15, label: '15' }]} /></Opt>
+            <Opt label="Urutan kata"><Seg label="Urutan kata" value={o.order} onChange={(v) => { setOpts({ order: v }); toast(v === 'acak' ? 'Kata diacak (urutan acaknya tetap sama setiap kali).' : 'Kata mengikuti urutan buku.'); }} options={[{ value: 'buku', label: 'Urutan buku' }, { value: 'acak', label: 'Acak' }]} /></Opt>
+          </div>
+          <div className="zl-stack zl-gap-2">
+            <span className="body-s zl-muted">Jenis soal</span>
+            <div className="zl-row-flex zl-gap-1 zl-wrap">
+              {ALL_Q.map(q => {
+                const off = q === 'pinyin-choice' && !o.tones;
+                return <button key={q} className={`zl-chip ${o.kinds.includes(q) && !off ? 'is-active' : ''}`} aria-pressed={o.kinds.includes(q) && !off} disabled={off} title={off ? 'Soal pilih nada mati saat nada diabaikan' : undefined} onClick={() => toggleKind(q)}>{o.kinds.includes(q) && !off && <Check size={12} weight="bold" />}{Q_LABEL[q]}</button>;
+              })}
+            </div>
+          </div>
+          <p className="body-s zl-faint">Berlaku untuk Hafal Bertahap, kuis, dan ujian. Saat belajar ada tombol Lewati, Sudah tahu, Lewati kenalan, dan Lewati ulang acak.{st.opts.order === 'acak' ? ' Mengubah urutan menggeser isi langkah; progres tetap dihitung per jumlah kata.' : ''}</p>
+        </>
+      )}
+    </section>
+  );
+}
+
+function Opt({ label, children }: { label: string; children: ReactNode }) {
+  return <div className="zl-hf-opt"><span className="body-s zl-muted">{label}</span>{children}</div>;
+}

@@ -31,7 +31,7 @@ Last updated: 2026-12-21. This file is the hand-off point: read it first when re
 - SRS: ts-fsrs per word per trace (R arti, P hanzi, A bunyi, T nada, W tulis per character); mastery Baru / Sedang (pencil) / Dikuasai (ink: R, P, T stability ≥ 21 days and 3 correct tones in a row). Reader lookups pull the meaning review closer.
 - Session composer: due / weak / new / reading / grammar shares for 5, 10, 15 minutes; no new words above 80 due; interleaving; time-up handling; 3-line summary; "minggu ini x/7 hari".
 - PWA: all content precached (≈2.7 MB), offline verified; IndexedDB with persistent-storage request; export/import JSON; weekly backup reminder.
-- Tests: `npm test` → 28 passing.
+- Tests: `npm test` → 32 passing.
 
 ## Hafal Hanzi 記漢字 (2026-12-21)
 Concept: tab "Mode Hafal Hanzi" in the concept doc. Route `#/hafal`.
@@ -40,6 +40,7 @@ Concept: tab "Mode Hafal Hanzi" in the concept doc. Route `#/hafal`.
 - Support modes: Kartu (3 directions, Lupa/Ragu/Ingat, swipe, keys 1–3/arrows, stars), Cocokkan (6 pairs, arti or pinyin, +2 s per mistake, record), Sprint 60 s (2 options, ends after 3 wrong in a row, record), Tulis (link to the stroke practice of that lesson).
 - Exercises reuse the session components plus two new kinds, `word-choice` (arti → kata) and `pinyin-choice` (tone variants). Distractors prefer look-alike hanzi, shared hanzi, homophones, then same class/lesson.
 - SRS: Hafal Bertahap, review and exam update the existing word traces (R, P, T, A) with full weight; Kartu "Lupa" only pulls the meaning review closer; Cocokkan and Sprint only log mistakes. Progress, stars and records live in `kv['hafal']` and are part of export/import.
+- **Flexible mode (v3, 2026-12-21)**: panel "Atur cara belajar" (collapsed by default, on the Hafal home and every deck page) with presets Lengkap / Tanpa nada / Arti saja / Ulang cepat, and options: tones graded or ignored (ignored = pinyin graded on letters, recorded on the sound trace, tone-choice questions off), question types (6), correct answers needed (1×/2×), intro (always / new words only / skip), stroke animation on/off, random review between steps (off/5/10/15), word order (book / seeded random), words per step (5/10/15/20). In-run buttons: Lewati, Sudah tahu, Lewati kenalan, Lewati soal, Lewati ulang acak; ladder "Lompat ke sini" for any later step.
 - Entry points: Latihan (2nd card), lesson page button "Hafal kata Bab n", Hari ini chip + "x kata hampir lupa" link, star toggle on word cards.
 - Code: `src/lib/hafalCore.ts` (pure, unit-tested), `src/lib/hafal.ts`, `src/screens/Hafal.tsx`, `src/styles/hafal.css`. E2E: full step → review → exam → kartu → cocokkan → sprint, desktop 1280 px and mobile 390 px, no runtime errors.
 

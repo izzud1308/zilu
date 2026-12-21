@@ -54,6 +54,7 @@ export type Exercise = {
   pairs?: { py: string; ids: string[] }[]; // minimal-pair groups
   ch?: string; // stroke character
   related?: string[]; // word/grammar ids for feedback links
+  lenientTone?: boolean; // pinyin graded on letters only (Hafal "tanpa nada")
 };
 
 // ---------- helpers ----------

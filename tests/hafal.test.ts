@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { chunk, stepIndex, wordsBefore, newDrill, answerDrill, drillDone, currentId, pickReview, reviewTooWeak, toneVariants, seeded } from '../src/lib/hafalCore';
+import { chunk, stepIndex, wordsBefore, newDrill, answerDrill, drillDone, currentId, pickReview, reviewTooWeak, toneVariants, seeded, skipDrill, knowDrill } from '../src/lib/hafalCore';
+import { comparePinyin } from '../src/lib/pinyin';
 
 describe('chunk', () => {
   it('splits into steps of the given size', () => {
@@ -83,5 +84,36 @@ describe('toneVariants', () => {
       expect(x).not.toEqual([['xi', 3], ['huan', 1]]);
     }
     expect(new Set(v.map(x => JSON.stringify(x))).size).toBe(3);
+  });
+});
+
+describe('flexible drill', () => {
+  it('needs only one correct answer when need = 1', () => {
+    let d = newDrill(['a', 'b', 'c'], seeded(7));
+    for (let k = 0; k < 3; k++) d = answerDrill(d, true, seeded(k), 1);
+    expect(drillDone(d)).toBe(true);
+  });
+  it('skip moves the word to the back without grading', () => {
+    const d = newDrill(['a', 'b', 'c'], seeded(8));
+    const first = currentId(d);
+    const s = skipDrill(d);
+    expect(s.queue[s.queue.length - 1]).toBe(first);
+    expect(s.answered).toBe(0);
+    expect(s.stage[first]).toBe(0);
+    expect(skipDrill(newDrill(['x']))).toEqual(newDrill(['x']));
+  });
+  it('"sudah tahu" removes the word and marks it learned', () => {
+    const d = newDrill(['a', 'b'], seeded(9));
+    const first = currentId(d);
+    const k = knowDrill(d);
+    expect(k.queue).not.toContain(first);
+    expect(k.stage[first]).toBe(2);
+  });
+  it('pinyin letters are checked separately from tones (tanpa nada)', () => {
+    const c = comparePinyin('xihuan', ['xǐ', 'huān']);
+    expect(c.letters).toBe(true);
+    expect(c.tones).toBe(false);
+    expect(comparePinyin('mai', ['mǎi']).letters).toBe(true);
+    expect(comparePinyin('mei', ['mǎi']).letters).toBe(false);
   });
 });
