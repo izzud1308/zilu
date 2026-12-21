@@ -73,3 +73,6 @@ At the user's request every part of the drill can be switched off or skipped (to
 
 ## D19 — "Tanpa tulis" is global (2026-12-21)
 The no-writing switch lives in Settings (shared with the Hafal panel) because typing and stroke writing also appear in daily sessions and lesson steps. Converted exercises keep the original memory trace; exercises with no fair choice equivalent are dropped. The exam simulation keeps its writing sections because it mirrors the real test.
+
+## D20 — Reading shown with meaning (2026-12-21)
+The user asked that memorisation not test meaning alone. Meaning options now show "pinyin — arti" by default, and a "Yang diuji" switch lets a round test meaning, reading, or both. "Cara baca → kata" records on the hanzi trace (P); toneless reading questions record on the sound trace (A).

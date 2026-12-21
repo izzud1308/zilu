@@ -98,7 +98,7 @@ async function makeKind(kind: ExKind, pool: Word[], maxL: number): Promise<Exerc
   switch (kind) {
     case 'meaning-choice': return byTrace('R', 0, kind);
     case 'meaning-type': return { ...wordExercise(w, 'R', 0), kind, options: undefined };
-    case 'word-choice': case 'pinyin-choice': return hafalExercise(w, kind);
+    case 'word-choice': case 'pinyin-choice': case 'sound-choice': return hafalExercise(w, kind);
     case 'hanzi-tiles': return byTrace('P', 0, kind);
     case 'hanzi-type': return { ...wordExercise(w, 'P', 3), kind, answer: w.f, options: undefined };
     case 'homophone': return byTrace('P', 0, kind);

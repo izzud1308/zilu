@@ -18,30 +18,36 @@ export type BabState = {
   wrong: string[]; // word ids answered wrong recently in this deck (cleared when answered right)
   exam?: { last: number; best: number; at: number };
 };
-export type QKind = 'meaning-choice' | 'word-choice' | 'pinyin-choice' | 'pinyin-type' | 'meaning-type' | 'listen-choice';
+export type QKind = 'meaning-choice' | 'word-choice' | 'pinyin-choice' | 'sound-choice' | 'pinyin-type' | 'meaning-type' | 'listen-choice';
+export type Focus = 'arti' | 'bunyi' | 'keduanya';
+/** Which side of a word a question tests: its meaning or how it is read. */
+export const Q_FOCUS: Record<QKind, 'arti' | 'bunyi'> = { 'meaning-choice': 'arti', 'word-choice': 'arti', 'meaning-type': 'arti', 'pinyin-choice': 'bunyi', 'sound-choice': 'bunyi', 'pinyin-type': 'bunyi', 'listen-choice': 'bunyi' };
 export const Q_LABEL: Record<QKind, string> = {
-  'meaning-choice': 'Hanzi → arti', 'word-choice': 'Arti → kata', 'pinyin-choice': 'Hanzi → pinyin (pilih nada)',
+  'meaning-choice': 'Hanzi → arti', 'word-choice': 'Arti → kata', 'pinyin-choice': 'Hanzi → cara baca', 'sound-choice': 'Cara baca → kata',
   'pinyin-type': 'Ketik pinyin', 'meaning-type': 'Ketik arti', 'listen-choice': 'Dengar → kata',
 };
-export const ALL_Q: QKind[] = ['meaning-choice', 'word-choice', 'pinyin-choice', 'pinyin-type', 'meaning-type', 'listen-choice'];
+export const ALL_Q: QKind[] = ['meaning-choice', 'word-choice', 'pinyin-choice', 'sound-choice', 'pinyin-type', 'meaning-type', 'listen-choice'];
 
 export type HafalOpts = {
   tones: boolean; // false = pinyin graded on letters only, no tone-choice questions
   kinds: QKind[];
+  focus: Focus;
   need: 1 | 2; // correct answers per word in a drill
   intro: 'selalu' | 'baru' | 'lewati';
   strokes: boolean; // stroke animation on the intro card
   review: boolean; // random review between steps
   reviewN: 5 | 10 | 15;
   order: 'buku' | 'acak';
+  show: 'arti' | 'baca'; // answer options: meaning only, or pinyin + meaning
 };
-export const DEFAULT_OPTS: HafalOpts = { tones: true, kinds: ['meaning-choice', 'word-choice', 'pinyin-choice', 'pinyin-type', 'listen-choice'], need: 2, intro: 'baru', strokes: true, review: true, reviewN: 10, order: 'buku' };
+export const DEFAULT_OPTS: HafalOpts = { tones: true, focus: 'keduanya', kinds: ['meaning-choice', 'word-choice', 'pinyin-choice', 'sound-choice', 'pinyin-type', 'listen-choice'], need: 2, intro: 'baru', strokes: true, review: true, reviewN: 10, order: 'buku', show: 'baca' };
 
 export const PRESETS: { id: string; label: string; what: string; opts: Partial<HafalOpts>; noWriting?: boolean }[] = [
   { id: 'lengkap', label: 'Lengkap', what: 'Semua soal, nada dinilai, benar 2×', opts: { ...DEFAULT_OPTS }, noWriting: false },
   { id: 'tanpa-tulis', label: 'Tanpa tulis', what: 'Tanpa mengetik atau menulis; cukup pilih', opts: { strokes: false }, noWriting: true },
-  { id: 'tanpa-nada', label: 'Tanpa nada', what: 'Pinyin cukup hurufnya', opts: { ...DEFAULT_OPTS, tones: false, kinds: ['meaning-choice', 'word-choice', 'pinyin-type', 'listen-choice'] } },
-  { id: 'arti', label: 'Arti saja', what: 'Hanzi ↔ arti, tanpa pinyin', opts: { ...DEFAULT_OPTS, tones: false, kinds: ['meaning-choice', 'word-choice', 'meaning-type'] } },
+  { id: 'tanpa-nada', label: 'Tanpa nada', what: 'Arti + cara baca, nada tidak dinilai', opts: { ...DEFAULT_OPTS, tones: false } },
+  { id: 'arti', label: 'Arti saja', what: 'Hanzi ↔ arti', opts: { ...DEFAULT_OPTS, focus: 'arti', show: 'arti', kinds: [...DEFAULT_OPTS.kinds, 'meaning-type'] } },
+  { id: 'bunyi', label: 'Cara baca saja', what: 'Hanzi ↔ pinyin dan suara', opts: { ...DEFAULT_OPTS, focus: 'bunyi' } },
   { id: 'cepat', label: 'Ulang cepat', what: 'Benar 1×, tanpa kenalan dan ulang acak', opts: { need: 1, intro: 'lewati', strokes: false, review: false } },
 ];
 export function presetActive(o: HafalOpts, p: Partial<HafalOpts>, noWriting?: boolean) {
@@ -68,7 +74,10 @@ export async function initHafal() {
   try {
     const row = await db.kv.get('hafal');
     const v = (row?.value as Partial<HafalState>) ?? {};
-    state = { ...DEFAULT, ...v, opts: { ...DEFAULT_OPTS, ...(v.opts ?? {}) } };
+    const o = { ...DEFAULT_OPTS, ...(v.opts ?? {}) };
+    // options saved before "cara baca" questions existed: switch the new question type on
+    if (v.opts && !('focus' in v.opts) && !o.kinds.includes('sound-choice')) o.kinds = [...o.kinds, 'sound-choice', ...(o.kinds.includes('pinyin-choice') ? [] : ['pinyin-choice' as QKind])];
+    state = { ...DEFAULT, ...v, opts: o };
   } catch { state = { ...DEFAULT }; }
   emit();
 }
@@ -199,6 +208,38 @@ export function lookalikes(w: Word, n = 3): Word[] {
   return out;
 }
 
+const plain = (p: string[]) => p.map(x => parseMarked(x).base.replace(/v/g, 'ü')).join('');
+export const plainPy = (w: Word) => plain(w.ps[0]);
+
+/** Words that sound close to `w` (same toneless syllables first, then same first syllable or initial), for "cara baca → kata". */
+export function soundAlikes(w: Word, n = 3): Word[] {
+  const c = content();
+  const me = plainPy(w);
+  const first = parseMarked(w.ps[0][0]).base;
+  const ini = first.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?/)?.[0] ?? '';
+  const pool = c.words.filter(x => x.id !== w.id && x.f[0] !== w.f[0] && (x.lesson === 'W' ? w.lesson === 'W' : (x.lesson as number) <= Math.max(lessonOf(w), 1) + 1));
+  const tiers = [
+    pool.filter(x => plainPy(x) === me),
+    pool.filter(x => parseMarked(x.ps[0][0]).base === first && x.ps[0].length === w.ps[0].length),
+    pool.filter(x => ini && parseMarked(x.ps[0][0]).base.startsWith(ini) && x.ps[0].length === w.ps[0].length && x.lesson === w.lesson),
+    lookalikes(w, 3),
+  ];
+  const out: Word[] = [];
+  for (const tier of tiers) for (const x of shuffleWith(tier)) {
+    if (out.length >= n) return out;
+    if (!out.some(o => o.f[0] === x.f[0]) && x.f[0] !== w.f[0]) out.push(x);
+  }
+  return out;
+}
+
+/** Toneless reading options: the readings of words that sound or look alike. */
+function plainOptions(w: Word): string[] {
+  const me = plainPy(w);
+  const opts = new Set([me]);
+  for (const x of [...soundAlikes(w, 6), ...lookalikes(w, 6)]) { if (opts.size >= 4) break; const p = plainPy(x); if (p !== me) opts.add(p); }
+  return shuffleWith([...opts]);
+}
+
 export function pinyinOptions(w: Word): string[] {
   const syls = w.ps[0].map(p => { const s = parseMarked(p); return [s.base, s.tone] as [string, number]; });
   const render = (v: [string, number][]) => v.map(([b, t]) => markSyl(b, t)).join('');
@@ -208,21 +249,27 @@ export function pinyinOptions(w: Word): string[] {
   return shuffleWith([...opts].slice(0, 4));
 }
 
+/** What an answer option shows for a word: its meaning, or "pinyin — meaning" when the option "cara baca" is on. */
+export const answerLabel = (w: Word, show = state.opts.show) => (show === 'baca' ? `${w.ps[0].join('')} — ${w.arti}` : w.arti);
+
 // ---------------------------------------------------------------- exercises
 let seq = 0;
 const k = (s: string) => `hf:${s}#${++seq}`;
-export const TRACE_OF: Partial<Record<ExKind, Trace>> = { 'meaning-choice': 'R', 'meaning-type': 'R', 'word-choice': 'P', 'pinyin-choice': 'T', 'pinyin-type': 'T', 'listen-choice': 'A' };
-/** Trace an answer is recorded on. Without tones, typed pinyin trains the sound (A), not the tone trace. */
-export const traceFor = (ex: Exercise): Trace => (ex.kind === 'pinyin-type' && ex.lenientTone ? 'A' : TRACE_OF[ex.kind] ?? 'R');
+export const TRACE_OF: Partial<Record<ExKind, Trace>> = { 'meaning-choice': 'R', 'meaning-type': 'R', 'word-choice': 'P', 'sound-choice': 'P', 'pinyin-choice': 'T', 'pinyin-type': 'T', 'listen-choice': 'A' };
+/** Trace an answer is recorded on. Without tones, pinyin questions train the sound (A), not the tone trace. */
+export const traceFor = (ex: Exercise): Trace => ((ex.kind === 'pinyin-type' || ex.kind === 'pinyin-choice') && ex.lenientTone ? 'A' : TRACE_OF[ex.kind] ?? 'R');
 
 export function hafalExercise(w: Word, kind: ExKind): Exercise {
   const base = { itemId: w.id, word: w, trace: TRACE_OF[kind] ?? 'R' } as const;
   switch (kind) {
     case 'meaning-type': return { ...base, key: k(`mt:${w.id}`), kind, answer: w.arti };
-    case 'meaning-choice': return { ...base, key: k(`mc:${w.id}`), kind, options: shuffleWith([w.arti, ...lookalikes(w).map(x => x.arti)]), answer: w.arti };
+    case 'meaning-choice': return { ...base, key: k(`mc:${w.id}`), kind, options: shuffleWith([answerLabel(w), ...lookalikes(w).map(x => answerLabel(x))]), answer: answerLabel(w) };
     case 'word-choice': return { ...base, key: k(`wc:${w.id}`), kind, options: shuffleWith([w.f[0], ...lookalikes(w).map(x => x.f[0])]), answer: w.f[0] };
     case 'listen-choice': return { ...base, key: k(`lc:${w.id}`), kind, options: shuffleWith([w.f[0], ...lookalikes(w).map(x => x.f[0])]), answer: w.f[0] };
-    case 'pinyin-choice': return { ...base, key: k(`pc:${w.id}`), kind, options: pinyinOptions(w), answer: w.ps[0].join('') };
+    case 'pinyin-choice': return state.opts.tones
+      ? { ...base, key: k(`pc:${w.id}`), kind, options: pinyinOptions(w), answer: w.ps[0].join('') }
+      : { ...base, key: k(`pc:${w.id}`), kind, trace: 'A', lenientTone: true, options: plainOptions(w), answer: plainPy(w) };
+    case 'sound-choice': return { ...base, key: k(`sc:${w.id}`), kind, lenientTone: !state.opts.tones, options: shuffleWith([w.f[0], ...soundAlikes(w).map(x => x.f[0])]), answer: w.f[0] };
     default: return { ...base, key: k(`py:${w.id}`), kind: 'pinyin-type', trace: state.opts.tones ? 'T' : 'A', answer: w.py[0], lenientTone: !state.opts.tones };
   }
 }
@@ -237,11 +284,11 @@ export const TYPED_Q: QKind[] = ['pinyin-type', 'meaning-type'];
 
 export function stageKind(w: Word, stage: 0 | 1 | 'mix'): ExKind {
   const o = state.opts;
-  const on = (q: QKind) => o.kinds.includes(q) && (q !== 'pinyin-choice' || o.tones) && (q !== 'listen-choice' || audioOk()) && !(getSettings().noWriting && TYPED_Q.includes(q));
+  const on = (q: QKind) => o.kinds.includes(q) && (o.focus === 'keduanya' || Q_FOCUS[q] === o.focus) && (q !== 'listen-choice' || audioOk()) && !(getSettings().noWriting && TYPED_Q.includes(q));
   const weights: Record<0 | 1 | 'mix', [QKind, number][]> = {
-    0: [['meaning-choice', 6], ['pinyin-choice', 2], ['listen-choice', 2]],
-    1: [['word-choice', 5], ['pinyin-type', typable(w) ? 4 : 0], ['meaning-type', 3], ['pinyin-choice', typable(w) ? 0 : 3]],
-    mix: [['word-choice', 4], ['meaning-choice', 3], ['pinyin-type', typable(w) ? 2 : 0], ['meaning-type', 1], ['listen-choice', 1], ['pinyin-choice', 1]],
+    0: [['meaning-choice', 5], ['pinyin-choice', 3], ['listen-choice', 2]],
+    1: [['word-choice', 4], ['sound-choice', 3], ['pinyin-type', typable(w) ? 3 : 0], ['meaning-type', 2], ['pinyin-choice', typable(w) ? 0 : 2]],
+    mix: [['word-choice', 3], ['meaning-choice', 3], ['pinyin-choice', 2], ['sound-choice', 2], ['pinyin-type', typable(w) ? 2 : 0], ['meaning-type', 1], ['listen-choice', 1]],
   };
   const use = (list: [QKind, number][]) => list.filter(([q, wt]) => wt > 0 && on(q));
   let list = use(weights[stage]);
@@ -267,7 +314,7 @@ export function adaptNoWriting<T extends SessionItem>(item: T): SessionItem | nu
   const ex = item as unknown as Exercise;
   const w = ex.word;
   if (!w || w.lesson === undefined) return null;
-  const to: Partial<Record<ExKind, ExKind>> = { 'meaning-type': 'meaning-choice', 'hanzi-type': 'word-choice', 'pinyin-type': state.opts.tones ? 'pinyin-choice' : 'word-choice', dictation: 'listen-choice', fill: 'word-choice' };
+  const to: Partial<Record<ExKind, ExKind>> = { 'meaning-type': 'meaning-choice', 'hanzi-type': 'word-choice', 'pinyin-type': 'pinyin-choice', dictation: 'listen-choice', fill: 'word-choice' };
   const kind = to[ex.kind];
   if (!kind) return null;
   const e = hafalExercise(w, kind);

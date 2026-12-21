@@ -6,12 +6,12 @@ import { introduceWord, logError, progress, Rating, recordLookup, resolveErrors,
 import { speak, stopSpeech } from '../lib/speech';
 import { writingChars } from '../lib/session';
 import { useSettings, setSettings } from '../lib/settings';
-import { ALL_Q, applyPreset, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
+import { answerLabel, pinyinOptions, plainPy, soundAlikes, ALL_Q, applyPreset, Q_FOCUS, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
 import { answerDrill, currentId, drillDone, knowDrill, newDrill, reviewTooWeak, shuffleWith, skipDrill, stepIndex, wordsBefore, type DrillState } from '../lib/hafalCore';
 import type { Exercise } from '../lib/exercises';
 import type { SessionItem } from '../lib/session';
 import type { Word } from '../lib/types';
-import { ExerciseView, type ExResult } from '../components/ExerciseView';
+import { ExerciseView, readingLabel, type ExResult } from '../components/ExerciseView';
 import { AudioBtn, Empty, Hz, Py, Seg, wordPy, pct, toast } from '../components/ui';
 
 // ================================================================ routing
@@ -246,7 +246,8 @@ function Tools({ children }: { children: ReactNode }) {
 }
 
 /** Words must each be answered right twice (recognise, then recall). Wrong answers return. */
-function DrillView({ words, title, onDone, onExit }: { words: Word[]; title: ReactNode; onDone: (r: QuizResult) => void; onExit: () => void }) {
+function DrillView({ words: given, title, onDone, onExit }: { words: Word[]; title: ReactNode; onDone: (r: QuizResult) => void; onExit: () => void }) {
+  const [words] = useState(given); // frozen for the whole drill
   const byId = useMemo(() => new Map(words.map(w => [w.id, w])), [words]);
   const [d, setD] = useState<DrillState>(() => newDrill(words.map(w => w.id)));
   const id = currentId(d);
@@ -279,7 +280,8 @@ function DrillView({ words, title, onDone, onExit }: { words: Word[]; title: Rea
 }
 
 /** One question per word; wrong ones are asked once more at the end (that second try is not graded for SRS). */
-function SingleView({ words, title, retryWrong, onDone, onExit, skipAll }: { words: Word[]; title: ReactNode; retryWrong: boolean; onDone: (r: QuizResult) => void; onExit: () => void; skipAll?: string }) {
+function SingleView({ words: given, title, retryWrong, onDone, onExit, skipAll }: { words: Word[]; title: ReactNode; retryWrong: boolean; onDone: (r: QuizResult) => void; onExit: () => void; skipAll?: string }) {
+  const [words] = useState(given);
   const [queue, setQueue] = useState(() => words.map(w => ({ w, retry: false })));
   const [i, setI] = useState(0);
   const res = useRef<QuizResult>({ answered: 0, correct: 0, wrongIds: [], rightIds: [] });
@@ -425,7 +427,7 @@ function RepeatStep({ d, step }: { d: Deck; step: number }) {
 
 function FreeDrill({ d, words }: { d: Deck; words: Word[] }) {
   const [round, setRound] = useState(0);
-  const order = useMemo(() => shuffleWith(words), [words]);
+  const [order] = useState(() => shuffleWith(words)); // frozen: the deck list is rebuilt on every progress update
   const batch = order.slice(round * 10, round * 10 + 10);
   const [r, setR] = useState<QuizResult | null>(null);
   const exit = () => { stopSpeech(); go(`/hafal/${d.id}`); };
@@ -435,7 +437,7 @@ function FreeDrill({ d, words }: { d: Deck; words: Word[] }) {
 }
 
 function ExamRun({ d, words }: { d: Deck; words: Word[] }) {
-  const order = useMemo(() => shuffleWith(words), [words]);
+  const [order] = useState(() => shuffleWith(words)); // frozen: the deck list is rebuilt on every progress update
   const [r, setR] = useState<QuizResult | null>(null);
   const exit = () => { stopSpeech(); go(`/hafal/${d.id}`); };
   if (!r) return <SingleView words={order} retryWrong={false} title={`${d.title} · ujian`} onExit={exit} onDone={(x) => {
@@ -599,11 +601,11 @@ function pickSix(words: Word[]): Word[] {
 
 function MatchRun({ d, words }: { d: Deck; words: Word[] }) {
   const [round, setRound] = useState(0);
-  const [side, setSide] = useState<'arti' | 'pinyin'>('arti');
+  const [side, setSide] = useState<'arti' | 'pinyin' | 'baca'>(() => (getOpts().show === 'baca' ? 'baca' : 'arti'));
   const six = useMemo(() => pickSix(words.length >= 4 ? words : [...words, ...lookalikes(words[0], 5)]), [round]); // eslint-disable-line react-hooks/exhaustive-deps
   const tiles = useMemo<Tile[]>(() => shuffleWith(six.flatMap(w => [
     { id: `z:${w.id}`, wid: w.id, side: 'zh' as const, label: w.f[0] },
-    { id: `i:${w.id}`, wid: w.id, side: 'id' as const, label: side === 'arti' ? w.arti : w.ps[0].join('') },
+    { id: `i:${w.id}`, wid: w.id, side: 'id' as const, label: side === 'arti' ? w.arti : side === 'pinyin' ? w.ps[0].join('') : answerLabel(w, 'baca') },
   ])), [six, side]);
   const [sel, setSel] = useState<Tile | null>(null);
   const [gone, setGone] = useState<Set<string>>(new Set());
@@ -640,7 +642,7 @@ function MatchRun({ d, words }: { d: Deck; words: Word[] }) {
     <div className="zl-session">
       <Bar title={`${d.title} · cocokkan`} left={<span className="zl-row-flex zl-gap-1"><Timer size={14} />{(elapsed / 1000).toFixed(1)} dtk</span>} onExit={() => go(`/hafal/${d.id}`)} />
       <div className="zl-row-flex zl-gap-2 zl-wrap" style={{ justifyContent: 'space-between' }}>
-        <Seg label="Pasangan" value={side} onChange={(v) => { setSide(v); restart(); }} options={[{ value: 'arti', label: 'Kata ↔ arti' }, { value: 'pinyin', label: 'Kata ↔ pinyin' }]} />
+        <Seg label="Pasangan" value={side} onChange={(v) => { setSide(v); restart(); }} options={[{ value: 'baca', label: 'Kata ↔ baca + arti' }, { value: 'arti', label: 'Kata ↔ arti' }, { value: 'pinyin', label: 'Kata ↔ pinyin' }]} />
         <span className="body-s zl-muted zl-num">{rec !== undefined ? `Rekor ${(rec / 1000).toFixed(1)} dtk` : 'Belum ada rekor'} · salah +2 dtk</span>
       </div>
       {final ? (
@@ -653,7 +655,7 @@ function MatchRun({ d, words }: { d: Deck; words: Word[] }) {
         <div className="zl-hf-match">
           {tiles.map(t => (
             <button key={t.id} className={`zl-hf-tile ${t.side === 'zh' ? 'is-zh' : side === 'pinyin' ? 'is-py' : ''} ${sel?.id === t.id ? 'is-sel' : ''} ${gone.has(t.wid) ? 'is-gone' : ''} ${bad.includes(t.id) ? 'is-bad' : ''}`} disabled={gone.has(t.wid)} onClick={() => tap(t)}>
-              {t.side === 'zh' ? <Hz t={t.label} /> : t.label}
+              {t.side === 'zh' ? <Hz t={t.label} /> : <span className="zl-hf-tile__label">{readingLabel(t.label)}</span>}
             </button>
           ))}
         </div>
@@ -674,12 +676,20 @@ function SprintRun({ d, words }: { d: Deck; words: Word[] }) {
   const [over, setOver] = useState<{ best: boolean; reason: 'time' | 'miss' } | null>(null);
   const [flash, setFlash] = useState<'ok' | 'bad' | null>(null);
   const bag = useRef<Word[]>([]);
+  const [side, setSide] = useState<'arti' | 'baca'>(() => (getOpts().focus === 'bunyi' ? 'baca' : 'arti'));
+  const sideRef = useRef(side);
+  sideRef.current = side;
   const nextQ = () => {
     if (!bag.current.length) bag.current = shuffleWith(words);
     const w = bag.current.pop()!;
+    if (sideRef.current === 'baca') {
+      const tones = getOpts().tones;
+      const right = tones ? w.ps[0].join('') : plainPy(w);
+      const wrong = tones ? pinyinOptions(w).find(o => o !== right) : soundAlikes(w, 3).map(plainPy).find(o => o !== right);
+      return { w, opts: shuffleWith([right, wrong ?? '—']), right };
+    }
     const other = lookalikes(w, 1)[0];
-    const opts = shuffleWith([w.arti, other?.arti ?? '—']);
-    return { w, opts };
+    return { w, opts: shuffleWith([answerLabel(w), other ? answerLabel(other) : '—']), right: answerLabel(w) };
   };
   const [q, setQ] = useState(nextQ);
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 100); return () => clearInterval(t); }, []);
@@ -688,7 +698,7 @@ function SprintRun({ d, words }: { d: Deck; words: Word[] }) {
     if (over) return;
     const best = setRecord(d.id, 'sprint', finalScore);
     if (finalWrong.length) noteWrong(d.id, finalWrong);
-    finalWrong.forEach(id => logError('arti', id, 'sprint'));
+    finalWrong.forEach(id => logError(sideRef.current === 'baca' ? 'homofon' : 'arti', id, 'sprint'));
     setOver({ best, reason });
   };
   useEffect(() => { if (started && left <= 0 && !over) end('time'); }); // eslint-disable-line react-hooks/exhaustive-deps
@@ -696,7 +706,7 @@ function SprintRun({ d, words }: { d: Deck; words: Word[] }) {
   const choose = (k: number) => {
     if (over) return;
     if (!started) setStarted(Date.now());
-    const ok = q.opts[k] === q.w.arti;
+    const ok = q.opts[k] === q.right;
     setFlash(ok ? 'ok' : 'bad'); setTimeout(() => setFlash(null), 180);
     if (ok) { setScore(s => s + 1); setStreakBad(0); }
     else {
@@ -733,13 +743,14 @@ function SprintRun({ d, words }: { d: Deck; words: Word[] }) {
     <div className="zl-session">
       <Bar title={`${d.title} · sprint`} left={<span className="zl-row-flex zl-gap-1"><Timer size={14} />{Math.ceil(left / 1000)} dtk</span>} onExit={() => go(`/hafal/${d.id}`)} />
       <div className="zl-hf-timebar"><span style={{ width: `${(left / LIMIT) * 100}%` }} /></div>
+      {!started && <Seg label="Jawaban sprint" value={side} onChange={(v) => { setSide(v); sideRef.current = v; setQ(nextQ()); }} options={[{ value: 'arti', label: getOpts().show === 'baca' ? 'Pilih cara baca + arti' : 'Pilih arti' }, { value: 'baca', label: 'Pilih cara baca saja' }]} />}
       <div className="zl-row-flex zl-gap-3" style={{ justifyContent: 'space-between' }}>
         <span className="title-m zl-num">Skor {score}</span>
         <span className="body-s zl-muted zl-num">{rec !== undefined ? `Rekor ${rec}` : 'Belum ada rekor'} · {streakBad > 0 ? `${streakBad}/3 salah beruntun` : 'jawab secepat mungkin'}</span>
       </div>
       <div className={`zl-hf-sprint ${flash ? 'is-' + flash : ''}`}><Hz t={q.w.f[0]} s={q.w.fs[0]} className="zl-flash__zh" /></div>
       <div className="zl-hf-sprint__opts">
-        {q.opts.map((o, k) => <button key={k} className="zl-btn zl-btn--secondary zl-btn--xl" onClick={() => choose(k)}><span className="zl-kbd">{k === 0 ? '←' : '→'}</span>{o}</button>)}
+        {q.opts.map((o, k) => <button key={k} className={`zl-btn zl-btn--secondary zl-btn--xl ${side === 'baca' ? 'zl-py' : ''}`} onClick={() => choose(k)}><span className="zl-kbd">{k === 0 ? '←' : '→'}</span><span className="zl-hf-sprint__label">{readingLabel(o)}</span></button>)}
       </div>
       {!started && <p className="body-s zl-faint" style={{ textAlign: 'center' }}>Waktu 60 detik mulai saat jawaban pertama. Tiga salah berturut-turut mengakhiri sprint.</p>}
     </div>
@@ -765,7 +776,7 @@ export function OptsPanel(_: { compact?: boolean }) {
     <section className="zl-panel zl-panel--pad zl-stack zl-gap-3 zl-hf-opts">
       <button className="zl-hf-opts__head" onClick={() => setOpen(x => !x)} aria-expanded={open}>
         <SlidersHorizontal size={18} /><span className="title-s">Atur cara belajar</span>
-        <span className="body-s zl-muted">{active ? active.label : 'Kustom'} · {st.size} kata/langkah · {o.tones ? 'nada dinilai' : 'tanpa nada'}{set.noWriting ? ' · tanpa tulis' : ''} · benar {o.need}×</span>
+        <span className="body-s zl-muted">{active ? active.label : 'Kustom'} · {st.size} kata/langkah · {o.focus === 'keduanya' ? 'arti + cara baca' : o.focus === 'arti' ? 'arti saja' : 'cara baca saja'} · {o.tones ? 'nada dinilai' : 'tanpa nada'}{set.noWriting ? ' · tanpa tulis' : ''} · benar {o.need}×</span>
         <span className="body-s zl-link zl-hf-opts__toggle">{open ? 'Tutup' : 'Ubah'}</span>
       </button>
       {open && (
@@ -779,6 +790,8 @@ export function OptsPanel(_: { compact?: boolean }) {
           </div>
           <div className="zl-hf-optgrid">
             <Opt label="Nada"><Seg label="Nada" value={o.tones ? 'on' : 'off'} onChange={(v) => setOpts({ tones: v === 'on' })} options={[{ value: 'on', label: 'Dinilai' }, { value: 'off', label: 'Diabaikan' }]} /></Opt>
+            <Opt label="Yang diuji"><Seg label="Yang diuji" value={o.focus} onChange={(v) => setOpts({ focus: v })} options={[{ value: 'keduanya', label: 'Arti + cara baca' }, { value: 'arti', label: 'Arti' }, { value: 'bunyi', label: 'Cara baca' }]} /></Opt>
+            <Opt label="Pilihan arti ditulis"><Seg label="Pilihan arti ditulis" value={o.show} onChange={(v) => setOpts({ show: v })} options={[{ value: 'baca', label: 'Cara baca + arti' }, { value: 'arti', label: 'Arti saja' }]} /></Opt>
             <Opt label="Menjawab"><Seg label="Menjawab" value={set.noWriting ? 'pilih' : 'ketik'} onChange={(v) => setSettings({ noWriting: v === 'pilih' })} options={[{ value: 'ketik', label: 'Pilih & ketik' }, { value: 'pilih', label: 'Pilih saja (tanpa tulis)' }]} /></Opt>
             <Opt label="Benar berapa kali"><Seg label="Benar berapa kali" value={o.need} onChange={(v) => setOpts({ need: v })} options={[{ value: 1, label: '1×' }, { value: 2, label: '2×' }]} /></Opt>
             <Opt label="Kata per langkah"><Seg label="Kata per langkah" value={st.size} onChange={(v) => setHafal({ size: v })} options={SIZE_OPTS} /></Opt>
@@ -791,8 +804,8 @@ export function OptsPanel(_: { compact?: boolean }) {
             <span className="body-s zl-muted">Jenis soal</span>
             <div className="zl-row-flex zl-gap-1 zl-wrap">
               {ALL_Q.map(q => {
-                const off = (q === 'pinyin-choice' && !o.tones) || (set.noWriting && TYPED_Q.includes(q));
-                return <button key={q} className={`zl-chip ${o.kinds.includes(q) && !off ? 'is-active' : ''}`} aria-pressed={o.kinds.includes(q) && !off} disabled={off} title={off ? (q === 'pinyin-choice' ? 'Soal pilih nada mati saat nada diabaikan' : 'Soal ketik mati saat tanpa tulis') : undefined} onClick={() => toggleKind(q)}>{o.kinds.includes(q) && !off && <Check size={12} weight="bold" />}{Q_LABEL[q]}</button>;
+                const off = (o.focus !== 'keduanya' && Q_FOCUS[q] !== o.focus) || (set.noWriting && TYPED_Q.includes(q));
+                return <button key={q} className={`zl-chip ${o.kinds.includes(q) && !off ? 'is-active' : ''}`} aria-pressed={o.kinds.includes(q) && !off} disabled={off} title={off ? (set.noWriting && TYPED_Q.includes(q) ? 'Soal ketik mati saat tanpa tulis' : `Tidak dipakai saat yang diuji hanya ${o.focus === 'arti' ? 'arti' : 'cara baca'}`) : undefined} onClick={() => toggleKind(q)}>{o.kinds.includes(q) && !off && <Check size={12} weight="bold" />}{Q_LABEL[q]}</button>;
               })}
             </div>
           </div>

@@ -5,7 +5,7 @@ import type { Grammar, GrammarDrill, Sentence, Text, Tok, Trace, Word } from './
 
 export type ExKind =
   // Kata
-  | 'meaning-choice' | 'meaning-type' | 'word-choice' | 'pinyin-choice' | 'hanzi-tiles' | 'hanzi-type' | 'homophone' | 'pinyin-type' | 'classifier' | 'stroke'
+  | 'meaning-choice' | 'meaning-type' | 'word-choice' | 'pinyin-choice' | 'sound-choice' | 'hanzi-tiles' | 'hanzi-type' | 'homophone' | 'pinyin-type' | 'classifier' | 'stroke'
   // Bunyi
   | 'tone-tap' | 'minimal-pair' | 'listen-choice' | 'dictation' | 'shadowing' | 'listening'
   // Kalimat
@@ -14,7 +14,7 @@ export type ExKind =
   | 'reading' | 'dialog';
 
 export const EX_LABEL: Record<ExKind, string> = {
-  'meaning-choice': 'Hanzi → arti', 'meaning-type': 'Hanzi → arti', 'word-choice': 'Arti → kata', 'pinyin-choice': 'Hanzi → pinyin', 'hanzi-tiles': 'Arti → hanzi', 'hanzi-type': 'Arti → hanzi',
+  'meaning-choice': 'Hanzi → arti', 'meaning-type': 'Hanzi → arti', 'word-choice': 'Arti → kata', 'pinyin-choice': 'Hanzi → pinyin', 'sound-choice': 'Pinyin → kata', 'hanzi-tiles': 'Arti → hanzi', 'hanzi-type': 'Arti → hanzi',
   homophone: 'Pinyin → hanzi', 'pinyin-type': 'Hanzi → pinyin bernada', classifier: 'Pasangan kata satuan', stroke: 'Tulis goresan',
   'tone-tap': 'Kenali nada', 'minimal-pair': 'Pasangan minimal', 'listen-choice': 'Dengar → kata', dictation: 'Dikte', shadowing: 'Shadowing',
   listening: 'Pemahaman dengar', reorder: 'Susun ulang kalimat', fill: 'Isi titik-titik', correct: 'Koreksi kesalahan',
@@ -23,7 +23,7 @@ export const EX_LABEL: Record<ExKind, string> = {
 };
 
 export const EX_FAMILY: Record<ExKind, 'kata' | 'bunyi' | 'kalimat' | 'teks'> = {
-  'meaning-choice': 'kata', 'meaning-type': 'kata', 'word-choice': 'kata', 'pinyin-choice': 'kata', 'hanzi-tiles': 'kata', 'hanzi-type': 'kata', homophone: 'kata', 'pinyin-type': 'kata', classifier: 'kata', stroke: 'kata',
+  'meaning-choice': 'kata', 'meaning-type': 'kata', 'word-choice': 'kata', 'pinyin-choice': 'kata', 'sound-choice': 'kata', 'hanzi-tiles': 'kata', 'hanzi-type': 'kata', homophone: 'kata', 'pinyin-type': 'kata', classifier: 'kata', stroke: 'kata',
   'tone-tap': 'bunyi', 'minimal-pair': 'bunyi', 'listen-choice': 'bunyi', dictation: 'bunyi', shadowing: 'bunyi', listening: 'bunyi',
   reorder: 'kalimat', fill: 'kalimat', correct: 'kalimat', transform: 'kalimat', 'pattern-choice': 'kalimat', 'translate-zh': 'kalimat', 'translate-id': 'kalimat',
   reading: 'teks', dialog: 'teks',
@@ -31,7 +31,7 @@ export const EX_FAMILY: Record<ExKind, 'kata' | 'bunyi' | 'kalimat' | 'teks'> = 
 
 /** Rough seconds per exercise, used to fill timed sessions. */
 export const EX_SECONDS: Record<ExKind, number> = {
-  'meaning-choice': 7, 'meaning-type': 12, 'word-choice': 8, 'pinyin-choice': 8, 'hanzi-tiles': 12, 'hanzi-type': 15, homophone: 9, 'pinyin-type': 14, classifier: 10, stroke: 30,
+  'meaning-choice': 7, 'meaning-type': 12, 'word-choice': 8, 'pinyin-choice': 8, 'sound-choice': 8, 'hanzi-tiles': 12, 'hanzi-type': 15, homophone: 9, 'pinyin-type': 14, classifier: 10, stroke: 30,
   'tone-tap': 10, 'minimal-pair': 8, 'listen-choice': 9, dictation: 30, shadowing: 20, listening: 60,
   reorder: 22, fill: 15, correct: 25, transform: 25, 'pattern-choice': 12, 'translate-zh': 35, 'translate-id': 25, reading: 120, dialog: 30,
 };

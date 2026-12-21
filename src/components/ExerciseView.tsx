@@ -50,7 +50,7 @@ export function ExerciseView({ item, onNext, overridesLeft }: { item: SessionIte
   };
   return (
     <div className={`zl-ex ${fb ? (fb.result.correct ? 'is-ok' : 'is-bad') : ''}`}>
-      <p className="zl-ex__kind zl-eyebrow">{ex.lenientTone ? 'Hanzi → pinyin (tanpa nada)' : EX_LABEL[ex.kind]}{ex.word && ex.word.lesson !== 'W' ? ` · Bab ${ex.word.lesson}` : ex.grammar ? ` · Bab ${ex.grammar.lesson}` : ''}</p>
+      <p className="zl-ex__kind zl-eyebrow">{ex.lenientTone && ex.kind === 'pinyin-type' ? 'Hanzi → pinyin (tanpa nada)' : ex.lenientTone && ex.kind === 'pinyin-choice' ? 'Hanzi → cara baca' : EX_LABEL[ex.kind]}{ex.word && ex.word.lesson !== 'W' ? ` · Bab ${ex.word.lesson}` : ex.grammar ? ` · Bab ${ex.grammar.lesson}` : ''}</p>
       <Body ex={ex} done={!!fb} finish={finish} />
       {fb && <FeedbackPanel fb={fb} overridesLeft={TYPED.has(ex.kind) ? overridesLeft : 0} onNext={(override) => onNext(override ? { ...fb.result, correct: true, rating: Rating.Good, overridden: true, errorKind: undefined } : fb.result)} />}
     </div>
@@ -116,6 +116,7 @@ function Body({ ex, done, finish }: { ex: Exercise; done: boolean; finish: (f: F
     case 'meaning-type': return <MeaningType ex={ex} done={done} finish={finish} />;
     case 'word-choice': return <WordChoice ex={ex} done={done} finish={finish} />;
     case 'pinyin-choice': return <PinyinChoice ex={ex} done={done} finish={finish} />;
+    case 'sound-choice': return <SoundChoice ex={ex} done={done} finish={finish} />;
     case 'hanzi-tiles': case 'hanzi-type': return <HanziProduce ex={ex} done={done} finish={finish} />;
     case 'homophone': return <Homophone ex={ex} done={done} finish={finish} />;
     case 'pinyin-type': return <PinyinType ex={ex} done={done} finish={finish} />;
@@ -177,14 +178,22 @@ function Answer({ done, onSubmit, placeholder, zh, initial = '' }: { done: boole
 }
 
 // ---------------------------------------------------------------- Kata
+/** Options written as "pinyin — arti" show the pinyin in the pinyin style. */
+export function readingLabel(o: string): ReactNode {
+  const i = o.indexOf(' — ');
+  if (i < 0) return o;
+  return <><span className="zl-py zl-choice__py">{o.slice(0, i)}</span><span>{o.slice(i + 3)}</span></>;
+}
+
 function MeaningChoice({ ex, done, finish }: P) {
   const w = ex.word!;
+  const ans = typeof ex.answer === 'string' && ex.answer ? ex.answer : w.arti;
   const [picked, setPicked] = useState<string | null>(null);
   return (
     <>
       <div className="zl-ex__prompt"><Hz t={w.f[0]} s={w.fs[0]} className="zl-ex__hanzi" /><AudioBtn text={w.f[0]} size="md" /></div>
-      <p className="zl-ex__q">Apa artinya?</p>
-      <Choices options={ex.options!} done={done} answer={w.arti} picked={picked} onPick={(o) => { setPicked(o); finish({ result: R(o === w.arti, o === w.arti ? {} : { errorKind: 'arti' }), answer: wordAnswer(ex), audio: w.f[0], links: wordLinks(ex) }); }} />
+      <p className="zl-ex__q">{ans.includes(' — ') ? 'Bagaimana cara bacanya, dan apa artinya?' : 'Apa artinya?'}</p>
+      <Choices options={ex.options!} done={done} answer={ans} picked={picked} render={readingLabel} onPick={(o) => { setPicked(o); finish({ result: R(o === ans, o === ans ? {} : { errorKind: 'arti' }), answer: wordAnswer(ex), audio: w.f[0], links: wordLinks(ex) }); }} />
     </>
   );
 }
@@ -213,12 +222,30 @@ function PinyinChoice({ ex, done, finish }: P) {
   return (
     <>
       <div className="zl-ex__prompt"><Hz t={w.f[0]} s={w.fs[0]} className="zl-ex__hanzi" /></div>
-      <p className="zl-ex__q">Bagaimana pinyinnya? Perhatikan nadanya.</p>
+      <p className="zl-ex__q">{ex.lenientTone ? 'Bagaimana cara bacanya?' : 'Bagaimana pinyinnya? Perhatikan nadanya.'}</p>
       <Choices options={ex.options!} done={done} answer={ans} picked={picked} render={(o) => <span className="zl-py title-m">{o}</span>} onPick={(o) => {
         setPicked(o);
         const ok = o === ans;
         const sameLetters = o.normalize('NFD').replace(/[\u0300-\u036f]/g, '') === ans.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         finish({ result: R(ok, ok ? { toneOk: true } : { toneOk: false, errorKind: sameLetters ? 'nada' : 'homofon' }), yours: <span className="zl-py">{o}</span>, answer: wordAnswer(ex), audio: w.f[0], links: wordLinks(ex) });
+      }} />
+    </>
+  );
+}
+
+function SoundChoice({ ex, done, finish }: P) {
+  const w = ex.word!;
+  const [picked, setPicked] = useState<string | null>(null);
+  const plain = w.ps[0].map(p => p.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC')).join('');
+  return (
+    <>
+      <div className="zl-ex__prompt zl-ex__prompt--text">{ex.lenientTone ? <p className="display-m zl-py">{plain}</p> : <Py {...wordPy(w)} className="display-m" />}<AudioBtn text={w.f[0]} size="md" /></div>
+      <p className="zl-ex__q">Kata mana yang dibaca begini?</p>
+      <Choices options={ex.options!} done={done} answer={w.f[0]} picked={picked} render={(o) => <Hz t={o} className="zl-choice__zh" />} onPick={(o) => {
+        setPicked(o);
+        const other = content().byForm.get(o)?.[0];
+        const ok = o === w.f[0];
+        finish({ result: R(ok, ok ? {} : { errorKind: 'homofon' }), yours: other ? <><Hz t={o} className="zl-fb__zh" /><Py {...wordPy(other)} /><span>— {other.arti}</span></> : <Hz t={o} />, answer: wordAnswer(ex), audio: w.f[0], links: wordLinks(ex) });
       }} />
     </>
   );
