@@ -82,3 +82,6 @@ The user wanted the two-sided card format they know: hanzi on one side, reading 
 
 ## D22 — Group tests every N steps (2026-12-21)
 Asked for "tes per berapa sesi" inside a lesson: after every 3 steps (configurable, or off) all words of those steps are tested together before moving on, and any set of steps can be tested by hand. A leftover single step joins the previous group. The group test stands in for that step's random review.
+
+## D23 — Word-class and theme decks (2026-12-22)
+Besides lessons, Hafal groups words by the book's word classes (computed from `cls`) and by hand-curated themes (`topics.yaml`, reviewed in the build). Function words without a natural theme stay reachable through the word-class groups. A scope suffix `@n` limits a group to lessons 0–n so a learner can drill only what has been taught; each scope keeps separate progress.

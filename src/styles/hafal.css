@@ -133,3 +133,5 @@ a.zl-btn.is-disabled { pointer-events: none; background: var(--ink-100); color: 
 .zl-hf-check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 2px 20px; padding: 8px 12px; border: 1px dashed var(--persimmon-300); border-radius: var(--radius-md); background: var(--persimmon-50); color: var(--persimmon-700); }
 .zl-hf-check:not(.is-open) { opacity: .7; }
 .zl-hf-check .zl-btn { margin-left: auto; }
+
+.zl-hf-groupbar { display: flex; flex-direction: column; gap: var(--space-3); }

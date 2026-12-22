@@ -63,8 +63,11 @@ export function presetActive(o: HafalOpts, p: Partial<HafalOpts>, noWriting?: bo
   return (Object.keys(p) as (keyof HafalOpts)[]).every(k => JSON.stringify(k === 'kinds' ? [...(p.kinds ?? [])].sort() : p[k]) === JSON.stringify(k === 'kinds' ? [...o.kinds].sort() : o[k]));
 }
 
+export type Grouping = 'bab' | 'jenis' | 'tema';
 export type HafalState = {
   opts: HafalOpts;
+  group: Grouping; // how the Hafal home lists decks
+  scope: number | null; // for jenis/tema decks: only lessons 0..scope (null = all)
   size: StepSize;
   bab: Record<string, BabState>;
   stars: string[];
@@ -73,7 +76,7 @@ export type HafalState = {
   cardDir: 'kata' | 'arti' | 'audio';
 };
 
-const DEFAULT: HafalState = { opts: DEFAULT_OPTS, size: 10, bab: {}, stars: [], records: {}, cardDir: 'kata' };
+const DEFAULT: HafalState = { opts: DEFAULT_OPTS, group: 'bab', scope: null, size: 10, bab: {}, stars: [], records: {}, cardDir: 'kata' };
 let state: HafalState = { ...DEFAULT };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach(l => l());
@@ -147,6 +150,20 @@ export function deck(id: string): Deck {
     const l = c.book.lessons.find(x => x.n === n);
     return { id, title: n === 0 ? 'Bab 0 · Pelafalan' : `Bab ${n}`, zh: l?.zh, words: ordered(id, c.words.filter(w => w.lesson === n)), ladder: true };
   }
+  const cat = /^(jk|tm)-([a-z]+)(?:@(\d+))?$/.exec(id);
+  if (cat) {
+    const [, kind, key, sc] = cat;
+    const scope = sc === undefined ? null : Number(sc);
+    const inScope = (w: Word) => w.lesson !== 'W' && (scope === null || (w.lesson as number) <= scope);
+    const range = scope === null ? '' : ` · Bab 0–${scope}`;
+    if (kind === 'jk') {
+      const g = CLASS_GROUPS.find(x => x.id === key);
+      return { id, title: (g?.title ?? key) + range, zh: g?.zh, words: ordered(id, c.words.filter(w => inScope(w) && !!g?.cls.includes(w.cls))), ladder: true };
+    }
+    const t = c.topics.find(x => x.id === key);
+    const words = (t?.words ?? []).map(wid => c.wordById.get(wid)!).filter(w => w && inScope(w));
+    return { id, title: (t?.title ?? key) + range, zh: t?.zh, words: ordered(id, words), ladder: true };
+  }
   if (id === 'kelas') return { id, title: 'Kata instruksi kelas', words: ordered(id, c.words.filter(w => w.lesson === 'W')), ladder: true };
   if (id === 'bintang') return { id, title: 'Berbintang', words: state.stars.map(s => c.wordById.get(s)!).filter(Boolean), ladder: false };
   if (id === 'lemah') return { id, title: 'Kata lemahku', words: weakWords(20), ladder: false };
@@ -166,6 +183,28 @@ function ordered(id: string, words: Word[]) {
 }
 
 export const steps = (d: Deck) => chunk(d.words, state.size);
+
+/** Word-class groups for "per jenis kata" (classes as in 時代華語). */
+export const CLASS_GROUPS: { id: string; title: string; zh: string; cls: string[] }[] = [
+  { id: 'kerja', title: 'Kata kerja', zh: '動詞 V', cls: ['v', 'vst', 'vaux'] },
+  { id: 'sifat', title: 'Kata sifat (Vs)', zh: '形容詞 Vs', cls: ['vs'] },
+  { id: 'benda', title: 'Kata benda', zh: '名詞 N', cls: ['n'] },
+  { id: 'satuan', title: 'Kata satuan', zh: '量詞 M', cls: ['m'] },
+  { id: 'keterangan', title: 'Kata keterangan', zh: '副詞 Adv', cls: ['adv'] },
+  { id: 'bilangan', title: 'Bilangan', zh: '數詞 Num', cls: ['num'] },
+  { id: 'ganti', title: 'Kata ganti & penunjuk', zh: '代詞 Pron/Det', cls: ['pron', 'det'] },
+  { id: 'tempat', title: 'Kata tempat', zh: '地方詞', cls: ['tempat'] },
+  { id: 'tugas', title: 'Partikel, kata depan & sambung', zh: '虛詞 Ptc/Prep/Conj', cls: ['ptc', 'prep', 'konj'] },
+  { id: 'ungkapan', title: 'Sapaan & ungkapan', zh: '問候語', cls: ['sapaan', 'frasa'] },
+];
+
+/** Deck ids for the current grouping and scope. */
+export function groupDecks(group: Grouping, scope: number | null): string[] {
+  const sc = scope === null ? '' : `@${scope}`;
+  if (group === 'jenis') return CLASS_GROUPS.map(g => `jk-${g.id}${sc}`);
+  if (group === 'tema') return content().topics.map(t => `tm-${t.id}${sc}`);
+  return [...content().book.lessons.map(l => String(l.n)), 'kelas'];
+}
 
 /** Words that need attention: open errors, misses in Hafal, low recall of the meaning trace. */
 export function weakWords(limit = 20): Word[] {

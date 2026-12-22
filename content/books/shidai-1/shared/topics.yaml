@@ -1,0 +1,108 @@
+# Themes for Hafal Hanzi "per tema". Each entry lists words by form; "form/kelas" picks one sense
+# when a form has several (家/n = rumah, 家/m = kata satuan). A word may sit in several themes.
+# The build checks that every listed word exists in the lexicon.
+
+- id: angka
+  judul: Angka & jumlah
+  zh: 數字
+  kata: [一, 二, 三, 四, 五, 六, 七, 八, 九, 十, 幾/num, 兩, 百, 千, 萬, 零, 多/num, 半, 多少, 一共, 一些, 一點, 每, 有的, 公斤, 斤]
+
+- id: waktu
+  judul: Waktu & tanggal
+  zh: 時間
+  kata: [點/m, 幾點, 分, 現在, 今天, 明天, 昨天, 後天, 前天, 星期, 星期天, 週末, 月, 號, 日, 天/n, 年, 去年, 今年, 明年, 早上, 上午, 中午, 下午, 晚上, 時間, 時候, 平常, 以後, 最近, 有的時候, 歲, 生日]
+
+- id: orang
+  judul: Keluarga & orang
+  zh: 家人與人
+  kata: [人, 老師, 學生, 同學, 朋友, 大家, 先生, 太太, 小姐, 媽媽, 爸爸, 孩子, 家人, 哥哥, 姐姐, 弟弟, 妹妹, 女生, 男生, 女, 男, 店員, 司機, 位]
+
+- id: negara
+  judul: Negara & kota
+  zh: 國家城市
+  kata: [國, 日本, 臺灣, 中國, 美國, 英國, 印尼, 韓國, 台北, 桃園, 中文, 英文]
+
+- id: makan
+  judul: Makanan & minuman
+  zh: 吃的喝的
+  kata: [吃, 喝, 水, 茶, 紅茶, 綠茶, 奶茶, 珍珠奶茶, 咖啡, 果汁, 牛奶, 飲料, 下午茶, 水果, 飯, 早飯, 午飯, 晚飯, 做飯, 麵, 牛肉麵, 小籠包, 三明治, 蛋, 蛋糕, 點心, 甜點, 冰淇淋, 巧克力, 甜, 好吃, 好喝, 難吃, 難喝, 餓, 渴, 點/v, 碗, 杯, 杯子, 瓶, 瓶子]
+
+- id: belanja
+  judul: Belanja & uang
+  zh: 買東西
+  kata: [買, 賣, 錢, 塊, 元, 多少錢, 便宜, 貴, 一共, 找錢, 找@4, 給, 送, 禮物, 東西, 店, 商店, 書店, 百貨公司, 超級市場, 市場, 店員, 錢包, 皮包, 牌子, 種]
+
+- id: tempat
+  judul: Bangunan & tempat
+  zh: 建築與地方
+  kata: [學校, 圖書館, 公司, 書店, 餐廳, 飯館, 咖啡廳, 飲料店, 電影院, 飯店, 旅館, 郵局, 超級市場, 市場, 百貨公司, 機場, 火車站, 車站, 站, 教室, 宿舍, 房子, 棟, 樓, 樓上, 樓下, 電梯, 樓梯, 地方, 家/n]
+
+- id: rumah
+  judul: Rumah & perabot
+  zh: 家裡與家具
+  kata: [家/n, 房子, 房間, 客廳, 臥室, 廚房, 浴室, 廁所, 洗手間, 家具, 桌子, 椅子, 張, 沙發, 床, 窗戶, 門, 電視, 台, 冰箱, 冷氣, 電腦, 手機, 機器, 間, 開, 關]
+
+- id: posisi
+  judul: Posisi & arah
+  zh: 方位
+  kata: [這裡, 那裡, 哪裡, 在, 裡, 外, 上/n, 下/n, 前, 後, 旁邊, 附近, 遠, 近, 樓上, 樓下, 從, 到/prep]
+
+- id: hewan
+  judul: Hewan
+  zh: 動物
+  kata: [狗, 貓, 鳥, 雞, 老鼠, 魚, 馬, 豬, 大象, 牛, 羊, 隻, 條, 匹, 頭]
+
+- id: olahraga
+  judul: Olahraga
+  zh: 運動
+  kata: [運動, 球, 打, 網球, 籃球, 棒球, 足球, 踢, 打網球, 打籃球, 打棒球, 踢足球, 騎, 腳踏車, 騎腳踏車, 跑, 跑步, 游泳, 爬山, 跳舞, 比賽]
+
+- id: hobi
+  judul: Hobi & hiburan
+  zh: 興趣
+  kata: [興趣, 聽, 音樂, 唱歌, 歌, 首, 畫畫, 畫, 看, 電影, 部, 電影院, 上網, 玩, 休息, 曬太陽, 書, 雜誌, 有趣, 好聽, 難聽]
+
+- id: transportasi
+  judul: Transportasi & perjalanan
+  zh: 交通
+  kata: [去, 來, 回, 到/v, 走, 走路, 坐, 上車, 下車, 開車, 停車, 騎, 車, 公車, 計程車, 捷運, 火車, 火車站, 車站, 站, 線, 飛機, 飛, 起飛, 機場, 司機, 輛, 架, 路, 街, 地圖, 地址, 住]
+
+- id: pos
+  judul: Surat & pos
+  zh: 郵局
+  kata: [郵局, 寄, 信, 信封, 封, 地址]
+
+- id: pakaian
+  judul: Pakaian & aksesori
+  zh: 衣服
+  kata: [穿, 衣服, 件, 裙子, 褲子, 毛衣, 大衣, 外套, 鞋子, 皮鞋, 拖鞋, 襪子, 雙, 帽子, 眼鏡, 錶, 皮包, 牌子, 流行]
+
+- id: warna
+  judul: Warna
+  zh: 顏色
+  kata: [顏色, 紅, 紅色, 白, 白色, 綠, 綠色, 藍, 藍色, 黃, 黃色, 黑, 黑色]
+
+- id: alam
+  judul: Cuaca, musim & alam
+  zh: 天氣與自然
+  kata: [天氣, 熱, 冷, 春天, 夏天, 秋天, 冬天, 太陽, 海, 海邊, 山, 風景, 花, 朵, 氣]
+
+- id: sekolah
+  judul: Sekolah & belajar
+  zh: 學校生活
+  kata: [學校, 老師, 學生, 同學, 課, 上課, 下課, 教室, 宿舍, 圖書館, 書, 本, 鉛筆, 筆, 枝, 中文, 英文, 學, 學習, 說, 說話, 懂, 知道, 問題, 難, 容易, 好學, 難學]
+
+- id: penampilan
+  judul: Penampilan & ukuran
+  zh: 外表與大小
+  kata: [大, 小, 高, 矮, 胖, 瘦, 長, 短, 新, 舊, 年輕, 老, 漂亮, 可愛, 好看, 難看, 帥, 美, 醜]
+
+- id: perasaan
+  judul: Perasaan & keadaan
+  zh: 感覺
+  kata: [好/vs, 快樂, 開心, 高興, 忙, 累, 餓, 渴, 有空, 舒服, 方便, 有趣, 怕, 喜歡, 愛, 覺得, 不錯]
+
+- id: harian
+  judul: Kegiatan sehari-hari
+  zh: 日常生活
+  kata: [起床, 睡覺, 吃, 喝, 做飯, 做, 休息, 上課, 下課, 回, 住, 等, 幫, 找@5, 買, 穿, 上網, 打, 開, 關, 寄]

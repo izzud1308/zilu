@@ -265,6 +265,29 @@ for (const bookId of books) {
     perLesson[L] = { words: ws.length, usedInTexts: used.length, texts: textsOut.filter(t => t.lesson === L).length, unused: ws.filter(e => !wordUse.get(e.id)).map(e => e.forms[0]) };
   }
 
+  // ---------- themes for Hafal "per tema" ----------
+  const topicsFile = path.join(root, 'shared', 'topics.yaml');
+  const topics = [];
+  if (fs.existsSync(topicsFile)) {
+    const YAML = require('yaml');
+    const order = new Map(lexOut.map((e, i) => [e.id, i]));
+    for (const t of YAML.parse(fs.readFileSync(topicsFile, 'utf8'))) {
+      const ids = new Set();
+      for (const spec of t.kata || []) {
+        const m = /^([^/@]+)(?:\/([a-z]+))?(?:@(\d+))?$/.exec(String(spec));
+        if (!m) { err(`tema ${t.id}: format kata tidak dikenal: ${spec}`); continue; }
+        const [, form, cls, lesson] = m;
+        const hits = lexOut.filter(e => e.f.includes(form) && e.cls !== 'instruksi' && (!cls || e.cls === cls) && (lesson === undefined || e.lesson === Number(lesson)));
+        if (!hits.length) err(`tema ${t.id}: ${spec} tidak ada di leksikon`);
+        hits.forEach(h => ids.add(h.id));
+      }
+      if (ids.size < 5) warn(`tema ${t.id}: hanya ${ids.size} kata`);
+      topics.push({ id: t.id, title: t.judul, zh: t.zh, words: [...ids].sort((a, b) => order.get(a) - order.get(b)) });
+    }
+    const covered = new Set(topics.flatMap(t => t.words));
+    console.log(`  tema: ${topics.length} tema, ${covered.size} kata bertema`);
+  }
+
   if (!CHECK_ONLY) {
     const out = path.join(ROOT, 'public/content', bookId);
     fs.rmSync(out, { recursive: true, force: true });
@@ -293,6 +316,7 @@ for (const bookId of books) {
       if (fs.existsSync(src)) fs.copyFileSync(src, path.join(out, 'strokes', `${x}.json`));
     }
     w('phonetics.json', { polyphones, minimalPairs, homophones, confusables });
+    w('topics.json', topics);
   }
   manifest.books.push({ id: bookId, title: book.title, lessons: book.lessons.length, words: entries.length, texts: textsOut.length, grammar: grammar.length });
 

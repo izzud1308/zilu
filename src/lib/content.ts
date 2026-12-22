@@ -16,7 +16,10 @@ export type BookData = {
   phonetics: Phonetics;
   sentences: Sentence[];
   s2t: Map<string, string>; // simplified char → traditional char (from the lexicon)
+  topics: Topic[]; // themes for Hafal "per tema"
 };
+
+export type Topic = { id: string; title: string; zh: string; words: string[] };
 
 type State = { status: 'loading' | 'ready' | 'error'; data?: BookData; error?: string };
 let state: State = { status: 'loading' };
@@ -33,7 +36,7 @@ export async function loadContent(bookId?: string) {
   try {
     const manifest = await getJson<{ books: { id: string }[] }>('manifest.json');
     const id = bookId ?? manifest.books[0].id;
-    const [book, words, names, grammar, chars, texts, phonetics, sentences] = await Promise.all([
+    const [book, words, names, grammar, chars, texts, phonetics, sentences, topics] = await Promise.all([
       getJson<Book>(`${id}/book.json`),
       getJson<Word[]>(`${id}/lexicon.json`),
       getJson<Name[]>(`${id}/names.json`),
@@ -42,6 +45,7 @@ export async function loadContent(bookId?: string) {
       getJson<TextMeta[]>(`${id}/texts/index.json`),
       getJson<Phonetics>(`${id}/phonetics.json`),
       getJson<Sentence[]>(`${id}/sentences.json`),
+      getJson<Topic[]>(`${id}/topics.json`).catch(() => [] as Topic[]),
     ]);
     const s2t = new Map<string, string>();
     for (const [c, info] of Object.entries(chars)) if (info.s) s2t.set(info.s, c);
@@ -54,7 +58,7 @@ export async function loadContent(bookId?: string) {
     }
     state = {
       status: 'ready',
-      data: { book, words, wordById, byForm, names, grammar, grammarById: new Map(grammar.map(g => [g.id, g])), chars, texts, phonetics, sentences, s2t },
+      data: { book, words, wordById, byForm, names, grammar, grammarById: new Map(grammar.map(g => [g.id, g])), chars, texts, phonetics, sentences, s2t, topics },
     };
   } catch (e) {
     state = { status: 'error', error: String(e) };

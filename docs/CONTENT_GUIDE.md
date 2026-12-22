@@ -61,3 +61,6 @@ Writing standards:
 1. Add the lesson to `book.json` and create `lessons/LNN/words.tsv`.
 2. For a new book, create `content/books/<new-id>/` with the same structure. If it introduces new hanzi, download the full Make Me a Hanzi `dictionary.txt` to `scripts/.mmah-dictionary.txt` once; the build refreshes the committed subset.
 3. `npm run content:check`, then `npm run build`.
+
+## Themes for Hafal Hanzi (`shared/topics.yaml`)
+Each theme has `id`, `judul` (Indonesian title), `zh` and `kata`: a list of word forms. Use `form/kelas` (e.g. `家/n`) or `form@bab` (e.g. `找@4`) when a form has several senses. A word may appear in several themes. `npm run content` fails on a form that is not in the lexicon and warns on a theme with fewer than 5 words.

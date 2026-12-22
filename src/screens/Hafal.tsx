@@ -6,7 +6,7 @@ import { introduceWord, logError, progress, Rating, recordLookup, resolveErrors,
 import { speak, stopSpeech } from '../lib/speech';
 import { writingChars } from '../lib/session';
 import { useSettings, setSettings } from '../lib/settings';
-import { saveCheck, ASK_LABEL, ASK_SHORT, type Ask, answerLabel, pinyinOptions, plainPy, soundAlikes, ALL_Q, applyPreset, Q_FOCUS, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
+import { groupDecks, saveCheck, ASK_LABEL, ASK_SHORT, type Ask, answerLabel, pinyinOptions, plainPy, soundAlikes, ALL_Q, applyPreset, Q_FOCUS, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
 import { answerDrill, checkGroups, currentId, drillDone, groupEndingAt, knowDrill, newDrill, parseSteps, reviewTooWeak, shuffleWith, skipDrill, stepIndex, stepsKey, wordsBefore, type DrillState } from '../lib/hafalCore';
 import type { Exercise } from '../lib/exercises';
 import type { SessionItem } from '../lib/session';
@@ -41,21 +41,22 @@ function BackLink({ to, label }: { to: string; label: string }) {
   return <a href={'#' + to} className="zl-btn zl-btn--ghost zl-btn--sm" style={{ alignSelf: 'flex-start' }}><ArrowLeft size={14} />{label}</a>;
 }
 
+/** Lessons have a "bab" exam; word-class and theme decks an exam of the group. */
+const examName = (d: Deck) => (/^\d+$/.test(d.id) || d.id === 'kelas' ? 'Ujian bab' : 'Ujian kelompok');
+
 const deckHref = (id: string, mode?: string, q = '') => `#/hafal/${id}${mode ? '/' + mode : ''}${q ? '?' + q : ''}`;
 
 // ================================================================ home
 export function HafalHome() {
-  const c = content();
   const st = useHafal();
   const weak = useMemo(() => weakWords(20).length, []);
-  const lessons = c.book.lessons;
   const last = st.last && st.last.deck !== 'lemah' && st.last.deck !== 'bintang' ? getDeck(st.last.deck) : null;
   return (
     <div className="zl-page">
       <header className="zl-pagehead">
         <p className="zl-eyebrow">Latihan · Hafal Hanzi</p>
         <h1 className="display-l">記漢字</h1>
-        <p className="body-l zl-muted">Hafalkan kosakata per bab sedikit demi sedikit: {st.size} kata baru, kuis sampai hafal{st.opts.review ? ', ulang acak' : ''}, lalu tambah lagi. Di akhir bab ada ujian.</p>
+        <p className="body-l zl-muted">Hafalkan kosakata {st.group === 'jenis' ? 'per jenis kata' : st.group === 'tema' ? 'per tema' : 'per bab'} sedikit demi sedikit: {st.size} kata baru, kuis sampai hafal{st.opts.review ? ', ulang acak' : ''}, lalu tambah lagi. Di akhir {st.group === 'bab' ? 'bab' : 'kelompok'} ada ujian.</p>
       </header>
       <div className="zl-hf-top">
         {last && last.ladder && <ContinueCard d={last} />}
@@ -63,11 +64,11 @@ export function HafalHome() {
         <a className="zl-modecard" href={deckHref('bintang')}><span className="zl-modecard__icon"><Star size={20} /></span><span className="title-m">Berbintang</span><span className="body-s zl-muted">{st.stars.length} kata yang kamu tandai</span></a>
       </div>
       <OptsPanel />
+      <GroupBar />
       <div className="zl-hf-grid">
-        {lessons.map(l => <BabCard key={l.n} d={getDeck(String(l.n))} />)}
-        <BabCard d={getDeck('kelas')} />
+        {groupDecks(st.group, st.scope).map(id => getDeck(id)).filter(d => d.words.length > 0).map(d => <BabCard key={d.id} d={d} />)}
       </div>
-      <GabunganPicker />
+      {st.group === 'bab' && <GabunganPicker />}
     </div>
   );
 }
@@ -76,7 +77,7 @@ function ContinueCard({ d }: { d: Deck }) {
   const b = babState(d.id);
   const st = getSteps(d);
   const i = stepIndex(st.map(s => s.length), b.learned);
-  const label = i >= st.length ? 'Ujian bab' : b.reviewDue && getOpts().review ? `Ulang acak, lalu langkah ${i + 1}` : `Langkah ${i + 1} dari ${st.length}`;
+  const label = i >= st.length ? examName(d) : b.reviewDue && getOpts().review ? `Ulang acak, lalu langkah ${i + 1}` : `Langkah ${i + 1} dari ${st.length}`;
   return (
     <a className="zl-modecard zl-hf-continue" href={i >= st.length ? deckHref(d.id, 'ujian') : deckHref(d.id, 'belajar')}>
       <span className="zl-modecard__icon"><Play size={20} weight="fill" /></span>
@@ -177,7 +178,7 @@ function Ladder({ d }: { d: Deck }) {
   const cur = stepIndex(lens, b.learned);
   const finished = cur >= st.length;
   const groups = checkGroups(st.length, getOpts().checkEvery);
-  const cta = finished ? { href: deckHref(d.id, 'ujian'), label: b.exam ? 'Ujian bab lagi' : 'Ujian bab' }
+  const cta = finished ? { href: deckHref(d.id, 'ujian'), label: b.exam ? `${examName(d)} lagi` : examName(d) }
     : { href: deckHref(d.id, 'belajar'), label: b.reviewDue && getOpts().review ? `Ulang acak, lalu langkah ${cur + 1}` : b.learned === 0 ? 'Mulai langkah 1' : `Lanjut langkah ${cur + 1}` };
   return (
     <section className="zl-stack zl-gap-4">
@@ -211,7 +212,7 @@ function Ladder({ d }: { d: Deck }) {
           );
         })}
         <li className={`zl-hf-step is-exam ${finished ? 'is-now' : 'is-later'}`}>
-          <div className="zl-hf-step__row"><span className="zl-hf-step__num"><Exam size={14} /></span><span className="title-s">Ujian bab · {d.words.length} kata acak</span>{b.exam && <span className="zl-badge zl-num">terakhir {pct(b.exam.last)}</span>}</div>
+          <div className="zl-hf-step__row"><span className="zl-hf-step__num"><Exam size={14} /></span><span className="title-s">{examName(d)} · {d.words.length} kata acak</span>{b.exam && <span className="zl-badge zl-num">terakhir {pct(b.exam.last)}</span>}</div>
         </li>
       </ol>
     </section>
@@ -428,7 +429,7 @@ function StepRun({ d }: { d: Deck }) {
       </ul>
       <div className="zl-row-flex zl-gap-2 zl-wrap">
         {last
-          ? <a className="zl-btn zl-btn--primary zl-btn--lg" href={deckHref(d.id, 'ujian')} autoFocus>Ujian bab ({d.words.length} kata)<ArrowRight size={16} /></a>
+          ? <a className="zl-btn zl-btn--primary zl-btn--lg" href={deckHref(d.id, 'ujian')} autoFocus>{examName(d)} ({d.words.length} kata)<ArrowRight size={16} /></a>
           : getOpts().review && !ph.check
             ? <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh({ kind: 'review', words: reviewSet(d, d.words.slice(0, babState(d.id).learned), getOpts().reviewN) })}>Ulang acak, lalu langkah {ph.step + 2}<ArrowRight size={16} /></button>
             : <button className="zl-btn zl-btn--primary zl-btn--lg" autoFocus onClick={() => setPh(introOrDrill(ph.step + 1))}>Lanjut langkah {ph.step + 2}<ArrowRight size={16} /></button>}
@@ -895,6 +896,30 @@ function StepPicker({ d }: { d: Deck }) {
         <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => setSel([])} disabled={!sel.length}>Kosongkan</button>
         <a className={`zl-btn zl-btn--primary ${sel.length ? '' : 'is-disabled'}`} aria-disabled={!sel.length} href={sel.length ? deckHref(d.id, 'ujian', `steps=${stepsKey(sel)}`) : undefined}>Tes {n} kata<ArrowRight size={16} /></a>
       </div>
+    </section>
+  );
+}
+
+// ================================================================ grouping: per bab / per jenis kata / per tema
+function GroupBar() {
+  const st = useHafal();
+  const c = content();
+  return (
+    <section className="zl-hf-groupbar">
+      <div className="zl-hf-ask is-large">
+        <span className="body-s zl-muted">Kelompokkan</span>
+        <Seg label="Kelompokkan" value={st.group} onChange={(v) => setHafal({ group: v })} options={[{ value: 'bab', label: 'Per bab' }, { value: 'jenis', label: 'Per jenis kata' }, { value: 'tema', label: 'Per tema' }]} />
+      </div>
+      {st.group !== 'bab' && (
+        <div className="zl-hf-ask is-large">
+          <span className="body-s zl-muted">Cakupan</span>
+          <div className="zl-row-flex zl-gap-1 zl-wrap">
+            <button className={`zl-chip ${st.scope === null ? 'is-active' : ''}`} aria-pressed={st.scope === null} onClick={() => setHafal({ scope: null })}>Semua bab</button>
+            {c.book.lessons.filter(l => l.n >= 1 && l.n < c.book.lessons.length - 1).map(l => <button key={l.n} className={`zl-chip ${st.scope === l.n ? 'is-active' : ''}`} aria-pressed={st.scope === l.n} onClick={() => setHafal({ scope: l.n })}>Bab 0–{l.n}</button>)}
+          </div>
+          <span className="body-s zl-faint">{st.group === 'jenis' ? 'Kata dikelompokkan menurut jenis kata di buku (V, Vs, N, M, …).' : 'Kata dikelompokkan menurut tema; satu kata bisa ada di beberapa tema.'} Setiap kelompok tetap dibagi {st.size} kata per langkah, dengan progres sendiri.</span>
+        </div>
+      )}
     </section>
   );
 }
