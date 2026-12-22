@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Flag, Pause, Play, SpeakerHigh, CheckCircle, BookOpenText, Barbell, TextAa, Headphones, Eye } from '@phosphor-icons/react';
+import { ArrowLeft, Flag, Pause, Play, SpeakerHigh, CheckCircle, BookOpenText, Barbell, TextAa, Headphones, Eye, SkipBack, SkipForward, ArrowCounterClockwise } from '@phosphor-icons/react';
 import { content, loadText } from '../lib/content';
-import { useSettings, setSettings } from '../lib/settings';
+import { getSettings, useSettings, setSettings } from '../lib/settings';
 import { mastery, recordLookup, useProgress, introduceWord } from '../lib/srs';
 import { readability, writingChars } from '../lib/session';
 import { speak, speakQueue } from '../lib/speech';
@@ -18,7 +18,7 @@ export const GENRE: Record<string, string> = {
 };
 export const LEVEL = ['', 'Pendek', 'Sedang', 'Panjang'];
 /** Rough listening time at the default speech rate (about 3 hanzi per second, plus pauses between lines). */
-export const listenMinutes = (chars: number) => Math.max(1, Math.round(chars / 150));
+export const listenMinutes = (chars: number, lines = 0, rate = getSettings().speechRate) => Math.max(1, Math.round((chars / (3 * rate) + lines * 0.45) / 60));
 
 // ---------------- library ----------------
 export function Library() {
@@ -55,7 +55,7 @@ export function Library() {
           <div className="zl-series__track">
             {longs.map(t => (
               <a key={t.id} href={`#/read/${t.id}`} className={`zl-series__ep ${read.has(t.id) ? 'is-read' : ''}`}>
-                <span className="zl-eyebrow">Bab {t.lesson} · {t.chars} 字 · ±{listenMinutes(t.chars)} mnt audio</span>
+                <span className="zl-eyebrow">Bab {t.lesson} · {t.chars} 字 · ±{listenMinutes(t.chars, t.lines)} mnt audio</span>
                 <span className="zl-zh title-m">{z(t.title, t.titleS)}</span>
                 <span className="body-s zl-muted">{t.titleId}</span>
               </a>
@@ -119,6 +119,9 @@ export function Reader({ id }: { id: string }) {
   const [showTr, setShowTr] = useState<Set<number>>(new Set());
   const [listen, setListen] = useState(false); // mode dengar: text hidden until revealed
   const [shown, setShown] = useState<Set<number>>(new Set());
+  const [style, setStyle] = useState<'penuh' | 'kalimat'>('penuh'); // mode dengar: whole story like an audiobook, or line by line
+  const [pos, setPos] = useState(0); // line the full-story player is at (resume point)
+  const [heard, setHeard] = useState(false); // the whole story was played to the end
   const stopRef = useRef<() => void>(() => {});
   const wide = useMedia('(min-width: 1024px)');
   const meta = c.texts.find(t => t.id === id);
@@ -138,8 +141,10 @@ export function Reader({ id }: { id: string }) {
 
   const playFrom = (start: number) => {
     stopRef.current();
-    stopRef.current = speakQueue(text.lines.slice(start).map(l => ({ text: l.zh, pause: 450 })), i => { setPlaying(start + i); document.getElementById(`ln-${start + i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, () => setPlaying(null));
+    stopRef.current = speakQueue(text.lines.slice(start).map(l => ({ text: l.zh, pause: 450 })), i => { setPlaying(start + i); setPos(start + i); document.getElementById(`ln-${start + i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, () => { setPlaying(null); if (start + text.lines.length - start >= text.lines.length) { setPos(0); setHeard(true); } });
   };
+  const pause = () => { stopRef.current(); setPlaying(null); };
+  const full = listen && style === 'penuh';
   const playAll = () => {
     if (playing !== null) { stopRef.current(); setPlaying(null); return; }
     playFrom(0);
@@ -171,7 +176,7 @@ export function Reader({ id }: { id: string }) {
           </div>
           <ol className="zl-rail__lines">
             {text.lines.map((l, i) => (
-              <li key={i}><a href={`#/read/${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`ln-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }} className={playing === i ? 'is-active' : ''}><span className="zl-num zl-faint">{i + 1}</span> {listen && !shown.has(i) ? <span className="zl-faint">kalimat {i + 1}</span> : <span className="zl-zh">{z(l.zh, l.zhs).slice(0, 10)}…</span>}</a></li>
+              <li key={i}><a href={`#/read/${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`ln-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }} className={playing === i ? 'is-active' : ''}><span className="zl-num zl-faint">{i + 1}</span> {listen && (full || !shown.has(i)) ? <span className="zl-faint">kalimat {i + 1}</span> : <span className="zl-zh">{z(l.zh, l.zhs).slice(0, 10)}…</span>}</a></li>
             ))}
           </ol>
           {newWords.length > 0 && <div className="zl-stack zl-gap-2"><span className="zl-eyebrow">Kata baru (Expanded)</span>{newWords.map(([w, a]) => <span key={w} className="body-s"><span className="zl-zh zl-m-new">{z(w)}</span> {a}</span>)}</div>}
@@ -191,7 +196,8 @@ export function Reader({ id }: { id: string }) {
           <p className="body-l zl-muted">{text.titleId}</p>
         </header>
         <div className="zl-reader__toolbar" role="toolbar" aria-label="Pengaturan baca">
-          <Switch checked={listen} onChange={v => { setListen(v); setShown(new Set()); }} label="Mode dengar" />
+          <Switch checked={listen} onChange={v => { pause(); setListen(v); setShown(new Set()); }} label="Mode dengar" />
+          {listen && <Seg label="Cara mendengar" value={style} onChange={v => { pause(); setStyle(v); }} options={[{ value: 'penuh', label: 'Satu cerita penuh' }, { value: 'kalimat', label: 'Per kalimat' }]} />}
           <Switch checked={s.pinyin} onChange={v => setSettings({ pinyin: v })} label="Pinyin" />
           <Switch checked={s.translation} onChange={v => setSettings({ translation: v })} label="Terjemahan" />
           <Switch checked={s.status} onChange={v => setSettings({ status: v })} label="Status kata" />
@@ -201,12 +207,18 @@ export function Reader({ id }: { id: string }) {
             <TextAa size={16} className="zl-faint" />
             <input type="range" min={20} max={36} step={2} value={s.readerSize} onChange={e => setSettings({ readerSize: Number(e.target.value) })} aria-label="Ukuran hanzi" />
           </span>
-          <button className="zl-btn zl-btn--secondary zl-btn--sm" onClick={playAll}>{playing !== null ? <><Pause size={14} />Berhenti</> : <><Play size={14} />Putar semua</>}</button>
+          {!full && <button className="zl-btn zl-btn--secondary zl-btn--sm" onClick={playAll}>{playing !== null ? <><Pause size={14} />Berhenti</> : <><Play size={14} />Putar semua</>}</button>}
         </div>
         {text.genre === 'panjang' && !listen && <p className="zl-reader__hint body-s"><Headphones size={16} /> Latih listening: nyalakan <button className="zl-link" onClick={() => setListen(true)}>Mode dengar</button>, putar ceritanya tanpa melihat teks, lalu buka kalimat yang belum tertangkap.</p>}
-        {listen && <p className="zl-reader__hint body-s"><Headphones size={16} /> Mode dengar: teks disembunyikan. Tekan <b>Putar semua</b> atau dengarkan per kalimat, lalu ketuk <b>Tampilkan</b>. {shown.size}/{text.lines.length} kalimat dibuka · <button className="zl-link" onClick={() => setShown(new Set(text.lines.map((_, i) => i)))}>Tampilkan semua</button></p>}
+        {listen && !full && <p className="zl-reader__hint body-s"><Headphones size={16} /> Mode dengar: teks disembunyikan. Tekan <b>Putar semua</b> atau dengarkan per kalimat, lalu ketuk <b>Tampilkan</b>. {shown.size}/{text.lines.length} kalimat dibuka · <button className="zl-link" onClick={() => setShown(new Set(text.lines.map((_, i) => i)))}>Tampilkan semua</button></p>}
         {s.status && !listen && <p className="zl-reader__legend body-s zl-faint"><span className="zl-m-sedang">putus-putus</span> = sedang dipelajari (pensil) · {newWords.length > 0 && <><span className="zl-m-new">stabilo</span> = kata baru · </>}tanpa tanda = dikuasai atau belum dikenalkan. Ketuk kata untuk melihat artinya.</p>}
-        <div className={`zl-reader__body ${text.genre === 'dialog' || text.genre === 'pesan' ? 'is-dialog' : ''}`} lang={s.script === 'trad' ? 'zh-Hant' : 'zh-Hans'}>
+        {full && <StoryPlayer text={text} playing={playing} pos={pos} heard={heard} rate={s.speechRate}
+          onPlay={() => playFrom(playing === null ? pos : pos)} onPause={pause}
+          onSeek={(i) => playFrom(Math.max(0, Math.min(text.lines.length - 1, i)))}
+          onRestart={() => { setHeard(false); playFrom(0); }}
+          onShowText={() => { pause(); setListen(false); }}
+          onReadAlong={() => { const at = playing ?? pos; setListen(false); setTimeout(() => playFrom(at), 50); }} />}
+        {!full && <div className={`zl-reader__body ${text.genre === 'dialog' || text.genre === 'pesan' ? 'is-dialog' : ''}`} lang={s.script === 'trad' ? 'zh-Hant' : 'zh-Hans'}>
           {text.lines.map((l, li) => (
             <div key={li} id={`ln-${li}`} className={`zl-line ${playing === li ? 'is-playing' : ''} ${l.s ? 'has-speaker' : ''}`}>
               {l.s && <span className="zl-line__speaker zl-zh">{z(l.s)}</span>}
@@ -234,7 +246,7 @@ export function Reader({ id }: { id: string }) {
               </div>
             </div>
           ))}
-        </div>
+        </div>}
         {text.note && <p className="body-s zl-faint" style={{ marginTop: 16 }}>{text.note}</p>}
         <Questions text={text} />
         <div className="zl-reader__end">
@@ -373,4 +385,58 @@ export function checkQuestion(q: Question, v: string): boolean | null {
   const idRefs = refs.filter(r => !/[\u3400-\u9fff]/.test(r));
   if (idRefs.length) return idRefs.some(r => gradeTranslation(v, r).correct);
   return null;
+}
+
+/** Mode dengar, satu cerita penuh: one player for the whole story (text hidden), like an audiobook. */
+function StoryPlayer({ text, playing, pos, heard, rate, onPlay, onPause, onSeek, onRestart, onShowText, onReadAlong }: {
+  text: Text; playing: number | null; pos: number; heard: boolean; rate: number;
+  onPlay: () => void; onPause: () => void; onSeek: (i: number) => void; onRestart: () => void; onShowText: () => void; onReadAlong: () => void;
+}) {
+  const n = text.lines.length;
+  const cur = playing ?? pos;
+  const lens = text.lines.map(l => [...l.zh].length);
+  const total = lens.reduce((a, b) => a + b, 0) || 1;
+  const before = lens.slice(0, cur).reduce((a, b) => a + b, 0);
+  // about 3 hanzi a second at 1×, plus the pause between lines
+  const secs = (chars: number, lines: number) => chars / (3 * rate) + lines * 0.45;
+  const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, '0')}`;
+  const isOn = playing !== null;
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'BUTTON') return;
+      if (e.key === ' ') { e.preventDefault(); isOn ? onPause() : onPlay(); }
+      if (e.key === 'ArrowLeft') onSeek(cur - 1);
+      if (e.key === 'ArrowRight') onSeek(cur + 1);
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  });
+  return (
+    <section className="zl-player" aria-label="Pemutar cerita">
+      <div className="zl-player__head">
+        <Headphones size={18} />
+        <span className="title-s">Dengarkan satu cerita penuh</span>
+        <span className="body-s zl-muted zl-num">{n} kalimat · ±{fmt(secs(total, n))}</span>
+      </div>
+      <p className="body-s zl-muted">Teks disembunyikan. Dengarkan sampai selesai, coba pahami ceritanya, lalu jawab soal di bawah. Buka teks kalau mau mengecek.</p>
+      <div className="zl-player__controls">
+        <button className="zl-btn zl-btn--ghost zl-btn--icon zl-btn--lg" onClick={() => onSeek(cur - 1)} disabled={cur === 0} aria-label="Mundur satu kalimat" title="Mundur satu kalimat (←)"><SkipBack size={22} /></button>
+        <button className="zl-player__play" onClick={isOn ? onPause : onPlay} aria-label={isOn ? 'Jeda' : 'Putar'} title="Putar / jeda (Spasi)">{isOn ? <Pause size={30} weight="fill" /> : <Play size={30} weight="fill" />}</button>
+        <button className="zl-btn zl-btn--ghost zl-btn--icon zl-btn--lg" onClick={() => onSeek(cur + 1)} disabled={cur >= n - 1} aria-label="Maju satu kalimat" title="Maju satu kalimat (→)"><SkipForward size={22} /></button>
+      </div>
+      <div className="zl-player__bar" role="progressbar" aria-valuemin={0} aria-valuemax={n} aria-valuenow={cur}>
+        <span style={{ width: `${((heard && !isOn ? total : before) / total) * 100}%` }} />
+      </div>
+      <div className="zl-row-flex zl-gap-2" style={{ justifyContent: 'space-between' }}>
+        <span className="body-s zl-muted zl-num">{heard && !isOn ? 'Selesai' : `Kalimat ${cur + 1} dari ${n}`}</span>
+        <span className="body-s zl-muted zl-num">{fmt(secs(heard && !isOn ? total : before, heard && !isOn ? n : cur))} / {fmt(secs(total, n))}</span>
+      </div>
+      {heard && !isOn && <p className="zl-player__done body-s"><CheckCircle size={16} weight="fill" /> Ceritanya sudah didengar sampai habis. Coba jawab soal di bawah dulu, baru buka teksnya.</p>}
+      <div className="zl-row-flex zl-gap-2 zl-wrap">
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={onRestart}><ArrowCounterClockwise size={14} />Dari awal</button>
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={onReadAlong}><BookOpenText size={14} />Dengar sambil baca</button>
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={onShowText}><Eye size={14} />Tampilkan teks</button>
+      </div>
+    </section>
+  );
 }
