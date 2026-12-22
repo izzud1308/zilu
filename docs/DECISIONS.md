@@ -88,3 +88,6 @@ Besides lessons, Hafal groups words by the book's word classes (computed from `c
 
 ## D24 — Flashcards: review first, repetition on demand (2026-12-22)
 The user wants flashcards mainly as a check ("is Bab 5 really memorised?"): each card once, no repeats, optional shuffle, with a score at the end. Repetition until remembered is a separate "Hafal" mode that the review's result can open for just the unknown words. A "belum hafal" mark pulls the word's meaning review closer and adds it to Kata lemahku.
+
+## D25 — Long stories per lesson with a listening mode (2026-12-22)
+For extensive reading and listening, each lesson gets one longer story written only with that lesson's vocabulary (strict mode, checked by the build). Bab 0 has no story: 24 words are too few for a natural narrative. Listening reuses the browser voice: the reader masks the text line by line so the learner can listen first and reveal only what they missed.

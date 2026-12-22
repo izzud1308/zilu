@@ -33,7 +33,7 @@ id: L03-04            # unique
 lesson: 3             # strict: words up to this lesson only
 title: 買禮物
 titleId: Membeli hadiah
-genre: dialog         # dialog, narasi, pesan, catatan, iklan, menu, jadwal, surat, cerita
+genre: dialog         # dialog, narasi, pesan, catatan, iklan, menu, jadwal, surat, cerita, panjang (long story per lesson, texts/panjang.yaml)
 level: 1              # 1 pendek (≤80 字), 2 sedang (80–200), 3 panjang (>200)
 mode: strict          # or expanded (needs `baru`)
 baru: {}              # expanded only: { 新詞: "arti" }

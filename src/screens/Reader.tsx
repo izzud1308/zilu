@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Flag, Pause, Play, SpeakerHigh, CheckCircle, BookOpenText, Barbell, TextAa } from '@phosphor-icons/react';
+import { ArrowLeft, Flag, Pause, Play, SpeakerHigh, CheckCircle, BookOpenText, Barbell, TextAa, Headphones, Eye } from '@phosphor-icons/react';
 import { content, loadText } from '../lib/content';
 import { useSettings, setSettings } from '../lib/settings';
 import { mastery, recordLookup, useProgress, introduceWord } from '../lib/srs';
@@ -14,9 +14,11 @@ import { WordPanel } from '../components/WordPanel';
 
 export const GENRE: Record<string, string> = {
   dialog: 'Dialog', narasi: 'Narasi', deskripsi: 'Deskripsi', pesan: 'Pesan LINE', catatan: 'Catatan harian', realia: 'Realia',
-  iklan: 'Iklan', menu: 'Menu', jadwal: 'Jadwal', surat: 'Surat', cerita: 'Cerita bersambung', ulangan: 'Teks ulangan',
+  iklan: 'Iklan', menu: 'Menu', jadwal: 'Jadwal', surat: 'Surat', cerita: 'Cerita bersambung', ulangan: 'Teks ulangan', panjang: 'Cerita panjang',
 };
 export const LEVEL = ['', 'Pendek', 'Sedang', 'Panjang'];
+/** Rough listening time at the default speech rate (about 3 hanzi per second, plus pauses between lines). */
+export const listenMinutes = (chars: number) => Math.max(1, Math.round(chars / 150));
 
 // ---------------- library ----------------
 export function Library() {
@@ -30,6 +32,7 @@ export function Library() {
   const texts = c.texts.filter(t => (lesson === 'all' || t.lesson === lesson) && (genre === 'all' || t.genre === genre));
   const genres = [...new Set(c.texts.map(t => t.genre))];
   const series = c.texts.filter(t => t.series).sort((a, b) => a.lesson - b.lesson);
+  const longs = c.texts.filter(t => t.genre === 'panjang' && (lesson === 'all' || t.lesson === lesson)).sort((a, b) => a.lesson - b.lesson);
   void prog;
   return (
     <div className="zl-page">
@@ -46,6 +49,20 @@ export function Library() {
         <button className={`zl-chip ${genre === 'all' ? 'is-active' : ''}`} onClick={() => setGenre('all')}>Semua jenis</button>
         {genres.map(g => <button key={g} className={`zl-chip ${genre === g ? 'is-active' : ''}`} onClick={() => setGenre(g)}>{GENRE[g] ?? g}</button>)}
       </div>
+      {longs.length > 0 && genre === 'all' && (
+        <section className="zl-series">
+          <div className="zl-section-title"><h2>Cerita panjang · latihan baca & dengar</h2><span className="zl-faint body-s">satu per bab · bisa didengar dulu tanpa teks</span></div>
+          <div className="zl-series__track">
+            {longs.map(t => (
+              <a key={t.id} href={`#/read/${t.id}`} className={`zl-series__ep ${read.has(t.id) ? 'is-read' : ''}`}>
+                <span className="zl-eyebrow">Bab {t.lesson} · {t.chars} 字 · ±{listenMinutes(t.chars)} mnt audio</span>
+                <span className="zl-zh title-m">{z(t.title, t.titleS)}</span>
+                <span className="body-s zl-muted">{t.titleId}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
       {series.length > 0 && lesson === 'all' && genre === 'all' && (
         <section className="zl-series">
           <div className="zl-section-title"><h2>Cerita bersambung</h2><span className="zl-faint body-s">{series.length} episode</span></div>
@@ -100,6 +117,8 @@ export function Reader({ id }: { id: string }) {
   const [sel, setSel] = useState<Sel>(null);
   const [playing, setPlaying] = useState<number | null>(null);
   const [showTr, setShowTr] = useState<Set<number>>(new Set());
+  const [listen, setListen] = useState(false); // mode dengar: text hidden until revealed
+  const [shown, setShown] = useState<Set<number>>(new Set());
   const stopRef = useRef<() => void>(() => {});
   const wide = useMedia('(min-width: 1024px)');
   const meta = c.texts.find(t => t.id === id);
@@ -117,10 +136,15 @@ export function Reader({ id }: { id: string }) {
   const selWord = selTok?.w ? c.wordById.get(selTok.w) : undefined;
   const gloss = sel && selTok ? text.lines[sel.line].gloss?.[selTok.t] ?? text.baru[selTok.t] : undefined;
 
+  const playFrom = (start: number) => {
+    stopRef.current();
+    stopRef.current = speakQueue(text.lines.slice(start).map(l => ({ text: l.zh, pause: 450 })), i => { setPlaying(start + i); document.getElementById(`ln-${start + i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, () => setPlaying(null));
+  };
   const playAll = () => {
     if (playing !== null) { stopRef.current(); setPlaying(null); return; }
-    stopRef.current = speakQueue(text.lines.map(l => ({ text: l.zh, pause: 450 })), i => setPlaying(i), () => setPlaying(null));
+    playFrom(0);
   };
+  const reveal = (li: number) => setShown(p => new Set(p).add(li));
   const tap = (li: number, ti: number) => {
     const t = text.lines[li].tokens[ti];
     setSel({ line: li, tok: ti });
@@ -147,7 +171,7 @@ export function Reader({ id }: { id: string }) {
           </div>
           <ol className="zl-rail__lines">
             {text.lines.map((l, i) => (
-              <li key={i}><a href={`#/read/${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`ln-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }} className={playing === i ? 'is-active' : ''}><span className="zl-num zl-faint">{i + 1}</span> <span className="zl-zh">{z(l.zh, l.zhs).slice(0, 10)}…</span></a></li>
+              <li key={i}><a href={`#/read/${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`ln-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }} className={playing === i ? 'is-active' : ''}><span className="zl-num zl-faint">{i + 1}</span> {listen && !shown.has(i) ? <span className="zl-faint">kalimat {i + 1}</span> : <span className="zl-zh">{z(l.zh, l.zhs).slice(0, 10)}…</span>}</a></li>
             ))}
           </ol>
           {newWords.length > 0 && <div className="zl-stack zl-gap-2"><span className="zl-eyebrow">Kata baru (Expanded)</span>{newWords.map(([w, a]) => <span key={w} className="body-s"><span className="zl-zh zl-m-new">{z(w)}</span> {a}</span>)}</div>}
@@ -167,6 +191,7 @@ export function Reader({ id }: { id: string }) {
           <p className="body-l zl-muted">{text.titleId}</p>
         </header>
         <div className="zl-reader__toolbar" role="toolbar" aria-label="Pengaturan baca">
+          <Switch checked={listen} onChange={v => { setListen(v); setShown(new Set()); }} label="Mode dengar" />
           <Switch checked={s.pinyin} onChange={v => setSettings({ pinyin: v })} label="Pinyin" />
           <Switch checked={s.translation} onChange={v => setSettings({ translation: v })} label="Terjemahan" />
           <Switch checked={s.status} onChange={v => setSettings({ status: v })} label="Status kata" />
@@ -178,12 +203,22 @@ export function Reader({ id }: { id: string }) {
           </span>
           <button className="zl-btn zl-btn--secondary zl-btn--sm" onClick={playAll}>{playing !== null ? <><Pause size={14} />Berhenti</> : <><Play size={14} />Putar semua</>}</button>
         </div>
-        {s.status && <p className="zl-reader__legend body-s zl-faint"><span className="zl-m-sedang">putus-putus</span> = sedang dipelajari (pensil) · {newWords.length > 0 && <><span className="zl-m-new">stabilo</span> = kata baru · </>}tanpa tanda = dikuasai atau belum dikenalkan. Ketuk kata untuk melihat artinya.</p>}
+        {text.genre === 'panjang' && !listen && <p className="zl-reader__hint body-s"><Headphones size={16} /> Latih listening: nyalakan <button className="zl-link" onClick={() => setListen(true)}>Mode dengar</button>, putar ceritanya tanpa melihat teks, lalu buka kalimat yang belum tertangkap.</p>}
+        {listen && <p className="zl-reader__hint body-s"><Headphones size={16} /> Mode dengar: teks disembunyikan. Tekan <b>Putar semua</b> atau dengarkan per kalimat, lalu ketuk <b>Tampilkan</b>. {shown.size}/{text.lines.length} kalimat dibuka · <button className="zl-link" onClick={() => setShown(new Set(text.lines.map((_, i) => i)))}>Tampilkan semua</button></p>}
+        {s.status && !listen && <p className="zl-reader__legend body-s zl-faint"><span className="zl-m-sedang">putus-putus</span> = sedang dipelajari (pensil) · {newWords.length > 0 && <><span className="zl-m-new">stabilo</span> = kata baru · </>}tanpa tanda = dikuasai atau belum dikenalkan. Ketuk kata untuk melihat artinya.</p>}
         <div className={`zl-reader__body ${text.genre === 'dialog' || text.genre === 'pesan' ? 'is-dialog' : ''}`} lang={s.script === 'trad' ? 'zh-Hant' : 'zh-Hans'}>
           {text.lines.map((l, li) => (
             <div key={li} id={`ln-${li}`} className={`zl-line ${playing === li ? 'is-playing' : ''} ${l.s ? 'has-speaker' : ''}`}>
               {l.s && <span className="zl-line__speaker zl-zh">{z(l.s)}</span>}
               <div className="zl-line__main">
+                {listen && !shown.has(li) ? (
+                  <p className="zl-line__zh zl-line--masked">
+                    <button className="zl-btn zl-btn--secondary zl-btn--sm" onClick={() => { stopRef.current(); stopRef.current = speakQueue([{ text: l.zh }], () => setPlaying(li), () => setPlaying(null)); }} aria-label={`Dengar kalimat ${li + 1}`}><SpeakerHigh size={16} />Kalimat {li + 1}</button>
+                    <span className="zl-line__mask" aria-hidden="true">{'●'.repeat(Math.min(18, Math.max(3, Math.round(l.zh.length / 2))))}</span>
+                    <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => playFrom(li)}><Play size={14} />Dari sini</button>
+                    <button className="zl-btn zl-btn--ghost zl-btn--sm" onClick={() => reveal(li)}><Eye size={14} />Tampilkan</button>
+                  </p>
+                ) : <>
                 <p className="zl-line__zh">
                   {l.tokens.map((t, ti) => t.p
                     ? <span key={ti} className="zl-punct">{s.script === 'simp' ? t.ts ?? t.t : t.t}</span>
@@ -195,6 +230,7 @@ export function Reader({ id }: { id: string }) {
                   </span>
                 </p>
                 {(s.translation || showTr.has(li)) && <p className="zl-line__tr">{l.id}</p>}
+                </>}
               </div>
             </div>
           ))}

@@ -1,0 +1,780 @@
+id: P01
+lesson: 1
+title: 新同學
+titleId: Teman sekelas baru
+genre: panjang
+level: 3
+note: Cerita panjang Bab 1 — latihan membaca dan mendengar. Hanya kata Bab 0–1.
+lines:
+  - zh: 我姓李，叫李中明。我是印尼人，我是新學生。
+    id: Margaku Li, namaku Li Zhongming. Aku orang Indonesia, aku mahasiswa baru.
+  - speaker: 王老師
+    zh: 大家好！我姓王，我是你們老師。我是臺灣人。
+    id: Halo semuanya! Marga saya Wang, saya guru kalian. Saya orang Taiwan.
+  - speaker: 王老師
+    zh: 請問，你叫什麼名字？
+    id: Permisi, siapa namamu?
+  - speaker: 中明
+    zh: 老師好！我姓李，叫李中明。
+    id: Halo, Bu Guru! Margaku Li, namaku Li Zhongming.
+  - speaker: 王老師
+    zh: 中明，你是哪國人？
+    id: Zhongming, kamu orang mana?
+  - speaker: 中明
+    zh: 我是印尼人。
+    id: Aku orang Indonesia.
+  - speaker: 王老師
+    zh: 她呢？她是誰？
+    id: Kalau dia? Dia siapa?
+  - speaker: 中明
+    zh: 她是我同學，她叫王宜文。
+    id: Dia teman sekelasku, namanya Wang Yiwen.
+  - speaker: 宜文
+    zh: 老師好！我姓王，叫王宜文。我是美國人。
+    id: Halo, Bu Guru! Margaku Wang, namaku Wang Yiwen. Aku orang Amerika.
+  - speaker: 王老師
+    zh: 妳姓王，我姓王。很好！
+    id: Kamu bermarga Wang, saya juga Wang. Bagus!
+  - speaker: 友美
+    zh: 老師好！我叫小林友美，我是日本人。
+    id: Halo, Bu Guru! Namaku Kobayashi Tomomi, aku orang Jepang.
+  - speaker: 家樂
+    zh: 我叫高家樂，我是英國人。
+    id: Namaku Gao Jiale, aku orang Inggris.
+  - zh: 友美很可愛，宜文很漂亮，家樂很好。他們是我新朋友。
+    id: Tomomi imut, Yiwen cantik, Jiale baik. Mereka teman baruku.
+  - speaker: 王老師
+    zh: 你們喜歡喝什麼？
+    id: Kalian suka minum apa?
+  - speaker: 中明
+    zh: 我喜歡喝茶。
+    id: Aku suka minum teh.
+  - speaker: 宜文
+    zh: 我很愛珍珠奶茶！
+    id: Aku suka sekali bubble tea!
+  - speaker: 友美
+    zh: 我不喜歡喝奶茶。我喜歡喝水。
+    id: Aku tidak suka teh susu. Aku suka minum air.
+  - speaker: 家樂
+    zh: 我不喜歡喝茶。我喜歡吃水果。
+    id: Aku tidak suka teh. Aku suka makan buah.
+  - speaker: 王老師
+    zh: 中明，你喜歡臺灣茶嗎？
+    id: Zhongming, kamu suka teh Taiwan?
+  - speaker: 中明
+    zh: 很喜歡！謝謝老師！
+    id: Suka sekali! Terima kasih, Bu Guru!
+  - speaker: 王老師
+    zh: 不客氣！
+    id: Sama-sama!
+  - speaker: 宜文
+    zh: 中明，我們是好朋友嗎？
+    id: Zhongming, kita teman baik?
+  - speaker: 中明
+    zh: 是！我們是好朋友！
+    id: Ya! Kita teman baik!
+  - zh: 新同學很好，王老師很好。我很喜歡臺灣！
+    id: Teman-teman baru baik, Guru Wang baik. Aku sangat suka Taiwan!
+questions:
+  - type: mc
+    q: Zhongming berasal dari negara mana?
+    options: [印尼, 日本, 英國]
+    a: 印尼
+  - type: tf
+    zh: true
+    q: 王老師是美國人。
+    a: false
+  - type: short
+    zh: true
+    q: 宜文很愛喝什麼？
+    a: [珍珠奶茶, 奶茶]
+  - type: mc
+    q: Siapa yang suka makan buah?
+    options: [家樂, 友美, 中明]
+    a: 家樂
+  - type: tf
+    zh: true
+    q: 宜文姓王。
+    a: true
+---
+id: P02
+lesson: 2
+title: 中明的星期一
+titleId: Senin-nya Zhongming
+genre: panjang
+level: 3
+note: Cerita panjang Bab 2 — latihan membaca dan mendengar. Hanya kata Bab 0–2.
+lines:
+  - zh: 今天是星期一，九月十號。
+    id: Hari ini hari Senin, tanggal sepuluh September.
+  - zh: 中明早上七點起床。七點二十分，他吃早飯。
+    id: Zhongming bangun jam tujuh pagi. Jam tujuh lewat dua puluh, dia sarapan.
+  - zh: 八點，他去學校。他上午有課，九點上課，十二點下課。
+    id: Jam delapan, dia pergi ke sekolah. Pagi ini dia ada kelas, mulai jam sembilan, selesai jam dua belas.
+  - zh: 中午，中明吃午飯。下午他沒有課，他要去圖書館。
+    id: Siang hari, Zhongming makan siang. Sore ini dia tidak ada kelas, dia mau ke perpustakaan.
+  - speaker: 宜文
+    zh: 中明！你現在去圖書館嗎？
+    id: Zhongming! Kamu sekarang ke perpustakaan?
+  - speaker: 中明
+    zh: 是啊。我下午沒有課。妳呢？
+    id: Iya. Sore ini aku tidak ada kelas. Kamu?
+  - speaker: 宜文
+    zh: 我下午有課，三點上課，五點下課。今天我很忙！
+    id: Sore ini aku ada kelas, mulai jam tiga, selesai jam lima. Hari ini aku sibuk sekali!
+  - speaker: 宜文
+    zh: 中明，你知道嗎？明天是友美的生日！
+    id: Zhongming, kamu tahu tidak? Besok ulang tahun Tomomi!
+  - speaker: 中明
+    zh: 明天幾號？
+    id: Besok tanggal berapa?
+  - speaker: 宜文
+    zh: 明天是九月十一號，星期二。
+    id: Besok tanggal sebelas September, hari Selasa.
+  - speaker: 中明
+    zh: 她幾歲？
+    id: Dia umur berapa?
+  - speaker: 宜文
+    zh: 她二十歲。明天晚上我們去友美家，好嗎？
+    id: Dia dua puluh tahun. Besok malam kita ke rumah Tomomi, ya?
+  - speaker: 中明
+    zh: 好啊，沒問題！明天晚上幾點？
+    id: Oke, tidak masalah! Besok malam jam berapa?
+  - speaker: 宜文
+    zh: 晚上七點。友美的媽媽要來臺灣，她做晚飯！
+    id: Jam tujuh malam. Ibunya Tomomi mau datang ke Taiwan, dia yang memasak makan malam!
+  - speaker: 中明
+    zh: 很好！明天見！
+    id: Bagus! Sampai besok!
+  - speaker: 宜文
+    zh: 明天見！再見！
+    id: Sampai besok! Dadah!
+  - zh: 下午，中明去圖書館。五點，他回家。
+    id: Sore hari, Zhongming ke perpustakaan. Jam lima, dia pulang.
+  - zh: 中明的家人是印尼人。他的爸爸是老師。
+    id: Keluarga Zhongming orang Indonesia. Ayahnya seorang guru.
+  - zh: 今天中明很忙，很累。
+    id: Hari ini Zhongming sibuk sekali dan capek.
+  - zh: 晚上八點，中明做晚飯，吃晚飯。
+    id: Jam delapan malam, Zhongming memasak makan malam, lalu makan.
+  - zh: 晚上十一點，他睡覺。
+    id: Jam sebelas malam, dia tidur.
+  - zh: 明天是星期二。上午有課，晚上要去友美家。明天中明很忙！
+    id: Besok hari Selasa. Pagi ada kelas, malam mau ke rumah Tomomi. Besok Zhongming sibuk sekali!
+questions:
+  - type: mc
+    q: Jam berapa Zhongming bangun?
+    options: [七點, 八點, 九點]
+    a: 七點
+  - type: tf
+    zh: true
+    q: 中明今天下午有課。
+    a: false
+  - type: short
+    zh: true
+    q: 友美的生日是幾月幾號？
+    a: [九月十一號, 九月十一日, 9月11號]
+  - type: mc
+    q: Tomomi berumur berapa?
+    options: [二十歲, 十九歲, 二十一歲]
+    a: 二十歲
+  - type: tf
+    zh: true
+    q: 中明的爸爸是老師。
+    a: true
+---
+id: P03
+lesson: 3
+title: 友美的生日
+titleId: Ulang tahun Tomomi
+genre: panjang
+level: 3
+note: Cerita panjang Bab 3 — latihan membaca dan mendengar. Hanya kata Bab 0–3.
+lines:
+  - zh: 今天是友美的生日。下午三點，中明和家樂一起去書店。
+    id: Hari ini ulang tahun Tomomi. Jam tiga sore, Zhongming dan Jiale pergi bersama ke toko buku.
+  - zh: 他們想買一些東西，送友美。
+    id: Mereka mau membeli beberapa barang untuk Tomomi.
+  - speaker: 家樂
+    zh: 友美喜歡看書嗎？
+    id: Tomomi suka membaca buku?
+  - speaker: 中明
+    zh: 喜歡。她常常看日本書和中文書。
+    id: Suka. Dia sering membaca buku Jepang dan buku Mandarin.
+  - zh: 書店很大。有新書，有舊書。
+    id: Toko bukunya besar. Ada buku baru, ada buku bekas.
+  - speaker: 家樂
+    zh: 你看，這本中文書怎麼樣？
+    id: Lihat, buku Mandarin ini bagaimana?
+  - speaker: 中明
+    zh: 很好看！這本書幾塊錢？
+    id: Bagus! Buku ini berapa?
+  - speaker: 家樂
+    zh: 這本是新書，很貴。那本是舊書，九十塊，很便宜。
+    id: Yang ini buku baru, mahal. Yang itu buku bekas, sembilan puluh dolar, murah.
+  - speaker: 中明
+    zh: 我們買那本舊書，好嗎？
+    id: Kita beli buku bekas itu, ya?
+  - speaker: 家樂
+    zh: 好。你想送她什麼？
+    id: Oke. Kamu mau memberi dia apa?
+  - speaker: 中明
+    zh: 我想送她兩枝紅色的筆。
+    id: Aku mau memberinya dua pena merah.
+  - speaker: 家樂
+    zh: 我想送她花。她喜歡什麼顏色？
+    id: Aku mau memberinya bunga. Dia suka warna apa?
+  - speaker: 中明
+    zh: 她喜歡紅色和白色。
+    id: Dia suka merah dan putih.
+  - zh: 家樂買五朵紅色的花和五朵白色的花。花很好看，不貴。
+    id: Jiale membeli lima tangkai bunga merah dan lima tangkai bunga putih. Bunganya cantik, tidak mahal.
+  - zh: 晚上七點，他們去友美家。宜文來友美家，她買一個大蛋糕。
+    id: Jam tujuh malam, mereka ke rumah Tomomi. Yiwen datang ke rumah Tomomi, dia membeli kue besar.
+  - zh: 友美穿一件新衣服，很漂亮。
+    id: Tomomi memakai baju baru, cantik sekali.
+  - speaker: 宜文
+    zh: 友美，生日快樂！這些是我們送妳的禮物。
+    id: Tomomi, selamat ulang tahun! Ini hadiah dari kami untukmu.
+  - speaker: 友美
+    zh: 謝謝你們！這些禮物我都很喜歡！
+    id: Terima kasih semuanya! Aku suka semua hadiah ini!
+  - speaker: 中明
+    zh: 友美，妳的衣服很好看！
+    id: Tomomi, bajumu bagus!
+  - speaker: 友美
+    zh: 謝謝！這件衣服是我媽媽送我的。
+    id: Terima kasih! Baju ini hadiah dari ibuku.
+  - zh: 友美的媽媽做一些點心。大家一起吃蛋糕和點心。
+    id: Ibu Tomomi membuat beberapa kudapan. Semua makan kue dan kudapan bersama.
+  - zh: 蛋糕很甜。中明很喜歡甜點，他吃兩塊蛋糕！
+    id: Kuenya manis. Zhongming suka makanan manis, dia makan dua potong kue!
+  - zh: 大家一起看友美的新書，一起玩。
+    id: Semua melihat buku baru Tomomi bersama-sama, lalu bermain bersama.
+  - zh: 晚上十點，大家回家。今天大家都很開心。
+    id: Jam sepuluh malam, semua pulang. Hari ini semua orang senang.
+questions:
+  - type: mc
+    q: Zhongming dan Jiale pergi ke mana dulu?
+    options: [書店, 學校, 圖書館]
+    a: 書店
+  - type: short
+    zh: true
+    q: 那本舊書幾塊錢？
+    a: [九十塊, 九十, 九十元, 90塊]
+  - type: tf
+    zh: true
+    q: 友美喜歡紅色和白色。
+    a: true
+  - type: mc
+    q: Siapa yang membeli kue?
+    options: [宜文, 家樂, 中明]
+    a: 宜文
+  - type: tf
+    zh: true
+    q: 友美的衣服是宜文送她的。
+    a: false
+---
+id: P04
+lesson: 4
+title: 很熱的星期六
+titleId: Sabtu yang panas
+genre: panjang
+level: 3
+note: Cerita panjang Bab 4 — latihan membaca dan mendengar. Hanya kata Bab 0–4.
+lines:
+  - zh: 今天是星期六，天氣很熱。
+    id: Hari ini hari Sabtu, cuacanya panas sekali.
+  - zh: 中午十二點，中明、宜文和家樂都很餓，也很渴。
+    id: Jam dua belas siang, Zhongming, Yiwen, dan Jiale lapar dan haus.
+  - zh: 他們去一家牛肉麵店。這家店的牛肉麵很好吃，每天人都很多。
+    id: Mereka pergi ke sebuah kedai mi daging sapi. Mi di kedai ini enak, setiap hari ramai.
+  - speaker: 店員
+    zh: 您好！請問幾位？
+    id: Selamat datang! Berapa orang?
+  - speaker: 中明
+    zh: 三位。
+    id: Tiga orang.
+  - speaker: 店員
+    zh: 你們要點什麼？
+    id: Kalian mau pesan apa?
+  - speaker: 家樂
+    zh: 我很餓！我要一大碗牛肉麵。
+    id: Aku lapar sekali! Aku mau mi daging sapi mangkuk besar.
+  - speaker: 宜文
+    zh: 我不太餓，我要一小碗。
+    id: Aku tidak terlalu lapar, aku mau mangkuk kecil.
+  - speaker: 中明
+    zh: 我也要一大碗。
+    id: Aku juga mau mangkuk besar.
+  - speaker: 店員
+    zh: 你們要喝什麼飲料？我們有紅茶、綠茶、果汁和牛奶。
+    id: Kalian mau minum apa? Kami ada teh hitam, teh hijau, jus, dan susu.
+  - speaker: 宜文
+    zh: 天氣太熱了，我要一杯綠茶。
+    id: Cuacanya terlalu panas, aku mau segelas teh hijau.
+  - speaker: 家樂
+    zh: 我要一杯果汁。
+    id: Aku mau segelas jus.
+  - speaker: 中明
+    zh: 我要喝咖啡還是紅茶呢？我要紅茶！
+    id: Aku minum kopi atau teh hitam ya? Aku mau teh hitam!
+  - zh: 牛肉麵來了。麵很好吃，也很多。
+    id: Mi daging sapinya datang. Minya enak, porsinya juga banyak.
+  - speaker: 家樂
+    zh: 這家店的牛肉麵最好吃！
+    id: Mi daging sapi di kedai ini paling enak!
+  - speaker: 宜文
+    zh: 綠茶也很好喝。
+    id: Teh hijaunya juga enak.
+  - speaker: 中明
+    zh: 我每天都想來吃！
+    id: Aku mau datang makan setiap hari!
+  - speaker: 中明
+    zh: 請問，一共多少錢？
+    id: Permisi, semuanya berapa?
+  - speaker: 店員
+    zh: 三碗牛肉麵，一杯綠茶、一杯果汁、一杯紅茶，一共四百五十塊。
+    id: Tiga mangkuk mi daging sapi, segelas teh hijau, segelas jus, segelas teh hitam, semuanya empat ratus lima puluh dolar.
+  - zh: 中明給店員五百塊，店員找他五十塊。
+    id: Zhongming memberi pelayan lima ratus dolar, pelayan memberinya kembalian lima puluh dolar.
+  - speaker: 店員
+    zh: 謝謝您！再見！
+    id: Terima kasih! Sampai jumpa!
+  - zh: 他們去一家商店，買三瓶水。天氣很熱，他們喝了很多水。
+    id: Mereka pergi ke sebuah toko dan membeli tiga botol air. Cuacanya panas sekali, mereka minum banyak air.
+  - speaker: 宜文
+    zh: 臺灣的夏天太熱了！
+    id: Musim panas di Taiwan terlalu panas!
+  - speaker: 家樂
+    zh: 英國的夏天不熱，冬天很冷。
+    id: Musim panas di Inggris tidak panas, musim dinginnya dingin sekali.
+  - speaker: 宜文
+    zh: 美國的冬天也很冷。我最喜歡臺灣的秋天，天氣不冷也不熱。
+    id: Musim dingin di Amerika juga dingin sekali. Aku paling suka musim gugur di Taiwan, cuacanya tidak dingin dan tidak panas.
+  - speaker: 中明
+    zh: 印尼沒有冬天，也沒有秋天。每天都很熱！
+    id: Indonesia tidak punya musim dingin, juga tidak punya musim gugur. Setiap hari panas!
+  - zh: 這個星期六很熱。他們吃了牛肉麵，喝了很多水，都很開心。
+    id: Sabtu ini panas sekali. Mereka makan mi daging sapi, minum banyak air, dan semuanya senang.
+questions:
+  - type: short
+    zh: true
+    q: 他們一共要給多少錢？
+    a: [四百五十塊, 四百五十, 四百五十元, 450塊]
+  - type: mc
+    q: Siapa yang tidak terlalu lapar?
+    options: [宜文, 家樂, 中明]
+    a: 宜文
+  - type: tf
+    zh: true
+    q: 家樂要一杯綠茶。
+    a: false
+  - type: mc
+    q: Yiwen paling suka musim apa di Taiwan?
+    options: [秋天, 夏天, 冬天]
+    a: 秋天
+  - type: tf
+    zh: true
+    q: 印尼沒有冬天。
+    a: true
+---
+id: P05
+lesson: 5
+title: 錢包在哪裡？
+titleId: Dompetnya di mana?
+genre: panjang
+level: 3
+note: Cerita panjang Bab 5 — latihan membaca dan mendengar. Hanya kata Bab 0–5.
+lines:
+  - zh: 星期天下午，中明要跟宜文去咖啡廳喝下午茶。
+    id: Minggu sore, Zhongming mau pergi minum teh sore di kafe bersama Yiwen.
+  - zh: 兩點半，宜文來中明的宿舍。
+    id: Jam setengah tiga, Yiwen datang ke asrama Zhongming.
+  - speaker: 宜文
+    zh: 中明，你在做什麼？我們三點要去咖啡廳！
+    id: Zhongming, kamu sedang apa? Jam tiga kita mau ke kafe!
+  - speaker: 中明
+    zh: 我在找我的錢包。我的錢包在哪裡呢？
+    id: Aku sedang mencari dompetku. Dompetku di mana ya?
+  - speaker: 宜文
+    zh: 我幫你找吧！你的錢包是什麼顏色的？
+    id: Aku bantu cari ya! Dompetmu warna apa?
+  - speaker: 中明
+    zh: 白色的，很小。
+    id: Putih, kecil.
+  - zh: 中明的宿舍不大。房間裡有一張床、一張桌子、兩張椅子和一台電視。
+    id: Asrama Zhongming tidak besar. Di kamarnya ada satu tempat tidur, satu meja, dua kursi, dan satu televisi.
+  - zh: 宜文看桌子上面，沒有。中明看床下面，也沒有。
+    id: Yiwen melihat di atas meja, tidak ada. Zhongming melihat di bawah tempat tidur, juga tidak ada.
+  - zh: 他們找椅子下面、衣服裡面、電視後面，都沒有。
+    id: Mereka mencari di bawah kursi, di dalam baju, di belakang televisi, semuanya tidak ada.
+  - speaker: 宜文
+    zh: 你的錢包在廚房嗎？在洗手間嗎？
+    id: Dompetmu di dapur? Di kamar kecil?
+  - speaker: 中明
+    zh: 廚房和洗手間在外面。我們去看看吧！
+    id: Dapur dan kamar kecil ada di luar. Ayo kita lihat!
+  - zh: 他們去廚房，看冰箱上面、桌子下面。可是錢包不在那裡。
+    id: Mereka ke dapur, melihat di atas kulkas dan di bawah meja. Tapi dompetnya tidak ada di sana.
+  - zh: 中明很累，宜文也很累。他們回房間。
+    id: Zhongming capek, Yiwen juga capek. Mereka kembali ke kamar.
+  - zh: 窗戶旁邊有一隻貓，貓在曬太陽。
+    id: Di samping jendela ada seekor kucing, kucing itu sedang berjemur.
+  - speaker: 宜文
+    zh: 中明，你看！那隻貓的下面是什麼？
+    id: Zhongming, lihat! Apa itu di bawah kucing?
+  - speaker: 中明
+    zh: 是我的錢包！我的錢包在貓的下面！
+    id: Itu dompetku! Dompetku ada di bawah kucing!
+  - speaker: 宜文
+    zh: 太好了！
+    id: Syukurlah!
+  - speaker: 中明
+    zh: 謝謝妳幫我找！
+    id: Terima kasih sudah bantu mencari!
+  - zh: 三點半，他們去咖啡廳。咖啡廳不大，可是很不錯。
+    id: Jam setengah empat, mereka ke kafe. Kafenya tidak besar, tapi bagus.
+  - zh: 中明點一杯咖啡和一個巧克力冰淇淋。宜文要一杯紅茶和一塊蛋糕。
+    id: Zhongming memesan secangkir kopi dan satu es krim cokelat. Yiwen mau secangkir teh hitam dan sepotong kue.
+  - speaker: 宜文
+    zh: 中明，你週末常常做什麼？
+    id: Zhongming, akhir pekan kamu biasanya ngapain?
+  - speaker: 中明
+    zh: 我喜歡打籃球，也喜歡聽音樂。妳呢？
+    id: Aku suka main basket, juga suka mendengarkan musik. Kamu?
+  - speaker: 宜文
+    zh: 我喜歡游泳，也喜歡騎腳踏車。下個星期六你有空嗎？
+    id: Aku suka berenang, juga suka bersepeda. Sabtu depan kamu ada waktu?
+  - speaker: 中明
+    zh: 有空！
+    id: Ada!
+  - speaker: 宜文
+    zh: 我們一起去騎腳踏車吧！
+    id: Ayo kita bersepeda bersama!
+  - speaker: 中明
+    zh: 好啊！可是我的腳踏車在哪裡呢？
+    id: Oke! Tapi sepedaku di mana ya?
+  - speaker: 宜文
+    zh: 你的腳踏車在宿舍外面！
+    id: Sepedamu di luar asrama!
+  - zh: 今天中明找了很多東西，可是他很開心。
+    id: Hari ini Zhongming mencari banyak barang, tapi dia senang.
+questions:
+  - type: short
+    zh: true
+    q: 中明的錢包是什麼顏色的？
+    a: [白色的, 白色, 白的]
+  - type: mc
+    q: Dompetnya ditemukan di mana?
+    options: [貓的下面, 床下面, 冰箱上面]
+    a: 貓的下面
+  - type: tf
+    zh: true
+    q: 宜文喜歡打籃球。
+    a: false
+  - type: mc
+    q: Apa yang dipesan Zhongming di kafe?
+    options: [咖啡和巧克力冰淇淋, 紅茶和蛋糕, 果汁和小籠包]
+    a: 咖啡和巧克力冰淇淋
+  - type: short
+    zh: true
+    q: 下個星期六，他們要做什麼？
+    a: [騎腳踏車, 一起去騎腳踏車, 去騎腳踏車]
+---
+id: P06
+lesson: 6
+title: 週末去海邊
+titleId: Akhir pekan ke pantai
+genre: panjang
+level: 3
+note: Cerita panjang Bab 6 — latihan membaca dan mendengar. Hanya kata Bab 0–6.
+lines:
+  - zh: 星期六天氣很好。中明、宜文、友美和家樂一起騎腳踏車去海邊。
+    id: Sabtu cuacanya cerah. Zhongming, Yiwen, Tomomi, dan Jiale bersepeda bersama ke pantai.
+  - zh: 家樂騎得很快，友美騎得有點兒慢。
+    id: Jiale bersepeda dengan cepat, Tomomi agak lambat.
+  - speaker: 宜文
+    zh: 家樂！不要騎太快！
+    id: Jiale! Jangan terlalu cepat!
+  - speaker: 家樂
+    zh: 好！我騎慢一點兒。
+    id: Oke! Aku pelan sedikit.
+  - zh: 海邊的風景真漂亮，有山，也有海。
+    id: Pemandangan pantainya indah sekali, ada gunung, ada laut.
+  - zh: 他們在海邊休息，吃三明治，喝果汁。
+    id: Mereka beristirahat di pantai, makan roti lapis, minum jus.
+  - zh: 友美會畫畫。她平常有時候畫山，有時候畫海。
+    id: Tomomi bisa melukis. Biasanya kadang dia melukis gunung, kadang melukis laut.
+  - speaker: 中明
+    zh: 友美，妳畫得真好！
+    id: Tomomi, lukisanmu bagus sekali!
+  - speaker: 友美
+    zh: 謝謝！畫畫是我的興趣。
+    id: Terima kasih! Melukis itu hobiku.
+  - speaker: 家樂
+    zh: 中明，你會打網球嗎？
+    id: Zhongming, kamu bisa main tenis?
+  - speaker: 中明
+    zh: 會一點兒。我平常打籃球，網球打得不太好。
+    id: Bisa sedikit. Biasanya aku main basket, tenisku kurang bagus.
+  - speaker: 家樂
+    zh: 沒問題，我們一起打吧！
+    id: Tidak masalah, ayo main bersama!
+  - zh: 他們打網球。家樂打得很好，中明打得不好，可是他覺得很有趣。
+    id: Mereka main tenis. Jiale mainnya bagus, Zhongming tidak, tapi dia merasa seru.
+  - zh: 宜文不喜歡運動。她在海邊唱歌，唱了一首英文歌，唱得真好。
+    id: Yiwen tidak suka olahraga. Dia bernyanyi di pantai, menyanyikan sebuah lagu Inggris, suaranya bagus sekali.
+  - speaker: 友美
+    zh: 宜文，妳唱歌唱得真好！妳應該去比賽！
+    id: Yiwen, nyanyianmu bagus sekali! Kamu harusnya ikut lomba!
+  - speaker: 宜文
+    zh: 謝謝！我很喜歡唱歌，可是我只會唱英文歌。我想學唱中文歌。
+    id: Terima kasih! Aku suka menyanyi, tapi aku cuma bisa lagu Inggris. Aku mau belajar menyanyi lagu Mandarin.
+  - zh: 下午四點，他們回學校。晚上，他們想去看電影。
+    id: Jam empat sore, mereka kembali ke kampus. Malam harinya, mereka mau menonton film.
+  - speaker: 家樂
+    zh: 聽說這部電影很有趣。
+    id: Katanya film ini seru.
+  - speaker: 宜文
+    zh: 電影幾點？
+    id: Filmnya jam berapa?
+  - speaker: 家樂
+    zh: 七點半。我們七點去電影院，可以嗎？
+    id: Jam setengah delapan. Kita ke bioskop jam tujuh, bisa?
+  - speaker: 大家
+    zh: 可以！
+    id: Bisa!
+  - zh: 電影真的很有趣。看了電影，大家都很高興。
+    id: Filmnya memang seru. Setelah menonton, semua senang.
+  - speaker: 中明
+    zh: 今天真快樂！我覺得我們應該常常一起去海邊。
+    id: Hari ini menyenangkan sekali! Menurutku kita harus sering ke pantai bersama.
+  - speaker: 家樂
+    zh: 好啊！後天是星期一，我們要上課。下個週末，我們去爬山吧！
+    id: Oke! Lusa hari Senin, kita harus kuliah. Akhir pekan depan, ayo kita naik gunung!
+  - speaker: 友美
+    zh: 好！我可以畫山！
+    id: Oke! Aku bisa melukis gunung!
+  - zh: 晚上，中明上網看海邊的風景。他想：以後我要常常運動！
+    id: Malam itu, Zhongming melihat foto pemandangan pantai di internet. Dia berpikir, mulai sekarang aku mau sering berolahraga!
+questions:
+  - type: mc
+    q: Bagaimana mereka pergi ke pantai?
+    options: [騎腳踏車, 坐公車, 走路]
+    a: 騎腳踏車
+  - type: tf
+    zh: true
+    q: 中明網球打得很好。
+    a: false
+  - type: short
+    zh: true
+    q: 友美的興趣是什麼？
+    a: [畫畫, 畫畫兒]
+  - type: mc
+    q: Jam berapa filmnya mulai?
+    options: [七點半, 七點, 八點]
+    a: 七點半
+  - type: short
+    zh: true
+    q: 下個週末，他們想做什麼？
+    a: [爬山, 去爬山]
+---
+id: P07
+lesson: 7
+title: 元真來台北
+titleId: Yuanzhen datang ke Taipei
+genre: panjang
+level: 3
+note: Cerita panjang Bab 7 — latihan membaca dan mendengar. Hanya kata Bab 0–7.
+lines:
+  - zh: 元真是中明的韓國朋友。這個星期五，她要從韓國坐飛機來台北。
+    id: Yuanzhen adalah teman Korea Zhongming. Jumat ini, dia akan naik pesawat dari Korea ke Taipei.
+  - zh: 她的飛機中午十二點起飛，下午兩點到台北。
+    id: Pesawatnya berangkat jam dua belas siang dan tiba di Taipei jam dua sore.
+  - zh: 星期五下午，中明先坐捷運，再坐公車去機場。他在機場等元真。
+    id: Jumat sore, Zhongming naik MRT dulu, lalu naik bus ke bandara. Dia menunggu Yuanzhen di bandara.
+  - speaker: 中明
+    zh: 元真！妳好！
+    id: Yuanzhen! Halo!
+  - speaker: 元真
+    zh: 中明，你好！我到了！
+    id: Halo, Zhongming! Aku sudah sampai!
+  - speaker: 中明
+    zh: 坐飛機累不累？
+    id: Naik pesawat capek tidak?
+  - speaker: 元真
+    zh: 有一點兒累，可是我很高興。
+    id: Sedikit capek, tapi aku senang sekali.
+  - speaker: 中明
+    zh: 妳住在哪裡？
+    id: Kamu menginap di mana?
+  - speaker: 元真
+    zh: 我住在天美飯店。這是飯店的地址。
+    id: Aku menginap di Hotel Tianmei. Ini alamat hotelnya.
+  - zh: 中明看了地址：「天美飯店在台北火車站附近，不遠。我們坐捷運吧，很方便。」
+    id: Zhongming melihat alamatnya. "Hotel Tianmei dekat Stasiun Taipei, tidak jauh. Kita naik MRT saja, praktis."
+  - speaker: 元真
+    zh: 要坐哪條線？
+    id: Naik jalur yang mana?
+  - speaker: 中明
+    zh: 我們先坐藍線，在台北車站下車，再走路十分鐘。
+    id: Kita naik jalur biru dulu, turun di Stasiun Taipei, lalu jalan kaki sepuluh menit.
+  - zh: 他們在台北車站下車。中明看地圖，看了又看，可是他不知道飯店在哪條街。
+    id: Mereka turun di Stasiun Taipei. Zhongming melihat peta berulang-ulang, tapi dia tidak tahu hotelnya di jalan yang mana.
+  - speaker: 中明
+    zh: 請問，天美飯店怎麼走？
+    id: Permisi, ke Hotel Tianmei lewat mana?
+  - speaker: 一位小姐
+    zh: 你們從這條路走，走五分鐘。飯店在郵局旁邊。
+    id: Kalian lewat jalan ini, jalan lima menit. Hotelnya di samping kantor pos.
+  - speaker: 中明
+    zh: 謝謝您！
+    id: Terima kasih!
+  - zh: 他們走了五分鐘，到了飯店。飯店很新，房間也很舒服。
+    id: Mereka berjalan lima menit dan tiba di hotel. Hotelnya baru, kamarnya juga nyaman.
+  - speaker: 元真
+    zh: 中明，我想寄一封信給我媽媽。附近有郵局嗎？
+    id: Zhongming, aku mau mengirim surat untuk ibuku. Ada kantor pos di dekat sini?
+  - speaker: 中明
+    zh: 有！郵局很近，在飯店旁邊。郵局旁邊還有超級市場。
+    id: Ada! Kantor posnya dekat, di samping hotel. Di samping kantor pos juga ada supermarket.
+  - zh: 他們去郵局買信封，元真寄信。
+    id: Mereka ke kantor pos membeli amplop, lalu Yuanzhen mengirim suratnya.
+  - zh: 晚上，他們坐公車去市場。市場的東西很便宜，也很好吃。
+    id: Malam harinya, mereka naik bus ke pasar. Makanan di pasar murah dan enak.
+  - zh: 元真吃了很多小籠包。
+    id: Yuanzhen makan banyak xiaolongbao.
+  - speaker: 元真
+    zh: 台北的東西真好吃！我明天一定要再來！
+    id: Makanan Taipei enak sekali! Besok aku harus datang lagi!
+  - zh: 晚上十一點，沒有公車了。他們坐計程車回飯店。
+    id: Jam sebelas malam, sudah tidak ada bus. Mereka naik taksi kembali ke hotel.
+  - speaker: 司機
+    zh: 你們要去哪裡？
+    id: Kalian mau ke mana?
+  - speaker: 元真
+    zh: 天美飯店，謝謝。
+    id: Hotel Tianmei, terima kasih.
+  - zh: 司機說的話，元真都懂。中明覺得元真的中文真好。
+    id: Yuanzhen mengerti semua yang dikatakan sopir. Zhongming merasa bahasa Mandarin Yuanzhen bagus sekali.
+  - zh: 到了飯店，元真看了看手錶：「十一點半了！中明，謝謝你！明天見！」
+    id: Sampai di hotel, Yuanzhen melirik jam tangannya. "Sudah jam setengah dua belas! Zhongming, terima kasih! Sampai besok!"
+questions:
+  - type: mc
+    q: Yuanzhen berasal dari mana?
+    options: [韓國, 日本, 美國]
+    a: 韓國
+  - type: short
+    zh: true
+    q: 元真住在哪裡？
+    a: [天美飯店, 住在天美飯店, 飯店]
+  - type: tf
+    zh: true
+    q: 天美飯店在機場附近。
+    a: false
+  - type: mc
+    q: Hotelnya ada di samping apa?
+    options: [郵局, 超級市場, 市場]
+    a: 郵局
+  - type: mc
+    q: Bagaimana mereka kembali ke hotel jam sebelas malam?
+    options: [坐計程車, 坐公車, 坐捷運]
+    a: 坐計程車
+---
+id: P08
+lesson: 8
+title: 冬天快要到了
+titleId: Musim dingin hampir tiba
+genre: panjang
+level: 3
+note: Cerita panjang Bab 8 — latihan membaca dan mendengar. Hanya kata Bab 0–8.
+lines:
+  - zh: 最近天氣有點兒冷，冬天快要到了。
+    id: Akhir-akhir ini cuaca agak dingin, musim dingin hampir tiba.
+  - zh: 中明從印尼來。因為印尼沒有冬天，所以他沒有大衣，也沒有毛衣。
+    id: Zhongming datang dari Indonesia. Karena di Indonesia tidak ada musim dingin, dia tidak punya mantel, juga tidak punya sweter.
+  - zh: 星期六，宜文和友美跟他一起去百貨公司買衣服。
+    id: Hari Sabtu, Yiwen dan Tomomi pergi bersamanya ke mal untuk membeli baju.
+  - zh: 這家百貨公司很大，也很有名。一樓賣皮包和鞋子，二樓賣女生的衣服，三樓賣男生的衣服。
+    id: Mal ini besar dan terkenal. Lantai satu menjual tas dan sepatu, lantai dua pakaian perempuan, lantai tiga pakaian laki-laki.
+  - zh: 電梯裡的人太多了，所以他們走樓梯上三樓。
+    id: Lift-nya terlalu penuh, jadi mereka naik tangga ke lantai tiga.
+  - zh: 中明看了一件黑色的大衣。
+    id: Zhongming melihat sebuah mantel hitam.
+  - speaker: 宜文
+    zh: 這個牌子很有名，今年很流行。
+    id: Merek ini terkenal, tahun ini sedang tren.
+  - speaker: 中明
+    zh: 可是太貴了！一萬兩千塊！
+    id: Tapi terlalu mahal! Dua belas ribu dolar!
+  - speaker: 友美
+    zh: 那件藍色的外套怎麼樣？不貴，也很好看。
+    id: Bagaimana jaket biru itu? Tidak mahal, juga bagus.
+  - zh: 中明穿了那件外套。中明很高，外套有點兒短。
+    id: Zhongming mencoba jaket itu. Zhongming tinggi, jaketnya agak pendek.
+  - speaker: 店員
+    zh: 先生，這件長一點兒，您穿穿看。
+    id: Pak, yang ini sedikit lebih panjang, silakan dicoba.
+  - zh: 中明穿了長的外套，這件不短了。
+    id: Zhongming memakai jaket yang lebih panjang, yang ini tidak kependekan lagi.
+  - speaker: 宜文
+    zh: 中明，你穿這件很帥！
+    id: Zhongming, kamu ganteng pakai jaket ini!
+  - speaker: 中明
+    zh: 真的嗎？好，我買這件吧！一共多少錢？
+    id: Sungguh? Oke, aku beli yang ini! Semuanya berapa?
+  - speaker: 店員
+    zh: 兩千八百塊。
+    id: Dua ribu delapan ratus dolar.
+  - speaker: 中明
+    zh: 對了，我也想買一雙襪子和一雙皮鞋。
+    id: Oh iya, aku juga mau beli sepasang kaus kaki dan sepasang sepatu kulit.
+  - zh: 友美買了一條黃色的裙子，宜文買了一個皮包。
+    id: Tomomi membeli rok kuning, Yiwen membeli sebuah tas.
+  - speaker: 宜文
+    zh: 友美，妳穿這條裙子很美！
+    id: Tomomi, kamu cantik pakai rok ini!
+  - speaker: 友美
+    zh: 謝謝！可是冬天穿裙子有點兒冷吧？
+    id: Terima kasih! Tapi pakai rok di musim dingin agak dingin, ya?
+  - speaker: 宜文
+    zh: 沒關係，妳可以穿長襪子。
+    id: Tidak apa-apa, kamu bisa pakai kaus kaki panjang.
+  - zh: 九點半，店員說：「對不起，我們快要關門了。」
+    id: Jam setengah sepuluh, pelayan berkata, "Maaf, kami sebentar lagi tutup."
+  - speaker: 中明
+    zh: 沒關係，我們都買好了。
+    id: Tidak apa-apa, kami sudah selesai belanja.
+  - zh: 外面很冷。中明穿了新外套，覺得很舒服。
+    id: Di luar dingin. Zhongming memakai jaket barunya dan merasa nyaman.
+  - speaker: 中明
+    zh: 今年冬天，我不怕冷了！
+    id: Musim dingin tahun ini, aku tidak takut dingin lagi!
+  - speaker: 宜文
+    zh: 明年你回印尼的時候，這件外套要送我嗎？
+    id: Tahun depan waktu kamu pulang ke Indonesia, jaket ini mau kamu berikan padaku?
+  - speaker: 中明
+    zh: 不要！這是我最喜歡的外套！
+    id: Tidak mau! Ini jaket favoritku!
+questions:
+  - type: mc
+    q: Kenapa Zhongming tidak punya mantel?
+    options: [因為印尼沒有冬天, 因為大衣太貴, 因為他不怕冷]
+    a: 因為印尼沒有冬天
+  - type: short
+    zh: true
+    q: 那件黑色的大衣多少錢？
+    a: [一萬兩千塊, 一萬兩千, 一萬二千塊, 12000塊]
+  - type: tf
+    zh: true
+    q: 他們坐電梯上三樓。
+    a: false
+  - type: mc
+    q: Apa yang dibeli Tomomi?
+    options: [黃色的裙子, 皮包, 皮鞋]
+    a: 黃色的裙子
+  - type: short
+    zh: true
+    q: 中明的外套多少錢？
+    a: [兩千八百塊, 兩千八百, 2800塊, 二千八百塊]

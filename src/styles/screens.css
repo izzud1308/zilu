@@ -215,3 +215,9 @@
 .zl-onboard { align-items: flex-start; }
 .zl-onboard > p, .zl-onboard > h1, .zl-onboard__list, .zl-onboard__lessons { align-self: stretch; }
 .zl-page > .zl-btn, .zl-page > a.zl-btn { align-self: flex-start; }
+
+/* reader: listening mode + long stories */
+.zl-reader__hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; margin: 8px 0 4px; border-radius: var(--radius-md); background: var(--indigo-50); color: var(--text-secondary); }
+.zl-reader__hint svg { color: var(--indigo-700); flex: none; }
+.zl-line--masked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.zl-line__mask { color: var(--ink-200); letter-spacing: 2px; font-size: 14px; user-select: none; }

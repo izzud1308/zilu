@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Cards, Check, CheckCircle } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, Cards, Check, CheckCircle, Headphones } from '@phosphor-icons/react';
 import { content } from '../lib/content';
 import { db } from '../lib/db';
 import { go } from '../lib/router';
@@ -97,6 +97,7 @@ function LessonOverview({ n, state }: { n: number; state: LessonState }) {
       <div className="zl-row-flex zl-gap-3 zl-wrap">
         <button className="zl-btn zl-btn--primary zl-btn--xl" onClick={() => go(`/lesson/${n}/${next.id}`)}>Lanjut ke {next.title}<ArrowRight size={18} /></button>
         <a className="zl-btn zl-btn--secondary zl-btn--xl" href={`#/hafal/${n}`}><Cards size={18} />Hafal kata Bab {n}</a>
+        {content().texts.filter(t => t.genre === 'panjang' && t.lesson === n).map(t => <a key={t.id} className="zl-btn zl-btn--secondary zl-btn--xl" href={`#/read/${t.id}`}><Headphones size={18} />Cerita panjang Bab {n}</a>)}
       </div>
       <div>
         <p className="title-s" style={{ marginBottom: 8 }}>Kosakata bab ini</p>
