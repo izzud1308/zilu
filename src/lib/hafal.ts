@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { db } from './db';
 import { content } from './content';
 import { markSyl, parseMarked } from './pinyin';
-import { progress, retrievability, traceKey } from './srs';
+import { markKnown, progress, retrievability, traceKey } from './srs';
 import { speechAvailable } from './speech';
 import { getSettings, setSettings } from './settings';
 import type { SessionItem } from './session';
@@ -122,6 +122,25 @@ export function saveCheck(deck: string, key: string, score: number) {
   const rec = { last: score, best: Math.max(score, prev?.best ?? 0), at: Date.now() };
   setBab(deck, { checks: { ...(b.checks ?? {}), [key]: rec } });
   return rec;
+}
+/**
+ * A passed exam finishes the deck, whatever step it was on. Words answered right count as known in the
+ * review schedule too (traces never tested get a first "Good"); wrong ones keep their own bad mark.
+ */
+export async function passDeck(d: Deck, right: Word[]) {
+  setBab(d.id, { learned: d.words.length, reviewDue: false });
+  await markKnown(right, 'sedang');
+  if (!/^\d+$/.test(d.id)) return;
+  // the lesson path: its words are known, so step 1 "Kenali" is done (grammar and reading are not)
+  const key = `lesson:${d.id}`;
+  const cur = ((await db.kv.get(key).catch(() => undefined))?.value as { done?: string[] } | undefined) ?? {};
+  await db.kv.put({ key, value: { ...cur, done: [...new Set([...(cur.done ?? []), 'kenali'])] } }).catch(() => {});
+}
+/** The next lesson deck, for "lanjut Bab n". */
+export function nextLessonDeck(id: string): string | null {
+  if (!/^\d+$/.test(id)) return null;
+  const n = Number(id) + 1;
+  return content().book.lessons.some(l => l.n === n) ? String(n) : null;
 }
 export const setOpts = (patch: Partial<HafalOpts>) => save({ ...state, opts: { ...state.opts, ...patch } });
 export const opts = () => state.opts;

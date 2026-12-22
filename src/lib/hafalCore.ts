@@ -29,6 +29,11 @@ export function wordsBefore(stepLengths: number[], step: number) {
   return stepLengths.slice(0, step).reduce((a, b) => a + b, 0);
 }
 
+/** Exam score from which a whole deck counts as learned (same bar as "Cek" on the lesson page). */
+export const PASS_SCORE = 0.8;
+/** Every word of the deck counts: words left unanswered are wrong. */
+export const examPassed = (correct: number, total: number) => total > 0 && correct / total >= PASS_SCORE;
+
 // ---------------------------------------------------------------- group tests ("tes per beberapa langkah")
 /**
  * Steps grouped for a combined test every `every` steps: [first, last] step indices, inclusive.

@@ -94,3 +94,6 @@ For extensive reading and listening, each lesson gets one longer story written o
 
 ## D26 — "Mirip & sekeluarga" groups are computed, not curated (2026-12-22)
 Look-alike groups reuse the curated confusables; shared-character families, radical families and same-sound groups are derived from the lexicon, chars.json (radicals from Make Me a Hanzi) and pinyin, so they stay correct when content changes. Thresholds (≥3 words per character, ≥4 characters per radical, ≥2 forms per sound) keep the list useful rather than exhaustive.
+
+## D27 — The exam is always open and passing it finishes the deck (2026-12-22)
+A learner who already knows a lesson should not have to climb its steps first. Every deck's exam can be taken at any time. A score of 80% or more (the same bar as "Cek" on the lesson page), counted over all words of the deck, completes every step. Words answered right also get a first "Good" on traces never tested, so they enter the review schedule as known; wrong words keep their bad mark and stay in Kata lemahku. For lessons only "Kenali" is ticked on the lesson path: the exam tests vocabulary, not grammar or reading.

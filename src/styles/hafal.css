@@ -46,6 +46,8 @@
 .zl-hf-step.is-now .zl-hf-step__row { border-color: var(--pencil-500); border-style: dashed; background: var(--pencil-50); }
 .zl-hf-step.is-now .zl-hf-step__num { background: var(--action); color: #fff; }
 .zl-hf-step.is-later .zl-hf-step__words { color: var(--ink-400); }
+.zl-hf-passed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.zl-hf-passed > svg { flex: none; color: var(--indigo-700); }
 .zl-hf-step.is-exam .zl-hf-step__row { background: var(--bg-paper); }
 
 .zl-hf-wordlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }

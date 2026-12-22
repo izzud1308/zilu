@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { chunk, stepIndex, wordsBefore, newDrill, answerDrill, drillDone, currentId, pickReview, reviewTooWeak, toneVariants, seeded, skipDrill, knowDrill, checkGroups, groupEndingAt, stepsKey, parseSteps, newCardReview, markCard, undoCard, cardTally } from '../src/lib/hafalCore';
+import { examPassed, chunk, stepIndex, wordsBefore, newDrill, answerDrill, drillDone, currentId, pickReview, reviewTooWeak, toneVariants, seeded, skipDrill, knowDrill, checkGroups, groupEndingAt, stepsKey, parseSteps, newCardReview, markCard, undoCard, cardTally } from '../src/lib/hafalCore';
 import { comparePinyin } from '../src/lib/pinyin';
 
 describe('chunk', () => {
@@ -164,5 +164,15 @@ describe('flashcard review (each card once)', () => {
     expect(r.i).toBe(0);
     expect(r.marks).toEqual({});
     expect(undoCard(r)).toBe(r);
+  });
+});
+
+describe('exam pass mark', () => {
+  it('passes at 80% of the whole deck, counting unanswered words as wrong', () => {
+    expect(examPassed(8, 10)).toBe(true);
+    expect(examPassed(7, 10)).toBe(false);
+    expect(examPassed(41, 52)).toBe(false); // 78.8%
+    expect(examPassed(42, 52)).toBe(true);
+    expect(examPassed(0, 0)).toBe(false);
   });
 });
