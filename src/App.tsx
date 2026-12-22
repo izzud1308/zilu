@@ -10,6 +10,7 @@ import { Today } from './screens/Today';
 import { Session } from './screens/Session';
 import { Library, Reader } from './screens/Reader';
 import { Dictionary, WordCard, GrammarCard } from './screens/Dictionary';
+import { DictGroup } from './screens/DictGroups';
 import { Practice } from './screens/Practice';
 import { Hafal } from './screens/Hafal';
 import { LessonPath } from './screens/Lesson';
@@ -32,6 +33,7 @@ function screen(r: Route): ReactNode {
     case 'session': return <Session key={r.query.toString()} query={r.query} />;
     case 'read': return b ? <Reader key={b} id={b} /> : <Library />;
     case 'dict':
+      if (b === 'group' && c) return <DictGroup key={c} id={c} />;
       if (b === 'word' && c) return <WordCard key={c} id={c} />;
       if (b === 'grammar' && c) return <GrammarCard key={c} id={c} />;
       return <Dictionary tab={b === 'grammar' ? 'grammar' : b === 'hanzi' ? 'hanzi' : 'words'} />;

@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Barbell, MagnifyingGlass, Warning, CheckCircle, Star } from '@phosphor-icons/react';
-import { isStarred, toggleStar, useHafal } from '../lib/hafal';
+import { groupDecks, isStarred, toggleStar, useHafal } from '../lib/hafal';
 import { content } from '../lib/content';
 import { searchAll } from '../components/Palette';
 import { mastery, useProgress, introduceWord, traceKey } from '../lib/srs';
@@ -8,9 +8,10 @@ import { writingChars } from '../lib/session';
 import { useSettings } from '../lib/settings';
 import { go } from '../lib/router';
 import type { Grammar, Word } from '../lib/types';
-import { AudioBtn, Empty, Hz, Py, Ruby, SourceBadges, Switch, toast, wordPy, useZh } from '../components/ui';
+import { AudioBtn, Empty, Hz, Py, Ruby, SourceBadges, Switch, toast, useZh } from '../components/ui';
 import { MasteryBadge, TraceMeters, family, MASTERY_LABEL } from '../components/WordPanel';
 import { StrokeAnim } from '../components/Stroke';
+import { dictView, groupHref, GroupGrid, GroupingBar, WordGroups, WordRow } from './DictGroups';
 
 const CLS: Record<string, string> = {
   n: 'kata benda', v: 'kata kerja', vs: 'kata kerja keadaan (sifat)', vst: 'kata kerja keadaan transitif', vaux: 'kata kerja bantu', adv: 'kata keterangan',
@@ -42,16 +43,21 @@ function WordList() {
   const [q, setQ] = useState('');
   const [lesson, setLesson] = useState<number | 'W' | 'all'>('all');
   const [m, setM] = useState<'all' | 'baru' | 'sedang' | 'dikuasai'>('all');
+  const [by, setBy] = useState(dictView.by);
+  dictView.by = by;
+  useEffect(() => { dictView.back = '/dict'; }, []);
   const list = useMemo(() => {
     const base = q.trim() ? searchAll(q, 200).filter(h => h.kind === 'word').map(h => (h as { w: Word }).w) : c.words;
-    return base.filter(w => (lesson === 'all' || w.lesson === lesson) && (m === 'all' || mastery(w.id) === m));
-  }, [q, lesson, m, prog.version, c.words]);
+    return base.filter(w => by !== 'daftar' || (lesson === 'all' || w.lesson === lesson) && (m === 'all' || mastery(w.id) === m));
+  }, [by, q, lesson, m, prog.version, c.words]);
   return (
     <div className="zl-stack zl-gap-4" style={{ marginTop: 20 }}>
       <div className="zl-searchfield">
         <MagnifyingGlass size={20} className="zl-faint" />
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Cari hanzi, pinyin (mai3 / mǎi) atau arti" aria-label="Cari kosakata" />
       </div>
+      <GroupingBar by={by} onChange={setBy} />
+      {by !== 'daftar' ? <GroupGrid key={by} by={by} match={q.trim() ? new Set(list.map(w => w.id)) : null} q={q} /> : <>
       <div className="zl-filterbar">
         <button className={`zl-chip ${lesson === 'all' ? 'is-active' : ''}`} onClick={() => setLesson('all')}>Semua</button>
         {c.book.lessons.map(l => <button key={l.n} className={`zl-chip ${lesson === l.n ? 'is-active' : ''}`} onClick={() => setLesson(l.n)}>Bab {l.n}</button>)}
@@ -63,16 +69,11 @@ function WordList() {
       <p className="body-s zl-faint zl-num">{list.length} kata</p>
       <div className="zl-panel zl-list zl-wordlist">
         {list.slice(0, 400).map(w => (
-          <a key={w.id} href={`#/dict/word/${encodeURIComponent(w.id)}`} className="zl-row">
-            <Hz t={w.f.join(' / ')} s={w.fs.join(' / ')} className="zl-wordlist__zh" />
-            <Py {...wordPy(w)} className="zl-wordlist__py" />
-            <span className="zl-grow body zl-muted zl-wordlist__arti">{w.arti}</span>
-            <span className="zl-badge zl-badge--outline">{w.lesson === 'W' ? 'W' : `Bab ${w.lesson}`}</span>
-            <MasteryBadge id={w.id} />
-          </a>
+          <WordRow key={w.id} w={w} />
         ))}
         {!list.length && <div style={{ padding: 20 }}><Empty icon={<MagnifyingGlass size={20} />} title="Tidak ada kata yang cocok." /></div>}
       </div>
+      </>}
     </div>
   );
 }
@@ -95,7 +96,7 @@ export function WordCard({ id }: { id: string }) {
   const sameForm = (c.byForm.get(w.f[0]) ?? []).filter(x => x.id !== w.id);
   return (
     <div className="zl-page">
-      <a href="#/dict" className="zl-btn zl-btn--ghost zl-btn--sm" style={{ marginBottom: 12 }}><ArrowLeft size={14} />Kamus</a>
+      <a href={`#${dictView.back}`} className="zl-btn zl-btn--ghost zl-btn--sm" style={{ marginBottom: 12 }}><ArrowLeft size={14} />{dictView.back === '/dict' ? 'Kamus' : 'Kembali ke kelompok'}</a>
       <div className="zl-wordcard">
         <section className="zl-wordcard__main">
           <div className="zl-row-flex zl-gap-1 zl-wrap"><span className="zl-badge zl-badge--outline">{w.lesson === 'W' ? 'Instruksi workbook' : `Bab ${w.lesson}`}</span><span className="zl-badge zl-badge--outline">{CLS[w.cls] ?? w.cls}</span><SourceBadges src={w.src} /><MasteryBadge id={w.id} /><StarToggle id={w.id} /></div>
@@ -139,6 +140,7 @@ export function WordCard({ id }: { id: string }) {
               {poly.map(p => <p key={p.c} className="body-s"><span className="zl-muted">Lafal ganda {p.c}:</span> {p.r.map(r => `${r.py} (${r.words.map(id => c.wordById.get(id)?.f[0]).join('、')})`).join(' · ')}</p>)}
             </div>
           )}
+          <WordGroups w={w} />
         </aside>
       </div>
     </div>
@@ -251,6 +253,7 @@ export function relatedPatterns(g: Grammar) {
 function HanziMap() {
   const c = content();
   const z = useZh();
+  const mirip = useMemo(() => new Set([...groupDecks('mirip', null, 'bentuk'), ...groupDecks('mirip', null, 'radikal')]), []);
   const groups = useMemo(() => {
     const m = new Map<string, string[]>();
     for (const [ch, i] of Object.entries(c.chars)) if (i.r && i.first !== undefined) { if (!m.has(i.r)) m.set(i.r, []); m.get(i.r)!.push(ch); }
@@ -262,7 +265,7 @@ function HanziMap() {
       <section>
         <h2 className="title-m" style={{ marginBottom: 8 }}>Hanzi yang mirip bentuknya</h2>
         <div className="zl-panel zl-list">
-          {c.phonetics.confusables.map(g => <div key={g.chars.join('')} className="zl-row"><span className="zl-zh zl-confgroup">{g.chars.map(ch => z(ch)).join(' ')}</span><span className="body-s zl-muted zl-grow">{g.note}</span></div>)}
+          {c.phonetics.confusables.map((g, i) => <a key={g.chars.join('')} href={mirip.has(`mr-${i}`) ? groupHref(`mr-${i}`) : undefined} className="zl-row"><span className="zl-zh zl-confgroup">{g.chars.map(ch => z(ch)).join(' ')}</span><span className="body-s zl-muted zl-grow">{g.note}</span></a>)}
         </div>
       </section>
       <section>
@@ -270,7 +273,7 @@ function HanziMap() {
         <div className="zl-famgrid">
           {groups.map(([r, chs]) => (
             <div key={r} className="zl-panel zl-panel--pad zl-famcard">
-              <span className="zl-famcard__r zl-zh">{z(r)}</span>
+              {mirip.has(`rd-${r}`) ? <a className="zl-famcard__r zl-zh" href={groupHref(`rd-${r}`)} title="Lihat semua kata">{z(r)}</a> : <span className="zl-famcard__r zl-zh">{z(r)}</span>}
               <div className="zl-famcard__chars">
                 {chs.sort((a, b) => (c.chars[a].first ?? 9) - (c.chars[b].first ?? 9)).map(ch => {
                   const w = c.words.find(x => x.f[0] === ch) ?? c.words.find(x => x.f[0].includes(ch));
