@@ -17,7 +17,8 @@ export type BabState = {
   reviewDue: boolean; // a random review is waiting before the next step
   wrong: string[]; // word ids answered wrong recently in this deck (cleared when answered right)
   exam?: { last: number; best: number; at: number };
-  checks?: Record<string, { last: number; best: number; at: number }>; // group tests by steps key ("0-2")
+  checks?: Record<string, { last: number; best: number; at: number }>;
+  flash?: { known: number; total: number; at: number }; // last full flashcard review // group tests by steps key ("0-2")
 };
 export type QKind = 'meaning-choice' | 'word-choice' | 'pinyin-choice' | 'sound-choice' | 'pinyin-type' | 'meaning-type' | 'listen-choice';
 export type Focus = 'arti' | 'bunyi' | 'keduanya';
@@ -74,9 +75,11 @@ export type HafalState = {
   records: Record<string, { match?: number; sprint?: number }>;
   last?: { deck: string; at: number };
   cardDir: 'kata' | 'arti' | 'audio';
+  flashMode: 'review' | 'hafal'; // Kartu: each card once (check) or repeated until remembered
+  flashShuffle: boolean;
 };
 
-const DEFAULT: HafalState = { opts: DEFAULT_OPTS, group: 'bab', scope: null, size: 10, bab: {}, stars: [], records: {}, cardDir: 'kata' };
+const DEFAULT: HafalState = { opts: DEFAULT_OPTS, group: 'bab', scope: null, size: 10, bab: {}, stars: [], records: {}, cardDir: 'kata', flashMode: 'review', flashShuffle: true };
 let state: HafalState = { ...DEFAULT };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach(l => l());

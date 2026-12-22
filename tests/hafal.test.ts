@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { chunk, stepIndex, wordsBefore, newDrill, answerDrill, drillDone, currentId, pickReview, reviewTooWeak, toneVariants, seeded, skipDrill, knowDrill, checkGroups, groupEndingAt, stepsKey, parseSteps } from '../src/lib/hafalCore';
+import { chunk, stepIndex, wordsBefore, newDrill, answerDrill, drillDone, currentId, pickReview, reviewTooWeak, toneVariants, seeded, skipDrill, knowDrill, checkGroups, groupEndingAt, stepsKey, parseSteps, newCardReview, markCard, undoCard, cardTally } from '../src/lib/hafalCore';
 import { comparePinyin } from '../src/lib/pinyin';
 
 describe('chunk', () => {
@@ -141,5 +141,28 @@ describe('group tests every N steps', () => {
     expect(parseSteps('0-2')).toEqual([0, 1, 2]);
     expect(parseSteps('0,3')).toEqual([0, 3]);
     expect(parseSteps('4')).toEqual([4]);
+  });
+});
+
+describe('flashcard review (each card once)', () => {
+  it('shows every card exactly once and counts marks', () => {
+    let r = newCardReview(['a', 'b', 'c', 'a'], true, seeded(10));
+    expect(r.order.length).toBe(3);
+    expect(new Set(r.order).size).toBe(3);
+    r = markCard(r, 'hafal'); r = markCard(r, 'belum'); r = markCard(r, 'hafal');
+    const t = cardTally(r);
+    expect(t.finished).toBe(true);
+    expect(t.hafal).toBe(2);
+    expect(t.belum).toEqual([r.order[1]]);
+    expect(markCard(r, 'belum')).toBe(r); // nothing after the last card
+  });
+  it('keeps book order when not shuffled, and undo forgets the last mark', () => {
+    let r = newCardReview(['a', 'b', 'c'], false);
+    expect(r.order).toEqual(['a', 'b', 'c']);
+    r = markCard(r, 'belum');
+    r = undoCard(r);
+    expect(r.i).toBe(0);
+    expect(r.marks).toEqual({});
+    expect(undoCard(r)).toBe(r);
   });
 });

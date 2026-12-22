@@ -135,3 +135,10 @@ a.zl-btn.is-disabled { pointer-events: none; background: var(--ink-100); color: 
 .zl-hf-check .zl-btn { margin-left: auto; }
 
 .zl-hf-groupbar { display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* flashcard review */
+.zl-hf-rate--two { grid-template-columns: 1fr 1fr; }
+.zl-hf-tally { display: inline-flex; align-items: center; gap: 3px; color: var(--ok-700); font-weight: 600; }
+.zl-hf-tally.is-bad { color: var(--bad-700); }
+.zl-hf-cardseg .zl-seg { flex-wrap: wrap; max-width: 100%; height: auto; }
+.zl-hf-cardseg .zl-seg button { white-space: nowrap; }

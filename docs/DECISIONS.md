@@ -85,3 +85,6 @@ Asked for "tes per berapa sesi" inside a lesson: after every 3 steps (configurab
 
 ## D23 — Word-class and theme decks (2026-12-22)
 Besides lessons, Hafal groups words by the book's word classes (computed from `cls`) and by hand-curated themes (`topics.yaml`, reviewed in the build). Function words without a natural theme stay reachable through the word-class groups. A scope suffix `@n` limits a group to lessons 0–n so a learner can drill only what has been taught; each scope keeps separate progress.
+
+## D24 — Flashcards: review first, repetition on demand (2026-12-22)
+The user wants flashcards mainly as a check ("is Bab 5 really memorised?"): each card once, no repeats, optional shuffle, with a score at the end. Repetition until remembered is a separate "Hafal" mode that the review's result can open for just the unknown words. A "belum hafal" mark pulls the word's meaning review closer and adds it to Kata lemahku.

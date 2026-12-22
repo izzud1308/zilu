@@ -110,6 +110,33 @@ function insertAt<T>(list: T[], item: T, pos: number) {
   return [...list.slice(0, p), item, ...list.slice(p)];
 }
 
+// ---------------------------------------------------------------- flashcard review (each card once)
+export type Mark = 'hafal' | 'belum';
+export type CardReview = { order: string[]; i: number; marks: Record<string, Mark> };
+
+/** A review pass: every card exactly once, in book order or shuffled. */
+export function newCardReview(ids: string[], shuffle: boolean, rnd = Math.random): CardReview {
+  const uniq = [...new Set(ids)];
+  return { order: shuffle ? shuffleWith(uniq, rnd) : uniq, i: 0, marks: {} };
+}
+export function markCard(s: CardReview, m: Mark): CardReview {
+  if (s.i >= s.order.length) return s;
+  return { ...s, marks: { ...s.marks, [s.order[s.i]]: m }, i: s.i + 1 };
+}
+/** "Kembali": go back one card and forget its mark. */
+export function undoCard(s: CardReview): CardReview {
+  if (s.i === 0) return s;
+  const id = s.order[s.i - 1];
+  const marks = { ...s.marks };
+  delete marks[id];
+  return { ...s, i: s.i - 1, marks };
+}
+export function cardTally(s: CardReview) {
+  const ids = Object.keys(s.marks);
+  const belum = s.order.filter(id => s.marks[id] === 'belum');
+  return { done: ids.length, hafal: ids.length - belum.length, belum, finished: s.i >= s.order.length };
+}
+
 // ---------------------------------------------------------------- random review
 export type ReviewCandidate = { id: string; wrong: boolean; recall: number /* 0..1, lower = weaker */ };
 

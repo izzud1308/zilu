@@ -7,7 +7,7 @@ import { speak, stopSpeech } from '../lib/speech';
 import { writingChars } from '../lib/session';
 import { useSettings, setSettings } from '../lib/settings';
 import { groupDecks, saveCheck, ASK_LABEL, ASK_SHORT, type Ask, answerLabel, pinyinOptions, plainPy, soundAlikes, ALL_Q, applyPreset, Q_FOCUS, TYPED_Q, babState, deck as getDeck, hafal, hafalExercise, isStarred, lookalikes, noteWrong, opts as getOpts, PRESETS, presetActive, Q_LABEL, reviewSet, setBab, setHafal, setOpts, setRecord, stageKind, steps as getSteps, toggleStar, traceFor, useHafal, weakWords, type Deck, type QKind } from '../lib/hafal';
-import { answerDrill, checkGroups, currentId, drillDone, groupEndingAt, knowDrill, newDrill, parseSteps, reviewTooWeak, shuffleWith, skipDrill, stepIndex, stepsKey, wordsBefore, type DrillState } from '../lib/hafalCore';
+import { cardTally, markCard, newCardReview, undoCard, type CardReview, type Mark, answerDrill, checkGroups, currentId, drillDone, groupEndingAt, knowDrill, newDrill, parseSteps, reviewTooWeak, shuffleWith, skipDrill, stepIndex, stepsKey, wordsBefore, type DrillState } from '../lib/hafalCore';
 import type { Exercise } from '../lib/exercises';
 import type { SessionItem } from '../lib/session';
 import type { Word } from '../lib/types';
@@ -24,13 +24,14 @@ export function Hafal({ deck, mode, query }: { deck?: string; mode?: string; que
   const ids = query.get('ids')?.split(',').filter(Boolean);
   const stepsQ = query.get('steps');
   const stepSel = stepsQ && d.ladder ? parseSteps(stepsQ).filter(i => i < getSteps(d).length) : null;
-  const words = ids ? ids.map(id => content().wordById.get(id)!).filter(Boolean) : stepSel?.length ? stepSel.flatMap(i => getSteps(d)[i]) : d.words;
+  const bookPos = new Map(content().words.map((w, i) => [w.id, i]));
+  const words = ids ? ids.map(id => content().wordById.get(id)!).filter(Boolean).sort((a, b) => bookPos.get(a.id)! - bookPos.get(b.id)!) : stepSel?.length ? stepSel.flatMap(i => getSteps(d)[i]) : d.words;
   switch (mode) {
     case 'belajar': return <StepRun key={deck} d={d} />;
     case 'langkah': return <RepeatStep key={query.toString()} d={d} step={Number(query.get('n') ?? 0)} />;
     case 'kuis': return <FreeDrill key={query.toString()} d={d} words={words} />;
     case 'ujian': return <ExamRun key={query.toString()} d={d} words={words} check={stepSel?.length ? stepsKey(stepSel) : undefined} />;
-    case 'kartu': return <FlashRun key={query.toString()} d={d} words={words} />;
+    case 'kartu': return <FlashRun key={query.toString()} d={d} words={words} query={query} />;
     case 'cocok': return <MatchRun key={query.toString()} d={d} words={words} />;
     case 'sprint': return <SprintRun key={query.toString()} d={d} words={words} />;
     default: return <DeckPage d={d} />;
@@ -132,7 +133,7 @@ function GabunganPicker() {
 
 // ================================================================ deck page
 const MODE_TABS = (d: Deck) => [
-  { id: 'kartu', label: 'Kartu', icon: <Cards size={18} />, what: 'Bolak-balik, nilai sendiri' },
+  { id: 'kartu', label: 'Kartu', icon: <Cards size={18} />, what: 'Review sekali lewat, atau hafal diulang' },
   { id: 'cocok', label: 'Cocokkan', icon: <SquaresFour size={18} />, what: '6 pasangan, lawan waktu' },
   { id: 'sprint', label: 'Sprint 60 detik', icon: <Lightning size={18} />, what: 'Secepat mungkin' },
   { id: 'ujian', label: 'Ujian', icon: <Exam size={18} />, what: `${d.words.length} soal acak, tanpa bantuan` },
@@ -159,6 +160,7 @@ function DeckPage({ d }: { d: Deck }) {
           {MODE_TABS(d).map(m => (
             <a key={m.id} className="zl-hf-mode" href={deckHref(d.id, m.id)}>
               {m.icon}<span className="title-s">{m.label}</span><span className="body-s zl-muted">{m.what}</span>
+              {m.id === 'kartu' && b.flash && <span className="body-s zl-accent zl-num">Review terakhir {b.flash.known}/{b.flash.total}</span>}
               {m.id === 'cocok' && rec.match !== undefined && <span className="body-s zl-accent zl-num">Rekor {(rec.match / 1000).toFixed(1)} dtk</span>}
               {m.id === 'sprint' && rec.sprint !== undefined && <span className="body-s zl-accent zl-num">Rekor {rec.sprint}</span>}
               {m.id === 'ujian' && b.exam && <span className="body-s zl-accent zl-num">Terbaik {pct(b.exam.best)}</span>}
@@ -518,9 +520,9 @@ function QuizSummary({ title, r, d, exam, extra }: { title: string; r: QuizResul
 // ================================================================ Kartu
 type Rate = 'lupa' | 'ragu' | 'ingat';
 
-function FlashRun({ d, words }: { d: Deck; words: Word[] }) {
+function FlashDrill({ d, words, query }: { d: Deck; words: Word[]; query: URLSearchParams }) {
   const st = useHafal();
-  const [queue, setQueue] = useState<{ w: Word; again: boolean }[]>(() => words.map(w => ({ w, again: false })));
+  const [queue, setQueue] = useState<{ w: Word; again: boolean }[]>(() => (st.flashShuffle ? shuffleWith(words) : words).map(w => ({ w, again: false })));
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [drag, setDrag] = useState({ x: 0, y: 0 });
@@ -565,12 +567,13 @@ function FlashRun({ d, words }: { d: Deck; words: Word[] }) {
     const lupa = [...tally.current.lupa];
     return (
       <div className="zl-page zl-page--narrow zl-summary">
-        <p className="zl-eyebrow">{d.title} · kartu</p>
+        <p className="zl-eyebrow">{d.title} · kartu · mode hafal (diulang)</p>
         <h1 className="display-l">完成！</h1>
         <p className="body-l">{tally.current.ingat.size} ingat · {tally.current.ragu.size} ragu · {lupa.length} lupa dari {words.length} kartu.</p>
         <div className="zl-row-flex zl-gap-2 zl-wrap">
           {lupa.length > 0 && <a className="zl-btn zl-btn--primary zl-btn--lg" href={deckHref(d.id, 'kuis', `ids=${lupa.map(encodeURIComponent).join(',')}`)}>Kuis yang lupa<ArrowRight size={16} /></a>}
-          <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id, 'kartu', `r=${Date.now()}`)}>Ulangi kartu</a>
+          <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id, 'kartu', `mode=review&r=${Date.now()}`)}>Cek hafal (review sekali lewat)</a>
+          <a className="zl-btn zl-btn--ghost zl-btn--lg" href={deckHref(d.id, 'kartu', `mode=hafal&r=${Date.now()}`)}>Ulangi kartu</a>
           <a className="zl-btn zl-btn--ghost zl-btn--lg" href={deckHref(d.id)}>Kembali ke dek</a>
         </div>
       </div>
@@ -578,12 +581,6 @@ function FlashRun({ d, words }: { d: Deck; words: Word[] }) {
   }
 
   const w = cur.w;
-  const c = content();
-  const ex = c.sentences.find(s => s.tokens.some(t => t.w === w.id && !t.mo));
-  const alike = lookalikes(w, 2).filter(x => [...x.f[0]].some(ch => w.f[0].includes(ch)) || c.phonetics.confusables.some(g => [...w.f[0]].some(ch => g.chars.includes(ch)) && [...x.f[0]].some(ch => g.chars.includes(ch))));
-  const front = st.cardDir === 'arti' ? <><Py {...wordPy(w)} className="display-m" /><span className="title-l">{w.arti}</span></>
-    : st.cardDir === 'audio' ? <button className="zl-playbig" onClick={(e) => { e.stopPropagation(); speak(w.f[0]); }} aria-label="Putar lagi"><Play size={36} weight="fill" /></button>
-      : <Hz t={w.f[0]} s={w.fs[0]} className="zl-flash__zh" />;
   const onUp = () => {
     const { x, y } = drag;
     startPt.current = null;
@@ -595,12 +592,9 @@ function FlashRun({ d, words }: { d: Deck; words: Word[] }) {
   };
   return (
     <div className="zl-session">
-      <Bar title={`${d.title} · kartu`} left={`${Math.min(i + 1, queue.length)} / ${queue.length}`} onExit={exit} />
+      <Bar title={`${d.title} · kartu · hafal (diulang)`} left={`${Math.min(i + 1, queue.length)} / ${queue.length}`} onExit={exit} />
       <div className="zl-progress zl-session__progress"><span style={{ width: `${(i / queue.length) * 100}%` }} /></div>
-      <div className="zl-row-flex zl-gap-2 zl-wrap" style={{ justifyContent: 'space-between' }}>
-        <Seg label="Arah kartu" value={st.cardDir} onChange={(v) => { setHafal({ cardDir: v }); setFlipped(false); }} options={[{ value: 'kata', label: 'Hanzi → arti & bunyi' }, { value: 'arti', label: 'Arti & bunyi → hanzi' }, { value: 'audio', label: 'Suara → hanzi' }]} />
-        <button className={`zl-btn zl-btn--ghost zl-btn--sm zl-hf-star ${isStarred(w.id) ? 'is-on' : ''}`} onClick={() => toggleStar(w.id)} aria-pressed={isStarred(w.id)}><Star size={16} weight={isStarred(w.id) ? 'fill' : 'regular'} />{isStarred(w.id) ? 'Berbintang' : 'Bintangi'}</button>
-      </div>
+      <CardControls d={d} w={w} query={query} onDir={() => setFlipped(false)} />
       <div
         className={`zl-flash zl-hf-flash ${flipped ? 'is-flipped' : ''}`}
         style={{ translate: `${drag.x}px ${Math.min(0, drag.y)}px`, rotate: `${drag.x / 30}deg` }}
@@ -609,15 +603,7 @@ function FlashRun({ d, words }: { d: Deck; words: Word[] }) {
         onPointerUp={onUp}
         role="button" tabIndex={0} aria-label={flipped ? 'Kartu terbuka' : 'Ketuk atau tekan Spasi untuk membalik'}
       >
-        {!flipped ? <div className="zl-flash__face">{front}{cur.again && <span className="zl-badge zl-badge--pencil">muncul lagi</span>}<span className="body-s zl-faint">Ketuk untuk membalik</span></div> : (
-          <div className="zl-flash__face">
-            <Hz t={w.f.join(' / ')} s={w.fs.join(' / ')} className="zl-flash__zh" />
-            <span className="zl-row-flex zl-gap-2"><Py {...wordPy(w)} className="title-l" /><AudioBtn text={w.f[0]} /></span>
-            <span className="title-m">{w.arti}</span>
-            {ex && <span className="body-s zl-muted"><Hz t={ex.zh} s={ex.zhs} /> — {ex.tr}</span>}
-            {alike.length > 0 && <span className="body-s zl-faint">Jangan tertukar: {alike.map(a => <span key={a.id} className="zl-hf-alike"><Hz t={a.f[0]} /> {a.arti}</span>)}</span>}
-          </div>
-        )}
+        <CardFace w={w} flipped={flipped} badge={cur.again ? 'muncul lagi' : undefined} />
       </div>
       <div className="zl-hf-rate">
         <button className="zl-btn zl-btn--secondary zl-btn--xl" disabled={!flipped} onClick={() => rate('lupa')}><span className="zl-kbd">1</span>Lupa</button>
@@ -625,6 +611,161 @@ function FlashRun({ d, words }: { d: Deck; words: Word[] }) {
         <button className="zl-btn zl-btn--primary zl-btn--xl" disabled={!flipped} onClick={() => rate('ingat')}><span className="zl-kbd">3</span>Ingat</button>
       </div>
       <p className="body-s zl-faint" style={{ textAlign: 'center' }}>Geser: kanan = ingat, kiri = lupa, atas = ragu. Kartu lupa muncul lagi sebentar lagi.</p>
+    </div>
+  );
+}
+
+
+/** Kartu: "review" shows each card once to check what is learned (main mode); "hafal" repeats forgotten cards. */
+function FlashRun({ d, words, query }: { d: Deck; words: Word[]; query: URLSearchParams }) {
+  const st = useHafal();
+  const mode = query.get('mode') === 'hafal' ? 'hafal' : query.get('mode') === 'review' ? 'review' : st.flashMode;
+  return mode === 'hafal' ? <FlashDrill d={d} words={words} query={query} /> : <FlashReview d={d} words={words} query={query} />;
+}
+
+/** Restart the card run, keeping the ids filter, after a mode or order change. */
+function restartCards(d: Deck, query: URLSearchParams, mode?: 'review' | 'hafal') {
+  const q = new URLSearchParams();
+  const ids = query.get('ids');
+  if (ids) q.set('ids', ids);
+  if (mode) q.set('mode', mode);
+  q.set('r', String(Date.now()));
+  go(`/hafal/${d.id}/kartu?${q.toString()}`);
+}
+
+function CardControls({ d, w, query, onDir }: { d: Deck; w: Word; query: URLSearchParams; onDir: () => void }) {
+  const st = useHafal();
+  const mode = query.get('mode') === 'hafal' ? 'hafal' : query.get('mode') === 'review' ? 'review' : st.flashMode;
+  return (
+    <div className="zl-stack zl-gap-2">
+      <div className="zl-row-flex zl-gap-2 zl-wrap" style={{ justifyContent: 'space-between' }}>
+        <Seg label="Mode kartu" value={mode} onChange={(v) => { setHafal({ flashMode: v }); restartCards(d, query, v); }} options={[{ value: 'review', label: 'Review · sekali lewat' }, { value: 'hafal', label: 'Hafal · diulang' }]} />
+        <span className="zl-row-flex zl-gap-1">
+          <button className={`zl-chip ${st.flashShuffle ? 'is-active' : ''}`} aria-pressed={st.flashShuffle} onClick={() => { setHafal({ flashShuffle: !st.flashShuffle }); restartCards(d, query, mode); }} title="Mulai ulang dengan urutan lain"><Shuffle size={14} />{st.flashShuffle ? 'Acak' : 'Urutan buku'}</button>
+          <button className={`zl-btn zl-btn--ghost zl-btn--sm zl-hf-star ${isStarred(w.id) ? 'is-on' : ''}`} onClick={() => toggleStar(w.id)} aria-pressed={isStarred(w.id)}><Star size={16} weight={isStarred(w.id) ? 'fill' : 'regular'} />{isStarred(w.id) ? 'Berbintang' : 'Bintangi'}</button>
+        </span>
+      </div>
+      <div className="zl-hf-cardseg"><Seg label="Arah kartu" value={st.cardDir} onChange={(v) => { setHafal({ cardDir: v }); onDir(); }} options={[{ value: 'kata', label: 'Hanzi → arti & bunyi' }, { value: 'arti', label: 'Arti & bunyi → hanzi' }, { value: 'audio', label: 'Suara → hanzi' }]} /></div>
+    </div>
+  );
+}
+
+function CardFace({ w, flipped, badge }: { w: Word; flipped: boolean; badge?: string }) {
+  const st = useHafal();
+  const c = content();
+  if (!flipped) {
+    const front = st.cardDir === 'arti' ? <><Py {...wordPy(w)} className="display-m" /><span className="title-l">{w.arti}</span></>
+      : st.cardDir === 'audio' ? <button className="zl-playbig" onClick={(e) => { e.stopPropagation(); speak(w.f[0]); }} aria-label="Putar lagi"><Play size={36} weight="fill" /></button>
+        : <Hz t={w.f[0]} s={w.fs[0]} className="zl-flash__zh" />;
+    return <div className="zl-flash__face">{front}{badge && <span className="zl-badge zl-badge--pencil">{badge}</span>}<span className="body-s zl-faint">Ketuk untuk membalik</span></div>;
+  }
+  const ex = c.sentences.find(s => s.tokens.some(t => t.w === w.id && !t.mo));
+  const alike = lookalikes(w, 2).filter(x => [...x.f[0]].some(ch => w.f[0].includes(ch)) || c.phonetics.confusables.some(g => [...w.f[0]].some(ch => g.chars.includes(ch)) && [...x.f[0]].some(ch => g.chars.includes(ch))));
+  return (
+    <div className="zl-flash__face">
+      <Hz t={w.f.join(' / ')} s={w.fs.join(' / ')} className="zl-flash__zh" />
+      <span className="zl-row-flex zl-gap-2"><Py {...wordPy(w)} className="title-l" /><AudioBtn text={w.f[0]} /></span>
+      <span className="title-m">{w.arti}</span>
+      {ex && <span className="body-s zl-muted"><Hz t={ex.zh} s={ex.zhs} /> — {ex.tr}</span>}
+      {alike.length > 0 && <span className="body-s zl-faint">Jangan tertukar: {alike.map(a => <span key={a.id} className="zl-hf-alike"><Hz t={a.f[0]} /> {a.arti}</span>)}</span>}
+    </div>
+  );
+}
+
+function FlashReview({ d, words, query }: { d: Deck; words: Word[]; query: URLSearchParams }) {
+  const st = useHafal();
+  const byId = useMemo(() => new Map(words.map(w => [w.id, w])), [words]);
+  const [rv, setRv] = useState<CardReview>(() => newCardReview(words.map(w => w.id), st.flashShuffle));
+  const [flipped, setFlipped] = useState(false);
+  const [drag, setDrag] = useState({ x: 0, y: 0 });
+  const startPt = useRef<{ x: number; y: number } | null>(null);
+  const saved = useRef(false);
+  const t = cardTally(rv);
+  const w = byId.get(rv.order[rv.i]);
+  const exit = () => { stopSpeech(); go(`/hafal/${d.id}`); };
+  const filtered = !!query.get('ids');
+
+  useEffect(() => { if (w && !flipped && st.cardDir === 'audio') speak(w.f[0]); }, [rv.i]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!t.finished || saved.current) return;
+    saved.current = true;
+    if (t.belum.length) noteWrong(d.id, t.belum, rv.order.filter(id => rv.marks[id] === 'hafal'));
+    if (!filtered) setBab(d.id, { flash: { known: t.hafal, total: rv.order.length, at: Date.now() } });
+  }, [t.finished]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const mark = async (m: Mark) => {
+    if (!w || !flipped) return;
+    if (m === 'belum' && progress().words.has(w.id)) await recordLookup(w.id);
+    setRv(x => markCard(x, m));
+    setFlipped(false); setDrag({ x: 0, y: 0 });
+  };
+  const back = () => { setRv(undoCard); setFlipped(false); setDrag({ x: 0, y: 0 }); };
+
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!flipped && w) { setFlipped(true); speak(w.f[0]); } }
+      if (e.key === '1' || e.key === 'ArrowLeft') mark('belum');
+      if (e.key === '2' || e.key === '3' || e.key === 'ArrowRight') mark('hafal');
+      if (e.key === 'Backspace' || e.key === 'z') back();
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  });
+
+  if (t.finished) {
+    const belum = t.belum.map(id => byId.get(id)!).filter(Boolean);
+    const total = rv.order.length;
+    const share = total ? t.hafal / total : 0;
+    const idsQ = belum.map(x => encodeURIComponent(x.id)).join(',');
+    return (
+      <div className="zl-page zl-page--narrow zl-summary">
+        <p className="zl-eyebrow">{d.title} · kartu · review sekali lewat{filtered ? ' · pilihan kata' : ''}</p>
+        <h1 className="display-l zl-num">{t.hafal}/{total}</h1>
+        <p className="body-l">{share === 1 ? 'Semua sudah hafal. 全部記住了！' : share >= 0.8 ? `Sudah ${pct(share)} hafal — tinggal ${belum.length} kata lagi.` : `${pct(share)} sudah hafal. ${belum.length} kata masih perlu dihafalkan.`}</p>
+        {belum.length > 0 && <ul className="zl-summary__lines"><li><span className="zl-eyebrow">Belum hafal · ketuk untuk bintang</span><span className="zl-hf-wordline">{belum.map(x => <StarWord key={x.id} w={x} />)}</span></li></ul>}
+        <div className="zl-row-flex zl-gap-2 zl-wrap">
+          {belum.length > 0 && <a className="zl-btn zl-btn--primary zl-btn--lg" autoFocus href={deckHref(d.id, 'kartu', `mode=hafal&ids=${idsQ}&r=${Date.now()}`)}>Hafalkan yang belum (diulang)<ArrowRight size={16} /></a>}
+          {belum.length > 0 && <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id, 'kartu', `mode=review&ids=${idsQ}&r=${Date.now()}`)}>Review lagi yang belum</a>}
+          {belum.length > 0 && <a className="zl-btn zl-btn--secondary zl-btn--lg" href={deckHref(d.id, 'kuis', `ids=${idsQ}`)}>Kuis yang belum</a>}
+          <a className={`zl-btn zl-btn--${belum.length ? 'ghost' : 'primary'} zl-btn--lg`} href={deckHref(d.id, 'kartu', `mode=review&r=${Date.now()}`)}>Review semua lagi{st.flashShuffle ? ' (acak)' : ''}</a>
+          <a className="zl-btn zl-btn--ghost zl-btn--lg" href={deckHref(d.id)}>Kembali ke dek</a>
+        </div>
+      </div>
+    );
+  }
+  if (!w) return null;
+  const onUp = () => {
+    const { x, y } = drag;
+    startPt.current = null;
+    if (flipped && x > 90) return mark('hafal');
+    if (flipped && x < -90) return mark('belum');
+    setDrag({ x: 0, y: 0 });
+    if (Math.abs(x) < 8 && Math.abs(y) < 8 && !flipped) { setFlipped(true); speak(w.f[0]); }
+  };
+  return (
+    <div className="zl-session">
+      <Bar title={`${d.title} · kartu · review`} left={<span className="zl-row-flex zl-gap-2"><span>{rv.i + 1} / {rv.order.length}</span><span className="zl-hf-tally"><Check size={12} weight="bold" />{t.hafal}</span><span className="zl-hf-tally is-bad">✕ {t.belum.length}</span></span>} onExit={exit} />
+      <div className="zl-progress zl-session__progress"><span style={{ width: `${(rv.i / rv.order.length) * 100}%` }} /></div>
+      <CardControls d={d} w={w} query={query} onDir={() => setFlipped(false)} />
+      <div
+        className={`zl-flash zl-hf-flash ${flipped ? 'is-flipped' : ''}`}
+        style={{ translate: `${drag.x}px 0px`, rotate: `${drag.x / 30}deg` }}
+        onPointerDown={(e) => { startPt.current = { x: e.clientX, y: e.clientY }; }}
+        onPointerMove={(e) => { if (startPt.current && flipped) setDrag({ x: e.clientX - startPt.current.x, y: e.clientY - startPt.current.y }); }}
+        onPointerUp={onUp}
+        role="button" tabIndex={0} aria-label={flipped ? 'Kartu terbuka' : 'Ketuk atau tekan Spasi untuk membalik'}
+      >
+        <CardFace w={w} flipped={flipped} />
+      </div>
+      <div className="zl-hf-rate zl-hf-rate--two">
+        <button className="zl-btn zl-btn--secondary zl-btn--xl" disabled={!flipped} onClick={() => mark('belum')}><span className="zl-kbd">←</span>Belum hafal</button>
+        <button className="zl-btn zl-btn--primary zl-btn--xl" disabled={!flipped} onClick={() => mark('hafal')}><span className="zl-kbd">→</span>Sudah hafal</button>
+      </div>
+      <div className="zl-row-flex zl-gap-2" style={{ justifyContent: 'center' }}>
+        <button className="zl-btn zl-btn--ghost zl-btn--sm" disabled={rv.i === 0} onClick={back}><ArrowCounterClockwise size={14} />Kartu sebelumnya</button>
+      </div>
+      <p className="body-s zl-faint" style={{ textAlign: 'center' }}>Setiap kartu muncul sekali saja. Geser kanan = sudah hafal, kiri = belum. Untuk menghafal dengan pengulangan, pilih mode Hafal.</p>
     </div>
   );
 }
