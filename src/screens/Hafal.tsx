@@ -57,7 +57,7 @@ export function HafalHome() {
       <header className="zl-pagehead">
         <p className="zl-eyebrow">Latihan · Hafal Hanzi</p>
         <h1 className="display-l">記漢字</h1>
-        <p className="body-l zl-muted">Hafalkan kosakata {st.group === 'jenis' ? 'per jenis kata' : st.group === 'tema' ? 'per tema' : 'per bab'} sedikit demi sedikit: {st.size} kata baru, kuis sampai hafal{st.opts.review ? ', ulang acak' : ''}, lalu tambah lagi. Di akhir {st.group === 'bab' ? 'bab' : 'kelompok'} ada ujian.</p>
+        <p className="body-l zl-muted">Hafalkan kosakata {st.group === 'jenis' ? 'per jenis kata' : st.group === 'tema' ? 'per tema' : st.group === 'mirip' ? 'per kelompok mirip' : 'per bab'} sedikit demi sedikit: {st.size} kata baru, kuis sampai hafal{st.opts.review ? ', ulang acak' : ''}, lalu tambah lagi. Di akhir {st.group === 'bab' ? 'bab' : 'kelompok'} ada ujian.</p>
       </header>
       <div className="zl-hf-top">
         {last && last.ladder && <ContinueCard d={last} />}
@@ -67,7 +67,7 @@ export function HafalHome() {
       <OptsPanel />
       <GroupBar />
       <div className="zl-hf-grid">
-        {groupDecks(st.group, st.scope).map(id => getDeck(id)).filter(d => d.words.length > 0).map(d => <BabCard key={d.id} d={d} />)}
+        {groupDecks(st.group, st.scope, st.mirip).map(id => getDeck(id)).filter(d => d.words.length > (st.group === 'mirip' ? 1 : 0)).map(d => <BabCard key={d.id} d={d} />)}
       </div>
       {st.group === 'bab' && <GabunganPicker />}
     </div>
@@ -106,6 +106,7 @@ function BabCard({ d }: { d: Deck }) {
         {b.exam && <span className="zl-badge zl-badge--ok zl-num" title="Skor ujian terbaik"><Trophy size={12} />{pct(b.exam.best)}</span>}
       </span>
       {d.zh && <span className="zl-zh zl-muted body-s">{d.zh}</span>}
+      {d.note && <span className="body-s zl-faint zl-hf-bab__note">{d.note}</span>}
       <span className="zl-hf-bab__preview"><Hz t={d.words.slice(0, 6).map(w => w.f[0]).join('　')} /></span>
       <span className="zl-row-flex zl-gap-2" style={{ justifyContent: 'space-between' }}>
         <Dots d={d} />
@@ -149,6 +150,7 @@ function DeckPage({ d }: { d: Deck }) {
       <header className="zl-pagehead">
         <p className="zl-eyebrow">{d.words.length} kata{d.zh ? ` · ` : ''}{d.zh && <span className="zl-zh">{d.zh}</span>}</p>
         <h1 className="display-m">{d.title}</h1>
+        {d.note && <p className="body-l zl-muted">{d.note}</p>}
       </header>
       <AskToggle large />
       {d.ladder ? <Ladder d={d} /> : <FreeDeck d={d} />}
@@ -1049,8 +1051,15 @@ function GroupBar() {
     <section className="zl-hf-groupbar">
       <div className="zl-hf-ask is-large">
         <span className="body-s zl-muted">Kelompokkan</span>
-        <Seg label="Kelompokkan" value={st.group} onChange={(v) => setHafal({ group: v })} options={[{ value: 'bab', label: 'Per bab' }, { value: 'jenis', label: 'Per jenis kata' }, { value: 'tema', label: 'Per tema' }]} />
+        <Seg label="Kelompokkan" value={st.group} onChange={(v) => setHafal({ group: v })} options={[{ value: 'bab', label: 'Per bab' }, { value: 'jenis', label: 'Per jenis kata' }, { value: 'tema', label: 'Per tema' }, { value: 'mirip', label: 'Mirip & sekeluarga' }]} />
       </div>
+      {st.group === 'mirip' && (
+        <div className="zl-hf-ask is-large">
+          <span className="body-s zl-muted">Jenis</span>
+          <Seg label="Jenis kelompok mirip" value={st.mirip} onChange={(v) => setHafal({ mirip: v })} options={[{ value: 'bentuk', label: 'Hanzi mirip bentuk' }, { value: 'hanzi', label: 'Satu hanzi sama' }, { value: 'radikal', label: 'Satu radikal' }, { value: 'bunyi', label: 'Bunyi mirip' }]} />
+          <span className="body-s zl-faint">{{ bentuk: 'Hanzi yang sering tertukar karena bentuknya mirip, seperti 買/賣 atau 午/牛.', hanzi: 'Kata-kata yang memakai hanzi yang sama, misalnya 球, 網球, 籃球, 足球.', radikal: 'Hanzi dengan radikal (komponen) yang sama, misalnya 女 di 她, 媽, 姐, 好.', bunyi: 'Kata yang bunyinya sama atau hanya beda nada, misalnya 買 mǎi / 賣 mài.' }[st.mirip]}</span>
+        </div>
+      )}
       {st.group !== 'bab' && (
         <div className="zl-hf-ask is-large">
           <span className="body-s zl-muted">Cakupan</span>
@@ -1058,7 +1067,7 @@ function GroupBar() {
             <button className={`zl-chip ${st.scope === null ? 'is-active' : ''}`} aria-pressed={st.scope === null} onClick={() => setHafal({ scope: null })}>Semua bab</button>
             {c.book.lessons.filter(l => l.n >= 1 && l.n < c.book.lessons.length - 1).map(l => <button key={l.n} className={`zl-chip ${st.scope === l.n ? 'is-active' : ''}`} aria-pressed={st.scope === l.n} onClick={() => setHafal({ scope: l.n })}>Bab 0–{l.n}</button>)}
           </div>
-          <span className="body-s zl-faint">{st.group === 'jenis' ? 'Kata dikelompokkan menurut jenis kata di buku (V, Vs, N, M, …).' : 'Kata dikelompokkan menurut tema; satu kata bisa ada di beberapa tema.'} Setiap kelompok tetap dibagi {st.size} kata per langkah, dengan progres sendiri.</span>
+          <span className="body-s zl-faint">{st.group === 'mirip' ? 'Kelompok dengan kurang dari 2 kata dalam cakupan ini disembunyikan.' : st.group === 'jenis' ? 'Kata dikelompokkan menurut jenis kata di buku (V, Vs, N, M, …).' : 'Kata dikelompokkan menurut tema; satu kata bisa ada di beberapa tema.'} Setiap kelompok tetap dibagi {st.size} kata per langkah, dengan progres sendiri.</span>
         </div>
       )}
     </section>

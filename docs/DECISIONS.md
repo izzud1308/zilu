@@ -91,3 +91,6 @@ The user wants flashcards mainly as a check ("is Bab 5 really memorised?"): each
 
 ## D25 — Long stories per lesson with a listening mode (2026-12-22)
 For extensive reading and listening, each lesson gets one longer story written only with that lesson's vocabulary (strict mode, checked by the build). Bab 0 has no story: 24 words are too few for a natural narrative. Listening reuses the browser voice: the reader masks the text line by line so the learner can listen first and reveal only what they missed.
+
+## D26 — "Mirip & sekeluarga" groups are computed, not curated (2026-12-22)
+Look-alike groups reuse the curated confusables; shared-character families, radical families and same-sound groups are derived from the lexicon, chars.json (radicals from Make Me a Hanzi) and pinyin, so they stay correct when content changes. Thresholds (≥3 words per character, ≥4 characters per radical, ≥2 forms per sound) keep the list useful rather than exhaustive.

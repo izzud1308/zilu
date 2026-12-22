@@ -64,11 +64,13 @@ export function presetActive(o: HafalOpts, p: Partial<HafalOpts>, noWriting?: bo
   return (Object.keys(p) as (keyof HafalOpts)[]).every(k => JSON.stringify(k === 'kinds' ? [...(p.kinds ?? [])].sort() : p[k]) === JSON.stringify(k === 'kinds' ? [...o.kinds].sort() : o[k]));
 }
 
-export type Grouping = 'bab' | 'jenis' | 'tema';
+export type Grouping = 'bab' | 'jenis' | 'tema' | 'mirip';
+export type MiripKind = 'bentuk' | 'hanzi' | 'radikal' | 'bunyi';
 export type HafalState = {
   opts: HafalOpts;
   group: Grouping; // how the Hafal home lists decks
   scope: number | null; // for jenis/tema decks: only lessons 0..scope (null = all)
+  mirip: MiripKind; // which kind of "mirip & sekeluarga" groups the home lists
   size: StepSize;
   bab: Record<string, BabState>;
   stars: string[];
@@ -79,7 +81,7 @@ export type HafalState = {
   flashShuffle: boolean;
 };
 
-const DEFAULT: HafalState = { opts: DEFAULT_OPTS, group: 'bab', scope: null, size: 10, bab: {}, stars: [], records: {}, cardDir: 'kata', flashMode: 'review', flashShuffle: true };
+const DEFAULT: HafalState = { opts: DEFAULT_OPTS, group: 'bab', scope: null, mirip: 'bentuk', size: 10, bab: {}, stars: [], records: {}, cardDir: 'kata', flashMode: 'review', flashShuffle: true };
 let state: HafalState = { ...DEFAULT };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach(l => l());
@@ -144,7 +146,7 @@ export function setRecord(deck: string, kind: 'match' | 'sprint', value: number)
 }
 
 // ---------------------------------------------------------------- decks
-export type Deck = { id: string; title: string; zh?: string; words: Word[]; ladder: boolean };
+export type Deck = { id: string; title: string; zh?: string; note?: string; words: Word[]; ladder: boolean };
 
 export function deck(id: string): Deck {
   const c = content();
@@ -153,6 +155,8 @@ export function deck(id: string): Deck {
     const l = c.book.lessons.find(x => x.n === n);
     return { id, title: n === 0 ? 'Bab 0 · Pelafalan' : `Bab ${n}`, zh: l?.zh, words: ordered(id, c.words.filter(w => w.lesson === n)), ladder: true };
   }
+  const fam = /^(mr|kh|rd|bn)-(.+?)(?:@(\d+))?$/.exec(id);
+  if (fam) return familyDeck(id, fam[1] as 'mr' | 'kh' | 'rd' | 'bn', fam[2], fam[3] === undefined ? null : Number(fam[3]));
   const cat = /^(jk|tm)-([a-z]+)(?:@(\d+))?$/.exec(id);
   if (cat) {
     const [, kind, key, sc] = cat;
@@ -201,9 +205,85 @@ export const CLASS_GROUPS: { id: string; title: string; zh: string; cls: string[
   { id: 'ungkapan', title: 'Sapaan & ungkapan', zh: '問候語', cls: ['sapaan', 'frasa'] },
 ];
 
+// ---------------------------------------------------------------- "mirip & sekeluarga" groups
+const RADICAL_ID: Record<string, string> = {
+  口: 'mulut', 木: 'pohon, kayu', 亻: 'orang', 人: 'orang', 氵: 'air', 日: 'matahari, hari', 女: 'perempuan', 言: 'kata, bicara', 辶: 'berjalan',
+  宀: 'atap, rumah', 心: 'hati', 忄: 'hati, perasaan', 糹: 'benang', 阝: 'bukit / kota', 足: 'kaki', 一: 'satu', 囗: 'kurungan', 巾: 'kain',
+  土: 'tanah', 广: 'bangunan', 八: 'delapan', 艹: 'rumput, tanaman', 月: 'bulan / daging', 王: 'raja, permata', 貝: 'kerang, uang', 釒: 'logam',
+  '⺮': 'bambu', 隹: 'burung', 十: 'sepuluh', 儿: 'kaki manusia', 子: 'anak', 大: 'besar', 彳: 'langkah', 飠: 'makanan', 走: 'berlari',
+  目: 'mata', 門: 'pintu', 扌: 'tangan', 衤: 'pakaian', 火: 'api', 灬: 'api', 金: 'logam', 車: 'kendaraan', 雨: 'hujan', 馬: 'kuda', 魚: 'ikan',
+};
+const famWords = () => content().words.filter(w => w.lesson !== 'W' && w.cls !== 'instruksi' && w.cls !== 'nama');
+const inScopeW = (scope: number | null) => (w: Word) => scope === null || (w.lesson as number) <= scope;
+const plainSyl = (w: Word) => w.ps[0].map(p => parseMarked(p).base).join('');
+
+/** Groups of each "mirip" kind: key → words (all lessons). Built once per content load. */
+let famCache: { [k in 'mr' | 'kh' | 'rd' | 'bn']: Map<string, Word[]> } | null = null;
+function families() {
+  if (famCache) return famCache;
+  const c = content();
+  const ws = famWords();
+  const mr = new Map<string, Word[]>();
+  c.phonetics.confusables.forEach((g, i) => {
+    const list = ws.filter(w => [...w.f[0]].some(ch => g.chars.includes(ch)));
+    if (list.length >= 2) mr.set(String(i), list.sort((a, b) => g.chars.findIndex(ch => a.f[0].includes(ch)) - g.chars.findIndex(ch => b.f[0].includes(ch))));
+  });
+  const kh = new Map<string, Word[]>();
+  for (const w of ws) for (const ch of new Set([...w.f[0]])) { if (!kh.has(ch)) kh.set(ch, []); kh.get(ch)!.push(w); }
+  for (const [ch, list] of [...kh]) if (list.length < 3) kh.delete(ch);
+  const rd = new Map<string, Word[]>();
+  const radChars = new Map<string, Set<string>>();
+  for (const w of ws) for (const ch of new Set([...w.f[0]])) {
+    const r = c.chars[ch]?.r;
+    if (!r) continue;
+    if (!rd.has(r)) { rd.set(r, []); radChars.set(r, new Set()); }
+    if (!rd.get(r)!.includes(w)) rd.get(r)!.push(w);
+    radChars.get(r)!.add(ch);
+  }
+  for (const [r] of [...rd]) if ((radChars.get(r)?.size ?? 0) < 4) rd.delete(r);
+  const bn = new Map<string, Word[]>();
+  for (const w of ws) { const k = plainSyl(w); if (!bn.has(k)) bn.set(k, []); bn.get(k)!.push(w); }
+  for (const [k, list] of [...bn]) if (new Set(list.map(w => w.f[0])).size < 2) bn.delete(k);
+  famCache = { mr, kh, rd, bn };
+  return famCache;
+}
+
+function familyDeck(id: string, kind: 'mr' | 'kh' | 'rd' | 'bn', key: string, scope: number | null): Deck {
+  const f = families();
+  const c = content();
+  const range = scope === null ? '' : ` · Bab 0–${scope}`;
+  if (kind === 'mr' && key === 'all') {
+    const words = [...new Map([...f.mr.values()].flat().map(w => [w.id, w])).values()].filter(inScopeW(scope));
+    return { id, title: 'Semua hanzi mirip' + range, zh: '形近字', note: 'Semua kelompok hanzi mirip, berurutan per kelompok supaya yang mirip dilatih berdekatan.', words, ladder: true };
+  }
+  const words = (f[kind].get(key) ?? []).filter(inScopeW(scope));
+  if (kind === 'mr') {
+    const g = c.phonetics.confusables[Number(key)];
+    return { id, title: `Mirip: ${g?.chars.join(' · ') ?? key}` + range, zh: '形近字', note: g?.note, words, ladder: true };
+  }
+  if (kind === 'kh') {
+    const single = c.words.find(w => w.f[0] === key);
+    return { id, title: `Kata ber-${key}` + range, zh: `${key} ${single ? single.ps[0].join('') : ''}`.trim(), note: single ? `${key} = ${single.arti}` : `Semua kata yang memakai ${key}`, words, ladder: true };
+  }
+  if (kind === 'rd') {
+    const chars = [...new Set(words.flatMap(w => [...w.f[0]]).filter(ch => c.chars[ch]?.r === key))];
+    return { id, title: `Radikal ${key}` + range, zh: RADICAL_ID[key] ?? '', note: `Hanzi: ${chars.join(' ')}`, words, ladder: true };
+  }
+  const forms = [...new Set(words.map(w => w.ps[0].join('')))];
+  return { id, title: `Bunyi “${key}”` + range, zh: forms.join(' / '), note: 'Bunyinya sama atau hanya beda nada.', words, ladder: true };
+}
+
 /** Deck ids for the current grouping and scope. */
-export function groupDecks(group: Grouping, scope: number | null): string[] {
+export function groupDecks(group: Grouping, scope: number | null, mirip: MiripKind = 'bentuk'): string[] {
   const sc = scope === null ? '' : `@${scope}`;
+  if (group === 'mirip') {
+    const f = families();
+    const by = (m: Map<string, Word[]>) => [...m.entries()].sort((a, b) => b[1].length - a[1].length).map(([k]) => k);
+    if (mirip === 'bentuk') return [`mr-all${sc}`, ...[...f.mr.keys()].map(k => `mr-${k}${sc}`)];
+    if (mirip === 'hanzi') return by(f.kh).map(k => `kh-${k}${sc}`);
+    if (mirip === 'radikal') return by(f.rd).map(k => `rd-${k}${sc}`);
+    return by(f.bn).map(k => `bn-${k}${sc}`);
+  }
   if (group === 'jenis') return CLASS_GROUPS.map(g => `jk-${g.id}${sc}`);
   if (group === 'tema') return content().topics.map(t => `tm-${t.id}${sc}`);
   return [...content().book.lessons.map(l => String(l.n)), 'kelas'];
